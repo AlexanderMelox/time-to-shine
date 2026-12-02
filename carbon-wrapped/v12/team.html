@@ -1336,7 +1336,6 @@ function card(p) { return `
     ${photo(p)}
     <div class="nm">${esc(p.name)}${p.you ? '<span class="youtag">You</span>' : ''}${p.tag ? `<span class="aw">${esc(p.tag)}</span>` : ''}</div>
     <div class="rl">${esc(p.role || 'Carbon team')}</div>
-    <div class="fc">${esc(p.focus)}</div>
     <div class="hl">${p.hl.length ? p.hl.map((h, i) => `<div class="row${i ? '' : ' lead'}"><span class="n">${esc(h.n)}</span><span class="l">${esc(h.l)}</span></div>`).join('') : `<p class="bgn">Their 2026 work lives beyond GitHub, in strategy, research, standards, design reviews and the decisions that shape Carbon.</p>`}</div>
     ${p.areas.length ? `<div class="ar">${p.areas.map(a => `<span>${esc(a)}</span>`).join('')}</div>` : ''}
     ${p.login ? `<a class="gh" href="https://github.com/${encodeURIComponent(p.login)}" target="_blank" rel="noopener">@${esc(p.login)}</a>` : ''}
