@@ -161,6 +161,13 @@ footer,footer.foot{padding-bottom:104px!important}
 .pi{display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#1e1f21;background:#d0e2ff}
 
 .upnote{margin-top:20px;max-width:560px;opacity:.9}
+
+/* subtle divider under the top header */
+.bar:has(.tabs){border-bottom:1px solid #323335;box-sizing:border-box}
+
+/* keep slide content clear of the floating CTA */
+.slide{padding-bottom:128px!important}
+@media(max-width:600px){.slide{padding-bottom:112px!important}}
 .v12tag{margin-left:auto;align-self:center;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;background:#0f62fe;color:#fff;white-space:nowrap}
 /* Carbon v12: radius tokens */
 .fab,.pri,.sec,button,.btn{border-radius:999px}
