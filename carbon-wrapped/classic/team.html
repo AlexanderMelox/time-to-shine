@@ -97,6 +97,9 @@ footer,footer.foot{padding-bottom:104px!important}
 
 /* subtle divider under the top header */
 .bar:has(.tabs){border-bottom:1px solid #393939;box-sizing:border-box}
+
+.adj{font-size:13px;font-weight:600;letter-spacing:.02em;color:#0f62fe;margin-top:6px}
+.adj + .nm{margin-top:0}
 </style>
 </head>
 <body>
@@ -1298,6 +1301,7 @@ function photo(p) {
 const withData = TEAM.filter(p => p.stat).length;
 const prs = TEAM.filter(p => /PRs? shipped in 2026/.test(p.detail || '')).reduce((a, p) => a + (+p.stat || 0), 0);
 $('#facts').innerHTML = `<div><b>${TEAM.length}</b><span>people</span></div><div><b>2,023</b><span>contributions across Carbon repos in 2026</span></div><div><b>7</b><span>places their work lands: 6 repos and the Figma kit</span></div>`;
+const ADJ = {"Adam Case": "Collaborative", "Afsal K": "Steadfast", "Alexander Melo": "Inventive", "Alina Jacob": "Meticulous", "Amal Joy": "Unstoppable", "Anamika T S": "Diligent", "Anastasiia Demchuk": "Unflappable", "Andrew Wang": "Resourceful", "Anisha Patro": "Visionary", "Anna Wen": "Versatile", "Ariella Gilmore": "Curious", "Bridget Ndege": "Vibrant", "Cameron Calder": "Inspiring", "Chance Gong": "Eager", "Chris Grimley": "Principled", "David Menendez": "Dependable", "Elysia Hwang": "Empowering", "Ethan Winters": "Prolific", "Eunyoung Chung": "Insightful", "Gadrielle Jane Garrido": "Imaginative", "Gavin R Clifford": "Strategic", "Gururaj J": "Thorough", "Heloise Lui": "Relentless", "Ignacio Becerra Aguilar": "Pioneering", "Jeff Chew": "Grounded", "Jeff Longshore": "Generous", "Jessica Lin": "Inclusive", "Judith Benjamin": "Articulate", "Kenny Lam": "Masterful", "Kiran Ravindra": "Thoughtful", "Kritvi Bhatia": "Brilliant", "Lauren Rice": "Bold", "Liz Barker": "Energizing", "Louise McCarthy": "Organized", "Mahmoud Radwan": "Tireless", "Mary Jo Mueller": "Exacting", "Namrata Singh": "Conscientious", "Nandan Devadula": "Sharp", "Nicole Keyes": "Unifying", "Nikhil Tomar": "Nimble", "Olivia Carson": "Elegant", "Rachel Jacobs": "Nurturing", "Rich Kummer": "Seasoned", "Riddhi Bansal": "Spirited", "Robin Langerak": "Perceptive", "Rory McDonald": "Expressive", "Rucha Sohoni": "Adaptable", "Russ Bennett": "Wise", "Sangeetha Babu": "Persistent", "Scott Strubberg": "Decisive", "Shawn Koid": "Forward-thinking", "Shunguo Yan": "Ingenious", "Sinta Augustine": "Precise", "Stephanie Oh": "Playful", "Tom Brunet": "Rigorous", "Tracey King": "Polished", "Warren Blood": "Fearless", "Will Scott": "Ambitious"};
 const GROUPS = [
   ['Design', 'Visual, UX and content designers, design leads and DesignOps', r => /design/i.test(r) && !/accessib/i.test(r)],
   ['Engineering', 'Front-end, full-stack and software developers, and engineering leads', r => /develop|engineer|full stack/i.test(r)],
@@ -1318,7 +1322,7 @@ function card(p) { return `
   <article class="card${p.you ? ' you' : ''}${p.hl.length ? '' : ' quiet'}">
     ${p.tag ? `<span class="aw">${esc(p.tag)}</span>` : ''}
     ${photo(p)}
-    <div class="nm">${esc(p.name)}${p.you ? '<span class="youtag">You</span>' : ''}</div>
+    ${ADJ[p.name] ? `<div class="adj">${esc(ADJ[p.name])}</div>` : ''}<div class="nm">${esc(p.name)}${p.you ? '<span class="youtag">You</span>' : ''}</div>
     <div class="rl">${esc(p.role || 'Carbon team')}</div>
     <div class="fc">${esc(p.focus)}</div>
     <div class="hl">${p.hl.length ? p.hl.map((h, i) => `<div class="row${i ? '' : ' lead'}"><span class="n">${esc(h.n)}</span><span class="l">${esc(h.l)}</span></div>`).join('') : `<p class="bgn">Their 2026 work lives beyond GitHub, in strategy, research, standards, design reviews and the decisions that shape Carbon.</p>`}</div>
