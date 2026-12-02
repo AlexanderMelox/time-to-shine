@@ -260,18 +260,19 @@ section .tabs{border-radius:999px;overflow:hidden}
 .tip{border-radius:8px}
 .fab{border-radius:999px}
 .hero a[href="./"]{border-radius:999px}
-.toc nav a{border-radius:4px;margin:1px 12px 1px 12px;padding:10px 12px}
-.toc nav a.on{background:#eaebee}
-.toc .toch{margin-left:24px}
+.toc nav a:hover{background:#eaebee}
+.toc nav a.on{background:none;box-shadow:inset 3px 0 0 #0f62fe;color:#161616;font-weight:600}
 details.tv summary{border-radius:4px}
-@media(max-width:900px){.toc nav a{margin:1px 8px;padding:12px}}
+
+/* no top borders on containers, tables, tiles and cards */
+.tile,.tile.na,.card,.award,.award.na,ol.list,table,thead,.fam .card{border-top:0!important}
 </style>
 </head>
 <body>
 <div class="tip" id="tip" role="tooltip"></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
 <header class="site">
-  <div class="bar"><nav class="tabs" aria-label="Site"><a class="tab" href="./"><span class="long">Carbon year wrapped 2026</span><span class="short">Wrapped 2026</span></a><a class="tab" href="dashboard.html" aria-current="page">Full dashboard</a><a class="tab" href="team.html"><span class="long">Carbon’s wall of fame</span><span class="short">Wall of fame</span></a></nav><span class="v12tag" title="Styled with Carbon v12 preview tokens">v12 preview</span></div>
+  <div class="bar"><nav class="tabs" aria-label="Site"><a class="tab" href="./"><span class="long">Carbon Year Wrapped 2026</span><span class="short">Wrapped 2026</span></a><a class="tab" href="dashboard.html" aria-current="page">Full Dashboard</a><a class="tab" href="team.html"><span class="long">Carbon’s Wall of Fame</span><span class="short">Wall of Fame</span></a></nav><span class="v12tag" title="Styled with Carbon v12 preview tokens">v12 preview</span></div>
 </header>
 <a class="fab" href="./#signin"><svg class="spark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 3.9 2.1 5.5 6 6-3.9.5-5.5 2.1-6 6-.5-3.9-2.1-5.5-6-6 3.9-.5 5.5-2.1 6-6z" fill="currentColor"/><path d="M13.5 10.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z" fill="currentColor" opacity=".8"/></svg><span>See Your Year Wrapped</span></a>
 <aside class="toc" id="toc" aria-label="On this page"><p class="toch"><span>On this page</span><span class="cur" aria-hidden="true"></span></p><nav><a href="#headline">Headline</a><a href="#summary">Summary</a><a href="#eco">Ecosystem</a><a href="#people">Contributors</a><a href="#prs">Pull requests</a><a href="#issues">Issues</a><a href="#ai">AI</a><a href="#a11y">Accessibility</a><a href="#platform">Platform &amp; v12</a><a href="#design">Design</a><a href="#docs">Docs</a><a href="#releases">Releases</a><a href="#collab">Collaboration</a><a href="#awards">Highlights</a><a href="#method">Source</a></nav></aside>

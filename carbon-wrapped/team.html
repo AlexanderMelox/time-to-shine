@@ -4,7 +4,7 @@
 <script>try{if(window.top!==window.self||/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embedded")}catch(e){document.documentElement.classList.add("embedded")}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Carbon’s wall of fame</title>
+<title>Carbon’s Wall of Fame</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
@@ -14,18 +14,18 @@
    PICTURE: the faces themselves, large and round, with one number that says what they did
    COLOUR and TYPE: white and Gray 10 cards, IBM Blue 60 accent, Plex Sans Light for names and stats
    LAYOUT: blue cover band, letter dividers A–Z, responsive card grid */
-:root{--blue:#0f62fe;--g100:#161616;--g90:#262626;--g70:#525252;--g50:#8d8d8d;--g30:#c6c6c6;--g20:#e0e0e0;--g10:#f4f4f4;
+:root{--blue:#0f62fe;--g100:#1e1f21;--g90:#1e1f21;--g70:#5c5e60;--g50:#8d8e91;--g30:#a3a5a7;--g20:#d6d7da;--g10:#f4f5f8;
   --sans:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;--mono:'IBM Plex Mono',Menlo,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;font-family:var(--sans);color:var(--g100);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 header.site{position:sticky;top:0;z-index:20}
-header.site .bar{height:48px;display:flex;align-items:center;gap:16px;padding:0 max(4vw,16px);background:#161616;font-size:14px;color:#fff}
+header.site .bar{height:48px;display:flex;align-items:center;gap:16px;padding:0 max(4vw,16px);background:#1e1f21;font-size:14px;color:#fff}
 .bar .tabs{display:flex;align-items:stretch;height:48px;gap:24px}
-.bar .tab{height:48px;display:flex;align-items:center;padding:0 16px;color:#c6c6c6;text-decoration:none;font-size:14px;white-space:nowrap}
+.bar .tab{height:48px;display:flex;align-items:center;padding:0 16px;color:#a3a5a7;text-decoration:none;font-size:14px;white-space:nowrap}
 .bar .tab:first-child{margin-left:-16px}
-.bar .tab:hover{background:#525252;color:#fff}
+.bar .tab:hover{background:#5c5e60;color:#fff}
 .bar .tab[aria-current=page]{color:#fff;box-shadow:inset 0 -3px 0 #0f62fe}
 html.embedded header.site,html.embedded .fab{display:none!important}
 .hero{background:var(--blue);color:#fff;padding:80px max(5vw,16px) 64px}
@@ -39,7 +39,7 @@ html.embedded header.site,html.embedded .fab{display:none!important}
 .letters{position:sticky;top:48px;z-index:10;background:#fff;border-bottom:1px solid var(--g20);padding:0 max(5vw,16px);display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 html.embedded .letters{top:0}
 .letters a{flex:none;font-family:var(--mono);font-size:13px;color:var(--g70);text-decoration:none;width:36px;height:40px;display:flex;align-items:center;justify-content:center}
-.letters a:hover{background:#e8e8e8;color:var(--g100)}
+.letters a:hover{background:#eaebee;color:var(--g100)}
 main{padding:24px max(5vw,16px) 96px}
 .justice{display:block;margin:40px max(5vw,16px) 0;max-width:900px;font-size:20px;line-height:1.45;font-weight:300;padding-left:20px;box-shadow:inset 4px 0 0 #0f62fe}
 .justice b{font-weight:600}
@@ -72,7 +72,7 @@ main{padding:24px max(5vw,16px) 96px}
 .gh{font-family:var(--mono);font-size:12px;color:var(--g50);text-decoration:none}
 .gh:hover{color:var(--blue)}
 .note{font-size:13px;color:var(--g70);max-width:760px;line-height:1.5;margin-top:24px}
-footer{padding:32px max(5vw,16px);font-size:13px;color:#c6c6c6;background:#161616}
+footer{padding:32px max(5vw,16px);font-size:13px;color:#a3a5a7;background:#1e1f21}
 .fab{position:fixed;right:24px;bottom:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;background:#0f62fe;color:#fff;text-decoration:none;font-size:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 .fab::before{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:fabshine 3.6s ease-in-out infinite;pointer-events:none}
 .fab .spark{width:18px;height:18px;flex:none;animation:fabtwinkle 1.8s ease-in-out infinite}
@@ -84,7 +84,7 @@ footer{padding:32px max(5vw,16px);font-size:13px;color:#c6c6c6;background:#16161
 @media(min-width:601px){.tab .short{display:none}}
 .rgnav{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 8px}
 .rgnav a{display:inline-flex;gap:8px;align-items:center;height:32px;padding:0 14px;background:var(--g10);color:var(--g100);text-decoration:none;font-size:14px}
-.rgnav a:hover{background:#e8e8e8}.rgnav span{color:var(--g70);font-family:var(--mono);font-size:12px}
+.rgnav a:hover{background:#eaebee}.rgnav span{color:var(--g70);font-family:var(--mono);font-size:12px}
 .rg{padding-top:48px;scroll-margin-top:56px}
 .rg h2{font-size:clamp(28px,3.2vw,40px);font-weight:300;margin:0 0 6px;display:flex;align-items:baseline;gap:12px}
 .rg h2 span{font-family:var(--mono);font-size:14px;color:var(--g70)}
@@ -98,10 +98,15 @@ footer{padding:32px max(5vw,16px);font-size:13px;color:#c6c6c6;background:#16161
 /* keep the footer clear of the floating CTA */
 footer,footer.foot{padding-bottom:104px!important}
 @media(max-width:600px){footer,footer.foot{padding-bottom:92px!important}}
+.v12tag{margin-left:auto;align-self:center;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;background:#0f62fe;color:#fff;white-space:nowrap}
+.card{border-radius:8px}.ph{border-radius:50%}.fab{border-radius:999px}.aw,.hl .bg{border-radius:999px}
+
+/* no top borders on containers, tables, tiles and cards */
+.tile,.tile.na,.card,.award,.award.na,ol.list,table,thead,.fam .card{border-top:0!important}
 </style>
 </head>
 <body>
-<header class="site"><div class="bar"><nav class="tabs" aria-label="Site"><a class="tab" href="./"><span class="long">Carbon year wrapped 2026</span><span class="short">Wrapped 2026</span></a><a class="tab" href="dashboard.html">Full dashboard</a><a class="tab" href="team.html" aria-current="page"><span class="long">Carbon’s wall of fame</span><span class="short">Wall of fame</span></a></nav></div></header>
+<header class="site"><div class="bar"><nav class="tabs" aria-label="Site"><a class="tab" href="./"><span class="long">Carbon Year Wrapped 2026</span><span class="short">Wrapped 2026</span></a><a class="tab" href="dashboard.html">Full Dashboard</a><a class="tab" href="team.html" aria-current="page"><span class="long">Carbon’s Wall of Fame</span><span class="short">Wall of Fame</span></a></nav><span class="v12tag" title="Styled with Carbon v12 preview tokens">v12 preview</span></div></header>
 <a class="fab" href="./#signin"><svg class="spark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 3.9 2.1 5.5 6 6-3.9.5-5.5 2.1-6 6-.5-3.9-2.1-5.5-6-6 3.9-.5 5.5-2.1 6-6z" fill="currentColor"/><path d="M13.5 10.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z" fill="currentColor" opacity=".8"/></svg><span>See Your Year Wrapped</span></a>
 <section class="hero">
   <div class="eyebrow">Carbon Design System · 2026</div>
@@ -1288,7 +1293,7 @@ const TEAM = [
 ];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const AVC = [['#d0e2ff', '#002d9c'], ['#e8daff', '#491d8b'], ['#9ef0f0', '#004144'], ['#ffd6e8', '#740937'], ['#e0e0e0', '#161616']];
+const AVC = [['#d0e2ff', '#002d9c'], ['#e8daff', '#491d8b'], ['#9ef0f0', '#004144'], ['#ffd6e8', '#740937'], ['#d6d7da', '#1e1f21']];
 function photo(p) {
   const ini = p.name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
   let h = 0; for (const ch of p.name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const [bg, fg] = AVC[h % AVC.length];
