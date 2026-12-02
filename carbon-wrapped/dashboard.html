@@ -253,7 +253,7 @@ header.site .tabs1 a[aria-current=page]{background:transparent;color:#fff;box-sh
 
 <header class="hero"><div class="wrap">
   <div>
-    <div class="eyebrow">2025–2026 · <span class="roll" role="img" aria-label="Built from 7 public Carbon repos: carbon, ibm-products, carbon-ai-chat, carbon-labs, carbon-mcp, carbon-website, carbon-design-kit"><span class="rp">carbon-design-system/</span><span class="win"><span class="rn">carbon</span></span><span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rc" aria-hidden="true">01/07</span></span></div>
+    <div class="eyebrow">2025–2026 · <span class="roll" role="img" aria-label="Built from 7 public Carbon repos: carbon, ibm-products, carbon-ai-chat, carbon-labs, carbon-mcp, carbon-website, carbon-design-kit"><span class="rp">carbon-design-system/</span><span class="win"><span class="rn">carbon</span></span></span></div>
     <h1>Carbon, <b>by numbers</b></h1>
     <p class="lede">Every number behind Carbon’s 2026 story, side by side with 2025: people, pull requests, issues, AI, accessibility, v12 and releases.</p><p style="margin:32px 0 0"><a href="./" style="display:inline-flex;align-items:center;height:48px;padding:0 48px 0 16px;background:#161616;color:#fff;text-decoration:none;position:relative">Watch the 2026 story<span style="position:absolute;right:16px">→</span></a></p>
   </div>
@@ -896,7 +896,7 @@ $('#naList').innerHTML = ['Time to first review, average and median time to merg
 <script>
 (function(){const R=["carbon", "ibm-products", "carbon-ai-chat", "carbon-labs", "carbon-mcp", "carbon-website", "carbon-design-kit"];let i=0;
 setInterval(function(){i=(i+1)%R.length;document.querySelectorAll('.roll').forEach(function(el){const n=el.querySelector('.rn');if(!n)return;
- const go=function(){n.textContent=R[i];el.querySelectorAll('.ticks i').forEach(function(t,j){t.classList.toggle('on',j===i)});el.querySelector('.rc').textContent=String(i+1).padStart(2,'0')+'/'+String(R.length).padStart(2,'0');};
+ const go=function(){n.textContent=R[i];el.querySelectorAll('.ticks i').forEach(function(t,j){t.classList.toggle('on',j===i)});};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){go();return;}
  n.classList.add('out');setTimeout(function(){n.classList.remove('out');n.classList.add('in');go();void n.offsetWidth;n.classList.remove('in');},450);});},2200);
 document.querySelectorAll('.roll .ticks i:first-child').forEach(function(t){t.classList.add('on')});

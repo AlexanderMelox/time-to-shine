@@ -1293,6 +1293,7 @@ const withData = TEAM.filter(p => p.stat).length;
 const prs = TEAM.filter(p => /PRs? shipped in 2026/.test(p.detail || '')).reduce((a, p) => a + (+p.stat || 0), 0);
 $('#facts').innerHTML = `<div><b>${TEAM.length}</b><span>people</span></div><div><b>2,023</b><span>contributions across Carbon repos in 2026</span></div><div><b>7</b><span>places their work lands: 6 repos and the Figma kit</span></div>`;
 const GROUPS = [
+  ['Managers', 'Leading the Carbon team', () => false],
   ['Design', 'Visual, UX and content designers, design leads and DesignOps', r => /design/i.test(r) && !/accessib/i.test(r)],
   ['Engineering', 'Front-end, full-stack and software developers, and engineering leads', r => /develop|engineer|full stack/i.test(r)],
   ['AI', 'The people building Carbon for an AI-first world', r => /AI Engineer|Head of AI|AI Lead/.test(r)],
@@ -1302,7 +1303,8 @@ const GROUPS = [
   ['Adoption and acceleration', 'Bringing Carbon to IBM teams and partners', r => /accelerat/i.test(r)],
 ];
 const ORDER = ['Accessibility', 'Product and program management', 'AI', 'Research', 'Adoption and acceleration', 'Engineering', 'Design'];
-const groupOf = p => { const r = p.role || ''; for (const n of ORDER) { const g = GROUPS.find(x => x[0] === n); if (g[2](r)) return n; } return 'Also on the team'; };
+const MANAGERS = ['Adam Case', 'Russ Bennett'];
+const groupOf = p => { if (MANAGERS.includes(p.name)) return 'Managers'; const r = p.role || ''; for (const n of ORDER) { const g = GROUPS.find(x => x[0] === n); if (g[2](r)) return n; } return 'Also on the team'; };
 const byGroup = {}; TEAM.forEach(p => (byGroup[groupOf(p)] = byGroup[groupOf(p)] || []).push(p));
 const sections = GROUPS.map(g => [g[0], g[1]]).concat([['Also on the team', '']]).filter(([n]) => byGroup[n]);
 const slug = s => s.toLowerCase().replace(/[^a-z]+/g, '-');
