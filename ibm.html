@@ -45,7 +45,7 @@ h1{font:300 clamp(2.4rem,9vw,4.2rem)/1.1 var(--sans);margin:0 0 20px;text-wrap:b
 .lab b{color:var(--ink);font-weight:500;margin-right:8px}
 h2{font:400 1.75rem/1.25 var(--sans);margin:0 0 8px;text-wrap:balance}
 .sub{margin:0 0 24px;color:var(--ink2);font-size:.875rem}
-.desk{background:var(--layer);border-top:3px solid var(--blue);padding:32px 8px 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 2px}
+.desk{background:var(--layer);border-top:3px solid var(--blue);padding:32px 8px 24px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 2px}
 .ch{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
 .pair{display:flex;gap:8px;align-items:stretch;height:170px}
 .leds{display:flex;flex-direction:column-reverse;justify-content:space-between;width:8px}
@@ -58,8 +58,8 @@ h2{font:400 1.75rem/1.25 var(--sans);margin:0 0 8px;text-wrap:balance}
 .track:focus-visible .knob{outline:2px solid var(--focus);outline-offset:2px}
 .out{font:400 1.25rem var(--mono);color:var(--ink);min-height:1.4em}
 .tag{font:400 .7rem var(--mono);color:var(--ink2);min-height:1.1em;text-align:center}
-.nm{font:600 .8rem var(--sans);color:var(--ink);text-align:center;overflow-wrap:anywhere}
-.hint{font-size:.7rem;line-height:1.3;color:var(--ink2);text-align:center;overflow-wrap:anywhere}
+.nm{font:600 .7rem var(--sans);color:var(--ink);text-align:center;overflow-wrap:anywhere}
+.hint{font-size:.7rem;line-height:1.3;color:var(--ink2);text-align:center;overflow-wrap:break-word}
 @media (min-width:560px){.hint{font-size:.78rem}.nm{font-size:.875rem}}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:400 .875rem var(--sans);padding:6px 16px;min-height:32px;border:0;border-radius:16px;background:var(--layer2);color:var(--ink);cursor:pointer}
@@ -138,15 +138,15 @@ textarea{min-height:96px;resize:vertical}
 <script>
 (function(){
   var CH=[
+    {k:'helpful',n:'Helpful',h:'easy to ask for help'},
     {k:'clarity',n:'Clear',h:'easy to follow'},
-    {k:'reliability',f:'reliable',n:'Reliable',h:'does what they say'},
-    {k:'ideas',n:'Ideas',h:'fresh angles'},
-    {k:'teamwork',n:'Teamwork',h:'makes room for others'},
-    {k:'energy',n:'Energy',h:'lifts the room'},
-    {k:'listens',n:'Listens',h:'I feel heard'},
-    {k:'respect',n:'Respect',h:'kind to people'},
-    {k:'helpful',n:'Helpful',h:'easy to ask for help'}
+    {k:'innovative',n:'Innovative',h:'fresh ideas'},
+    {k:'reliable',n:'Reliable',h:'does what they say'},
+    {k:'knowledgeable',n:'Knowledgeable',h:'knows their stuff'}
   ];
+  var LAB=window.SIGNAL_LABELS||{};
+  CH.forEach(function(c){if(LAB[c.k]){c.n=LAB[c.k][0];c.h=LAB[c.k][1]}});
+  var T=Object.assign({tags:['Not yet','Getting there','Okay','Good','Great'],sending:'Sending...',btn:'Send it',sent:'Got it. Thank you, that really helps!',fail:'That did not go through. Check your connection and try again.',empty:'Slide one, pick a word or write a note first.',three:'That is three. Tap one to swap it out.',already:'Already sent. Thank you!'},window.SIGNAL_TEXT||{});
   var WORDS=['Steady','Sharp','Warm','Bold','Patient','Direct','Curious','Generous','Dependable','Thoughtful','Funny','Flexible','Intense','Quiet','Hurried','Scattered'];
   var REL={daily:'Almost every day',weekly:'A few times a week',monthly:'A few times a month',rare:'Rarely'};
   var WEBHOOK_URL='https://hooks.zapier.com/hooks/catch/29662991/6YlTx7nSevd187cq/';
@@ -161,13 +161,14 @@ textarea{min-height:96px;resize:vertical}
     for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}
     return e;
   }
-  /* yellow (low) to green (high) */
-  var Y=[241,194,27],G=[36,161,72];
+  /* red (low) to yellow to green (high) */
+  var R=[218,30,40],Y=[241,194,27],G=[36,161,72];
+  function mix(a,b,t){return a.map(function(x,j){return Math.round(x+(b[j]-x)*t)})}
   function grad(i){
-    var t=(i-1)/9,c=Y.map(function(y,j){return Math.round(y+(G[j]-y)*t)});
+    var t=(i-1)/9,c=t<0.5?mix(R,Y,t/0.5):mix(Y,G,(t-0.5)/0.5);
     return 'rgb('+c.join(',')+')';
   }
-  function tagFor(v){return v<=2?'Not yet':v<=4?'Getting there':v<=6?'Okay':v<=8?'Good':'Great'}
+  function tagFor(v){return T.tags[v<=2?0:v<=4?1:v<=6?2:v<=8?3:4]}
   var state={ratings:{},words:new Set()};
   var refs={},chipEls={};
   function paint(k){
@@ -225,7 +226,7 @@ textarea{min-height:96px;resize:vertical}
       b.addEventListener('click',function(){
         if(state.words.has(w))state.words.delete(w);
         else if(state.words.size<3)state.words.add(w);
-        else{$('chipcount').textContent='That is three. Tap one to swap it out.';return}
+        else{$('chipcount').textContent=T.three;return}
         syncChips();
       });
       chipEls[w]=b;box.append(b);
@@ -236,20 +237,19 @@ textarea{min-height:96px;resize:vertical}
     var btn=$('send'),r=state.ratings;
     var data={
       name:$('nm').value.trim(),
-      clarity:r.clarity||'',reliable:r.reliability||'',ideas:r.ideas||'',teamwork:r.teamwork||'',energy:r.energy||'',
-      listens:r.listens||'',respect:r.respect||'',helpful:r.helpful||'',
+      helpful:r.helpful||'',clarity:r.clarity||'',innovative:r.innovative||'',reliable:r.reliable||'',knowledgeable:r.knowledgeable||'',
       words:Array.from(state.words).join(', '),
       keep:$('keep').value.trim(),start:$('start').value.trim(),stop:$('stop').value.trim(),
       worked_together:$('rel').value?REL[$('rel').value]:'',
       submitted_at:new Date().toISOString()
     };
     var has=Object.keys(r).length||state.words.size||data.keep||data.start||data.stop;
-    if(!has){msg('Slide one, pick a word or write a note first.','err');return}
-    if(window.__sent){msg('Already sent. Thank you!','ok');return}
-    btn.disabled=true;btn.textContent='Sending...';msg('');
+    if(!has){msg(T.empty,'err');return}
+    if(window.__sent){msg(T.already,'ok');return}
+    btn.disabled=true;btn.textContent=T.sending;msg('');
     fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)})
-    .then(function(){window.__sent=true;btn.textContent='Sent';msg('Got it. Thank you, that really helps!','ok')})
-    .catch(function(){btn.disabled=false;btn.textContent='Send it';msg('That did not go through. Check your connection and try again.','err')});
+    .then(function(){window.__sent=true;btn.textContent='Sent';msg(T.sent,'ok')})
+    .catch(function(){btn.disabled=false;btn.textContent=T.btn;msg(T.fail,'err')});
   }
   buildDesk();buildChips();syncChips();
   $('send').addEventListener('click',send);
