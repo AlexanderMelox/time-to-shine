@@ -94,6 +94,13 @@ textarea{min-height:90px;resize:vertical}
 .sec:first-of-type{margin-top:64px!important}
 .fields{gap:28px}
 }
+@media (prefers-reduced-motion:no-preference){
+h1{transform-origin:left center;animation:flow 6s ease-in-out infinite}
+h1 span{animation:bob 4s ease-in-out infinite}
+.sticker{animation:bob 5s ease-in-out infinite}
+@keyframes flow{0%,100%{transform:rotate(-1.4deg) translateY(0)}50%{transform:rotate(.4deg) translateY(-4px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+}
 </style>
 </head>
 <body>
