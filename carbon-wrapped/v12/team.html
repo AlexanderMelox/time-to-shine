@@ -1303,7 +1303,7 @@ const GROUPS = [
   ['Adoption and acceleration', 'Bringing Carbon to IBM teams and partners', r => /accelerat/i.test(r)],
 ];
 const ORDER = ['Accessibility', 'Product and program management', 'AI', 'Research', 'Adoption and acceleration', 'Engineering', 'Design'];
-const MANAGERS = ['Adam Case', 'Russ Bennett'];
+const MANAGERS = ['Russ Bennett'];
 const groupOf = p => { if (MANAGERS.includes(p.name)) return 'Managers'; const r = p.role || ''; for (const n of ORDER) { const g = GROUPS.find(x => x[0] === n); if (g[2](r)) return n; } return 'Also on the team'; };
 const byGroup = {}; TEAM.forEach(p => (byGroup[groupOf(p)] = byGroup[groupOf(p)] || []).push(p));
 const sections = GROUPS.map(g => [g[0], g[1]]).concat([['Also on the team', '']]).filter(([n]) => byGroup[n]);
