@@ -214,6 +214,9 @@ header.site .tabs1 a[aria-current=page]{background:transparent;color:#fff;box-sh
 #people .lb li,#collab .lb li,#design .lb li{padding:10px 0}
 /* the dashboard has its own "On this page" marker, so no scroll progress line */
 .prog{display:none!important}
+
+.lb li{border-bottom:0}
+.lb{border-top:0}
 .v12tag{margin-left:auto;align-self:center;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;background:#0f62fe;color:#fff;white-space:nowrap}
 /* Carbon v12: radius tokens */
 .tiles{gap:8px}.tile{border-radius:8px}
@@ -503,7 +506,7 @@ $('#yoy').innerHTML = `<thead><tr><th>Metric</th><th class="n">2025</th><th clas
   }).join('') + '</tbody>';
 
 // ---------- leaderboards ----------
-const lb = (items, color) => { const m = Math.max(...items.map(i => i.value), 1); return items.map((it, i) => `<li><span class="r">${String(i + 1).padStart(2, '0')}</span><span class="who">${av(it.name)}<span>${esc(it.name)}</span></span><span class="v">${fmt(it.value)}</span><span class="bar"><i style="width:${(it.value / m * 100).toFixed(1)}%;background:${color}"></i></span></li>`).join(''); };
+const lb = (items, color, people = true) => { const m = Math.max(...items.map(i => i.value), 1); return items.map((it, i) => `<li><span class="r">${String(i + 1).padStart(2, '0')}</span><span class="who">${people ? av(it.name) : ''}<span>${esc(it.name)}</span></span><span class="v">${fmt(it.value)}</span><span class="bar"><i style="width:${(it.value / m * 100).toFixed(1)}%;background:${color}"></i></span></li>`).join(''); };
 function renderBoards(y) {
   const b = D.boards[y]; const col = y === '2025' ? C25 : y === '2026' ? C26 : '#0f62fe';
   const defs = [['Top contributors by merged PRs', b.prs], ['Top contributors by commits (incl. co-authored)', b.commits], ['Widest impact: packages touched', b.packages], ['Top accessibility contributors', b.a11y], ['Top documentation contributors', b.docs], ['Top test contributors', b.tests]];
@@ -577,7 +580,7 @@ const pk25 = Object.fromEntries(Y['2025'].packages), pk26 = Object.fromEntries(Y
 const pkCats = Y['2026'].packages.map(p => p[0]).filter(p => !['root', '.yarn'].includes(p)).slice(0, 9);
 hbars($('#chPkg'), pkCats, [{name: '2025', values: pkCats.map(p => pk25[p] || 0), color: C25}, {name: '2026', values: pkCats.map(p => pk26[p] || 0), color: C26}], {label: 'PRs by package'});
 $('#largest').innerHTML = `<thead><tr><th>PR</th><th>Title</th><th class="n">Lines</th></tr></thead><tbody>` + D.largest_prs.slice(0, 6).map(p => `<tr><td>${pr(p.pr)}</td><td style="font-size:13px">${esc(p.subject.replace(/\s*\(#\d+\)$/, ''))}<br><span class="who" style="color:var(--text3);margin-top:4px">${av(p.author, 20)}<span>${esc(p.author)} · ${p.date}</span></span></td><td class="n">${fmt(p.size)}</td></tr>`).join('') + `</tbody>`;
-function renderScopes(y) { const it = Y[y].scopes.slice(0, 10).map(([n, v]) => ({name: n, value: v})); $('#scopes').innerHTML = lb(it, y === '2025' ? C25 : C26); }
+function renderScopes(y) { const it = Y[y].scopes.slice(0, 10).map(([n, v]) => ({name: n, value: v})); $('#scopes').innerHTML = lb(it, y === '2025' ? C25 : C26, false); }
 wireTabs('#scopeTabs', renderScopes); renderScopes('2026');
 
 const prTotals = ['2025', '2026'];
