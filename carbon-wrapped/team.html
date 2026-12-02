@@ -104,9 +104,17 @@ footer,footer.foot{padding-bottom:104px!important}
 .v12tag{margin-left:auto;align-self:center;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;background:#0f62fe;color:#fff;white-space:nowrap}
 .card{border-radius:8px}.ph{border-radius:50%}.fab{border-radius:999px}.aw,.hl .bg{border-radius:999px}
 
+/* N/A tiles look like the rest, with disabled text; read-only tables have no row hover */
+.tile.na,.award.na{background:var(--layer)!important;border:0!important}
+.tile.na *,.award.na *{color:var(--text-disabled,#a8a8a8)!important}
+tbody tr:hover{background:transparent!important}
+
 /* no top borders on containers, tables, tiles and cards */
 .tile,.tile.na,.card,.award,.award.na,ol.list,table,thead,.fam .card{border-top:0!important}
 </style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3TG1TV1LBF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());var __cwEmb=false;try{__cwEmb=window.top!==window.self||/[?&]embed=1/.test(location.search)}catch(e){__cwEmb=true}gtag('config','G-3TG1TV1LBF',{send_page_view:!__cwEmb});</script>
 </head>
 <body>
 <header class="site"><div class="bar"><nav class="tabs" aria-label="Site"><a class="tab" href="./"><span class="long">Carbon Year Wrapped 2026</span><span class="short">Wrapped 2026</span></a><a class="tab" href="dashboard.html">Full Dashboard</a><a class="tab" href="team.html" aria-current="page"><span class="long">Carbon’s Wall of Fame</span><span class="short">Wall of Fame</span></a></nav></div></header>

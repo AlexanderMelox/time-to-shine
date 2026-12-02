@@ -165,6 +165,9 @@ footer,footer.foot{padding-bottom:104px!important}
 .slide{padding-bottom:128px!important}
 @media(max-width:600px){.slide{padding-bottom:112px!important}}
 </style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3TG1TV1LBF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());var __cwEmb=false;try{__cwEmb=window.top!==window.self||/[?&]embed=1/.test(location.search)}catch(e){__cwEmb=true}gtag('config','G-3TG1TV1LBF',{send_page_view:!__cwEmb});</script>
 </head>
 <body>
 <div class="bar"><nav class="tabs" aria-label="Site"><a class="tab" href="#start" id="tabStory" aria-current="page"><span class="long">Carbon Year Wrapped 2026</span><span class="short">Wrapped 2026</span></a><a class="tab" href="#dashboard" id="tabDash">Full Dashboard</a><a class="tab" href="#team" id="tabTeam"><span class="long">Carbon’s Wall of Fame</span><span class="short">Wall of Fame</span></a></nav></div>
@@ -321,7 +324,7 @@ async function live(login) {
 $('#form').addEventListener('submit', async e => {
   e.preventDefault();
   const v = $('#u').value; if (!v.trim()) return;
-  $('#msg').textContent = 'Looking you up…';
+  $('#msg').textContent = 'Looking you up…'; try { gtag('event', 'wrapped_lookup'); } catch (e) {}
   const r = await resolve(v); const {id, login, profile} = r;
   if (id == null && login && !r.missing && !r.offline && !r.limited) {
     $('#msg').textContent = 'Looking at your reviews and issues…';
@@ -479,7 +482,9 @@ addEventListener('scroll', () => { if (document.body.classList.contains('dash'))
 const frame = $('#dashFrame');
 let storyY = 0;
 const fdoc = () => { try { return frame.contentDocument; } catch (e) { return null; } };
-function setTab(id) { ['tabStory', 'tabDash', 'tabTeam'].forEach(x => { const el = document.getElementById(x); if (x === id) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); }); }
+let __cwTab = 'tabStory';
+const __cwPV = { tabStory: ['Carbon Year Wrapped 2026', ''], tabDash: ['Full Dashboard', '#dashboard'], tabTeam: ['Carbon’s Wall of Fame', '#team'] };
+function setTab(id) { if (id !== __cwTab) { __cwTab = id; try { gtag('event', 'page_view', { page_title: __cwPV[id][0], page_location: location.origin + location.pathname + __cwPV[id][1] }); } catch (e) {} } ['tabStory', 'tabDash', 'tabTeam'].forEach(x => { const el = document.getElementById(x); if (x === id) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); }); }
 function showDash(section) {
   if (!document.body.classList.contains('dash')) { storyY = scrollY; document.documentElement.classList.remove('snap'); }
   document.body.classList.add('dash'); $('#teamView').hidden = true; $('#dashView').hidden = false; setTab('tabDash'); hookFrame(); fabCheck();
