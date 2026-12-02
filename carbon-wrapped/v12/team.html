@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{if(window.top!==window.self||/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embedded")}catch(e){document.documentElement.classList.add("embedded")}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon team wall of fame · v12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: IBM Design Language; warm, proud, plain
+   IDEA: a printed team wall: one card per person, alphabetical, like a yearbook page
+   PICTURE: the faces themselves, large and round, with one number that says what they did
+   COLOUR and TYPE: white and Gray 10 cards, IBM Blue 60 accent, Plex Sans Light for names and stats
+   LAYOUT: blue cover band, letter dividers A–Z, responsive card grid */
+:root{--blue:#0f62fe;--g100:#1e1f21;--g90:#1e1f21;--g70:#5c5e60;--g50:#8d8e91;--g30:#a3a5a7;--g20:#d6d7da;--g10:#f4f5f8;
+  --sans:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;--mono:'IBM Plex Mono',Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:var(--sans);color:var(--g100);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+header.site{position:sticky;top:0;z-index:20}
+header.site .bar{height:48px;display:flex;align-items:center;gap:16px;padding:0 max(4vw,16px);background:#1e1f21;font-size:14px;color:#fff}
+.bar .tabs{display:flex;align-items:stretch;height:48px;gap:24px}
+.bar .tab{height:48px;display:flex;align-items:center;padding:0 16px;color:#a3a5a7;text-decoration:none;font-size:14px;white-space:nowrap}
+.bar .tab:first-child{margin-left:-16px}
+.bar .tab:hover{background:#5c5e60;color:#fff}
+.bar .tab[aria-current=page]{color:#fff;box-shadow:inset 0 -3px 0 #0f62fe}
+html.embedded header.site,html.embedded .fab{display:none!important}
+.hero{background:var(--blue);color:#fff;padding:80px max(5vw,16px) 64px}
+.hero .eyebrow{font-size:14px;color:#d0e2ff}
+.hero h1{font-size:clamp(48px,7.5vw,104px);font-weight:300;line-height:1;margin:20px 0 24px;letter-spacing:-.02em}
+.hero h1 b{font-weight:600}
+.hero p{font-size:20px;line-height:1.4;font-weight:300;max-width:720px;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:40px;margin-top:40px}
+.facts div b{display:block;font-size:48px;font-weight:300;line-height:1}
+.facts div span{font-size:14px;color:#d0e2ff}
+.letters{position:sticky;top:48px;z-index:10;background:#fff;border-bottom:1px solid var(--g20);padding:0 max(5vw,16px);display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+html.embedded .letters{top:0}
+.letters a{flex:none;font-family:var(--mono);font-size:13px;color:var(--g70);text-decoration:none;width:36px;height:40px;display:flex;align-items:center;justify-content:center}
+.letters a:hover{background:#eaebee;color:var(--g100)}
+main{padding:24px max(5vw,16px) 96px}
+.group{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:32px 0;border-top:1px solid var(--g20)}
+.group:first-child{border-top:0}
+.group h2{font-size:40px;font-weight:300;margin:0;line-height:1;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--g10);padding:24px;display:flex;flex-direction:column;gap:6px;min-height:260px;position:relative}
+.card.you{box-shadow:inset 0 0 0 2px var(--blue)}
+.ph{width:88px;height:88px;border-radius:50%;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:var(--avbg);color:var(--avfg);margin-bottom:12px;flex:none}
+.ph b{font-size:30px;font-weight:600}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--avbg)}
+.nm{font-size:20px;font-weight:600;line-height:1.25}
+.nm .youtag{font-size:12px;font-weight:400;background:var(--blue);color:#fff;padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:3px}
+.rl{font-size:13px;color:var(--g70);line-height:1.4}
+.hl{margin-top:auto;padding-top:14px}
+.hl .st{font-size:36px;font-weight:300;line-height:1}
+.hl .dt{font-size:13px;color:var(--g70);margin-top:6px;line-height:1.4}
+.hl .bg{font-size:12px;color:var(--g70);border:1px solid var(--g30);padding:3px 10px;border-radius:12px;display:inline-block}
+.aw{position:absolute;top:24px;right:20px;font-size:11px;background:#d0e2ff;color:#002d9c;padding:3px 8px;border-radius:10px;max-width:110px;text-align:center;line-height:1.3}
+.gh{font-family:var(--mono);font-size:12px;color:var(--g50);text-decoration:none}
+.gh:hover{color:var(--blue)}
+.note{font-size:13px;color:var(--g70);max-width:760px;line-height:1.5;margin-top:24px}
+footer{padding:32px max(5vw,16px);font-size:13px;color:#a3a5a7;background:#1e1f21}
+.fab{position:fixed;right:24px;bottom:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;background:#0f62fe;color:#fff;text-decoration:none;font-size:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.fab::before{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:fabshine 3.6s ease-in-out infinite;pointer-events:none}
+.fab .spark{width:18px;height:18px;flex:none;animation:fabtwinkle 1.8s ease-in-out infinite}
+.fab:hover{background:#0050e6}
+@keyframes fabshine{0%,55%{left:-70%}100%{left:140%}}
+@keyframes fabtwinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(20deg)}}
+@media(prefers-reduced-motion:reduce){.fab::before,.fab .spark{animation:none}}
+@media(max-width:600px){.bar .tabs{gap:4px}.bar .tab{padding:0 10px}.bar .tab:first-child{margin-left:-10px}.tab .long{display:none}.group{grid-template-columns:1fr}.group h2{font-size:32px}.fab{right:16px;bottom:16px;height:44px;font-size:15px}}
+@media(min-width:601px){.tab .short{display:none}}
+.v12tag{margin-left:auto;align-self:center;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;background:#0f62fe;color:#fff;white-space:nowrap}
+.card{border-radius:8px}.ph{border-radius:50%}.fab{border-radius:999px}.aw,.hl .bg{border-radius:999px}
+</style>
+</head>
+<body>
+<header class="site"><div class="bar"><nav class="tabs" aria-label="Site"><a class="tab" href="./"><span class="long">Carbon year wrapped 2026</span><span class="short">Wrapped 2026</span></a><a class="tab" href="dashboard.html">Full dashboard</a><a class="tab" href="team.html" aria-current="page"><span class="long">Carbon team wall of fame</span><span class="short">Wall of fame</span></a></nav><span class="v12tag" title="Styled with Carbon v12 preview tokens">v12 preview</span></div></header>
+<a class="fab" href="./#signin"><svg class="spark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 3.9 2.1 5.5 6 6-3.9.5-5.5 2.1-6 6-.5-3.9-2.1-5.5-6-6 3.9-.5 5.5-2.1 6-6z" fill="currentColor"/><path d="M13.5 10.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z" fill="currentColor" opacity=".8"/></svg><span>See Your Year Wrapped</span></a>
+<section class="hero">
+  <div class="eyebrow">Carbon Design System · 2026</div>
+  <h1>Carbon team<br><b>wall of fame</b></h1>
+  <p>The people across design, engineering, accessibility, research and product who built Carbon this year. In alphabetical order.</p>
+  <div class="facts" id="facts"></div>
+</section>
+<nav class="letters" id="letters" aria-label="Jump to letter"></nav>
+<main id="wall"></main>
+<footer>Carbon team wall of fame · highlights from public GitHub data for carbon-design-system/carbon and carbon-design-kit, 2025–2026 · An independent, unofficial summary, not published by IBM.</footer>
+<script>
+{
+const TEAM = [
+ {
+  "name": "Adam Case",
+  "role": "SaaS & Select Acceleration, Software",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Afsal K",
+  "role": "Front End Developer, Carbon for IBM Products",
+  "login": "makafsal",
+  "stat": "14",
+  "detail": "PRs shipped in 2026 \u00b7 #19 of 119. Most in @carbon/react",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Alexander Melo",
+  "role": "Front-End Developer, Carbon for IBM Products",
+  "login": null,
+  "stat": "1",
+  "detail": "PR shipped in 2025\u20132026",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Alina Jacob",
+  "role": "UX and Visual Designer, Carbon Design System",
+  "login": "alina-jacob",
+  "stat": "18",
+  "detail": "Figma kit issues filed in 2026 \u00b7 11 for v12",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Amal Joy",
+  "role": "Front End Developer Lead (India), Carbon for IBM Products",
+  "login": "amal-k-joy",
+  "stat": "33",
+  "detail": "PRs shipped in 2026 \u00b7 #11 of 119. 8 for v12, most in @carbon/react",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Anamika T S",
+  "role": "Associate Front-End Developer, Carbon for IBM Products",
+  "login": "anamikaanu96",
+  "stat": "21",
+  "detail": "PRs shipped in 2026 \u00b7 #13 of 119. 10 for v12, most in @carbon/react",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Anastasiia Demchuk",
+  "role": "Advisory Project Manager, Carbon Design System",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Andrew Wang",
+  "role": "Front End Developer, Carbon Design System",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Anisha Patro",
+  "role": "Product Manager, Carbon Design System",
+  "login": "anishapatroibm",
+  "stat": "1",
+  "detail": "Figma kit issue filed in 2026",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Anna Wen",
+  "role": "Advisory Front-End Developer, Carbon for AI",
+  "login": "annawen1",
+  "stat": "70",
+  "detail": "PRs shipped in 2026 \u00b7 #7 of 119. 11 for v12, 8 accessibility, most in @carbon/web-components",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Ariella Gilmore",
+  "role": "AI Engineer, Carbon Design System",
+  "login": "ariellalgilmore",
+  "stat": "71",
+  "detail": "PRs shipped in 2025 \u00b7 3 more in 2026",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Bridget Ndege",
+  "role": "Visual/UX Designer, Carbon for IBM Products",
+  "login": "bndege2",
+  "stat": "5",
+  "detail": "Figma kit issues filed in 2026 \u00b7 4 for v12",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Cameron Calder",
+  "role": "Design Principal, Head of Design, Carbon Design System",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Chance Gong",
+  "role": "Software Developer (Co-Op)",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Chris Grimley",
+  "role": "Accessibility Technical Lead",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "David Menendez",
+  "role": "Front End Developer, Carbon for IBM Products",
+  "login": "davidmenendez",
+  "stat": "11",
+  "detail": "PRs shipped in 2026 \u00b7 #23 of 119. Most in @carbon/web-components",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Elysia Hwang",
+  "role": "Senior Software Development Manager, Carbon Design System",
+  "login": "elycheea",
+  "stat": "2",
+  "detail": "PRs shipped in 2025\u20132026",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Ethan Winters",
+  "role": "Development Lead, Carbon for AI",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Eunyoung Chung",
+  "role": "User Researcher",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Gadrielle Jane Garrido",
+  "role": "Visual Designer (Co-Op)",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Gavin R Clifford",
+  "role": "Group Product Manager, Product Experiences",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Gururaj J",
+  "role": "Software Developer, Carbon Design System",
+  "login": "gururajj77",
+  "stat": "81",
+  "detail": "PRs shipped in 2025 \u00b7 3 more in 2026",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Heloise Lui",
+  "role": "Front End Developer, Carbon Design System",
+  "login": "heloiselui",
+  "stat": "256",
+  "detail": "PRs shipped in 2026 \u00b7 #1 of 119. 9 for v12, 29 accessibility, most in @carbon/web-components",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Ignacio Becerra Aguilar",
+  "role": "AI Engineer, Carbon Design System",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Jeff Chew",
+  "role": "Head of Engineering, Carbon Design System",
+  "login": "jeffchew",
+  "stat": "4",
+  "detail": "PRs shipped in 2025\u20132026",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Jeff Longshore",
+  "role": "Front End Developer, Carbon Signal / Carbon Community",
+  "login": null,
+  "stat": "1",
+  "detail": "PR shipped in 2025\u20132026",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Jessica Lin",
+  "role": "Design Lead for IBM Accessibility",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Judith Benjamin",
+  "role": "UX Content Designer, Carbon Design System",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Kenny Lam",
+  "role": "Senior Software Developer, Carbon Design System",
+  "login": "kennylam",
+  "stat": "125",
+  "detail": "PRs shipped in 2026 \u00b7 #3 of 119. 6 accessibility, most in @carbon/react",
+  "tag": "Widest impact",
+  "you": false
+ },
+ {
+  "name": "Kiran Ravindra",
+  "role": "UX Designer",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Kritvi Bhatia",
+  "role": "UX and Visual Designer, Carbon Design System",
+  "login": "Kritvi-bhatia17",
+  "stat": "18",
+  "detail": "PRs shipped in 2026 \u00b7 #16 of 119. Most in @carbon/styles. Plus 18 Figma kit issues",
+  "tag": null,
+  "you": true
+ },
+ {
+  "name": "Lauren Rice",
+  "role": "Senior Visual Design Lead, Carbon Design System",
+  "login": "laurenmrice",
+  "stat": "32",
+  "detail": "Figma kit issues filed in 2026 \u00b7 2 for v12 \u00b7 3 code PRs co-shipped",
+  "tag": "Top kit issue filer",
+  "you": false
+ },
+ {
+  "name": "Liz Barker",
+  "role": "Select T Acceleration Lead",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Louise McCarthy",
+  "role": "DesignOps and UX Designer, Carbon Design System",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Mahmoud Radwan",
+  "role": "Front-End Developer, Carbon Design System",
+  "login": "maradwan26",
+  "stat": "118",
+  "detail": "PRs shipped in 2026 \u00b7 #5 of 119. 11 for v12, 12 accessibility, most in @carbon/web-components",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Mary Jo Mueller",
+  "role": "Accessibility Standards Program Manager, Inclusive Design",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Namrata Singh",
+  "role": "Software Developer, IBM Accessibility",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Nandan Devadula",
+  "role": "Front End Developer, Carbon Design System",
+  "login": "devadula-nandan",
+  "stat": "57",
+  "detail": "PRs shipped in 2026 \u00b7 #9 of 119. 7 for v12, most in @carbon/react",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Nicole Keyes",
+  "role": "Cross-Software Program Owner",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Nikhil Tomar",
+  "role": "Software Developer, Carbon Design System",
+  "login": "2nikhiltom",
+  "stat": "14",
+  "detail": "PRs shipped in 2026 \u00b7 #20 of 119. Most in @carbon/react",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Olivia Carson",
+  "role": "Senior Design Lead, Carbon Design System",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Rachel Jacobs",
+  "role": "UX Design Manager",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Rich Kummer",
+  "role": "Design Lead, Carbon for IBM Products",
+  "login": "RichKummer",
+  "stat": "6",
+  "detail": "Figma kit issues filed in 2026 \u00b7 4 for v12",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Riddhi Bansal",
+  "role": "Associate Front-End Developer, Carbon Design System",
+  "login": "riddhybansal",
+  "stat": "48",
+  "detail": "PRs shipped in 2026 \u00b7 #10 of 119. Most in @carbon/web-components",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Robin Langerak",
+  "role": "Platform UXR Lead",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Rory McDonald",
+  "role": "",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Rucha Sohoni",
+  "role": "Full Stack Developer, Carbon Design System",
+  "login": "ruchas31",
+  "stat": "19",
+  "detail": "PRs shipped in 2026 \u00b7 #15 of 119. 13 for v12, most in @carbon/web-components",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Russ Bennett",
+  "role": "Senior Design Manager, Carbon Design System",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Sangeetha Babu",
+  "role": "Front End Developer, Carbon Design System",
+  "login": "sangeethababu9223",
+  "stat": "87",
+  "detail": "PRs shipped in 2026 \u00b7 #6 of 119. 5 accessibility, most in @carbon/react",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Scott Strubberg",
+  "role": "Product Manager / Development Manager, Carbon Design System",
+  "login": "sstrubberg",
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Shawn Koid",
+  "role": "Product Manager, Carbon for AI",
+  "login": "shawnkoid",
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Shunguo Yan",
+  "role": "AI Lead & Solution Architect, Accessibility Technologies",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Sinta Augustine",
+  "role": "Front End Developer, Carbon for IBM Products",
+  "login": null,
+  "stat": "13",
+  "detail": "PRs shipped in 2026 \u00b7 #22 of 119. 8 for v12, most in @carbon/react",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Stephanie Oh",
+  "role": "Visual Designer, Carbon Design System",
+  "login": "ohstephanie",
+  "stat": "1",
+  "detail": "Figma kit issue filed in 2026",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Tom Brunet",
+  "role": "STSM, Product Accessibility and Architecture, IBM Accessibility",
+  "login": null,
+  "stat": "2",
+  "detail": "PRs shipped in 2025\u20132026",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Tracey King",
+  "role": "Senior Visual & UX Designer, Carbon Design System",
+  "login": "kingtraceyj",
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Warren Blood",
+  "role": "Full Stack Developer, Carbon Design System",
+  "login": "warrenmblood",
+  "stat": "15",
+  "detail": "PRs shipped in 2025 \u00b7 3 more in 2026",
+  "tag": null,
+  "you": false
+ },
+ {
+  "name": "Will Scott",
+  "role": "Head of AI Technology, Carbon Design System",
+  "login": null,
+  "stat": null,
+  "detail": null,
+  "tag": null,
+  "you": false
+ }
+];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const AVC = [['#d0e2ff', '#002d9c'], ['#e8daff', '#491d8b'], ['#9ef0f0', '#004144'], ['#ffd6e8', '#740937'], ['#d6d7da', '#1e1f21']];
+function photo(p) {
+  const ini = p.name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  let h = 0; for (const ch of p.name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const [bg, fg] = AVC[h % AVC.length];
+  const L = encodeURIComponent(p.login || '');
+  const img = p.login ? `<img src="https://avatars.githubusercontent.com/${L}?s=176&v=4" data-alt="https://github.com/${L}.png?size=176" alt="" referrerpolicy="no-referrer" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.removeAttribute('data-alt')}else{this.remove()}">` : '';
+  return `<div class="ph" style="--avbg:${bg};--avfg:${fg}" aria-hidden="true"><b>${esc(ini)}</b>${img}</div>`;
+}
+const withData = TEAM.filter(p => p.stat).length;
+const prs = TEAM.filter(p => /PRs? shipped in 2026/.test(p.detail || '')).reduce((a, p) => a + (+p.stat || 0), 0);
+$('#facts').innerHTML = `<div><b>${TEAM.length}</b><span>people on the wall</span></div><div><b>${withData}</b><span>with highlights in the code and Figma kit data</span></div>`;
+const groups = {};
+TEAM.forEach(p => { const L = p.name[0].toUpperCase(); (groups[L] = groups[L] || []).push(p); });
+const letters = Object.keys(groups).sort();
+$('#letters').innerHTML = letters.map(L => `<a href="#L-${L}">${L}</a>`).join('');
+$('#wall').innerHTML = letters.map(L => `<section class="group" id="L-${L}"><h2>${L}</h2><div class="grid">${groups[L].map(p => `
+  <article class="card${p.you ? ' you' : ''}">
+    ${p.tag ? `<span class="aw">${esc(p.tag)}</span>` : ''}
+    ${photo(p)}
+    <div class="nm">${esc(p.name)}${p.you ? '<span class="youtag">You</span>' : ''}</div>
+    <div class="rl">${esc(p.role || 'Carbon team')}</div>
+    ${p.login ? `<a class="gh" href="https://github.com/${encodeURIComponent(p.login)}" target="_blank" rel="noopener">@${esc(p.login)}</a>` : ''}
+    <div class="hl">${p.stat ? `<div class="st">${esc(p.stat)}</div><div class="dt">${esc(p.detail)}</div>` : `<span class="bg">Beyond GitHub</span>`}</div>
+  </article>`).join('')}</div></section>`).join('') +
+  `<p class="note">Highlights come from merged PRs on Carbon’s <code>main</code> branch (author or co-author), new icon and pictogram files, and 2026 issues in the Carbon design kit repo. People marked “Beyond GitHub” lead work that doesn’t show up there: design direction, research, accessibility, product and program management, AI and partnerships.</p>`;
+// embedded in the story page: links back to the story switch the parent's tab
+if (document.documentElement.classList.contains('embedded')) document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="./"]'); if (!a) return;
+  try { const w = window.parent.__wrapped; if (!w) return; e.preventDefault(); const h = a.getAttribute('href').split('#')[1]; w.showStory(h || null); } catch (x) {}
+});
+}
+</script>
+</body>
+</html>

@@ -54,7 +54,9 @@ a{color:inherit}
 .fab.onblue{background:#1e1f21}.fab.onblue:hover{background:#5c5e60}
 /* the dashboard view */
 #dashView{position:fixed;left:0;right:0;bottom:0;top:48px;z-index:10;background:#fff}
-#dashView[hidden]{display:none}
+#dashView[hidden],#teamView[hidden]{display:none}
+#teamView{position:fixed;left:0;right:0;bottom:0;top:48px;z-index:10;background:#fff}
+#teamFrame{width:100%;height:100%;border:0;display:block}
 body.dash .prog{display:none}
 #dashFrame{width:100%;height:100%;border:0;display:block}
 body.dash{overflow:hidden}
@@ -147,10 +149,11 @@ button::after,.btn::after{content:"→";position:absolute;right:16px}
 </style>
 </head>
 <body>
-<div class="bar"><nav class="tabs" aria-label="Site"><a class="tab" href="#start" id="tabStory" aria-current="page"><span class="long">Carbon year wrapped 2026</span><span class="short">Wrapped 2026</span></a><a class="tab" href="#dashboard" id="tabDash">Full dashboard</a></nav><span class="v12tag" title="Styled with Carbon v12 preview tokens">v12 preview</span></div>
+<div class="bar"><nav class="tabs" aria-label="Site"><a class="tab" href="#start" id="tabStory" aria-current="page"><span class="long">Carbon year wrapped 2026</span><span class="short">Wrapped 2026</span></a><a class="tab" href="#dashboard" id="tabDash">Full dashboard</a><a class="tab" href="#team" id="tabTeam"><span class="long">Carbon team wall of fame</span><span class="short">Wall of fame</span></a></nav><span class="v12tag" title="Styled with Carbon v12 preview tokens">v12 preview</span></div>
 <a class="fab" id="fab" href="#signin"><svg class="spark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 3.9 2.1 5.5 6 6-3.9.5-5.5 2.1-6 6-.5-3.9-2.1-5.5-6-6 3.9-.5 5.5-2.1 6-6z" fill="currentColor"/><path d="M13.5 10.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z" fill="currentColor" opacity=".8"/></svg><span>See Your Year Wrapped</span></a>
 <div class="prog" id="prog"></div>
 <div id="dashView" hidden><iframe id="dashFrame" title="Carbon, by numbers: full dashboard" src="dashboard.html?embed=1&amp;v=7"></iframe></div>
+<div id="teamView" class="dv" hidden><iframe id="teamFrame" title="Carbon team wall of fame" src="team.html?embed=1&amp;v=1"></iframe></div>
 
 <main id="team"></main>
 <section class="slide blue" id="signin" aria-labelledby="siTitle">
@@ -196,7 +199,7 @@ const slides = [
   ['dark', 'Pull requests merged in 2026', `<p class="big" data-n="${T.prs26}">${fmt(T.prs26)}</p><p class="h">up ${up}% on 2025</p><p class="p">${fmt(T.opened26)} opened, ${fmt(T.feat26)} features and ${fmt(T.fix26)} fixes. The busiest month was ${MONL[peakI]}, with ${T.months[peakI]} merges.</p>`, cols(T.months, peakI, MON.map(m => m[0]))],
   ['pur', 'People who shipped to Carbon', `<p class="big" data-n="${T.contrib26}">${T.contrib26}</p><p class="h">contributors, ${T.new26} of them brand new</p>`, `<p class="p">${pct(T.new26, T.contrib26)}% made their first-ever Carbon contribution this year. Most shipping happens on ${T.weekday}s.</p>`],
   ['tea', 'v12 took shape', `<p class="big" data-n="${T.migrated}">${T.migrated}</p><p class="h">components moved into Carbon core</p>`, `<div class="tiles"><div class="tile"><div class="v">${T.new_comp26}</div><div class="l">brand-new components</div></div><div class="tile"><div class="v">${T.v12}</div><div class="l">v12 pull requests</div></div><div class="tile"><div class="v">${T.alphas}</div><div class="l">v12 alpha releases since 30 Sep</div></div><div class="tile"><div class="v">${T.adrs}</div><div class="l">architecture decision records</div></div></div>`],
-  ['pur', 'Designers drew the system', `<p class="big" data-n="${T.design.icons_added['2026'].icons + T.design.icons_added['2026'].pictograms}">${T.design.icons_added['2026'].icons + T.design.icons_added['2026'].pictograms}</p><p class="h">new icons and pictograms in 2026</p><p class="p">${T.design.drops['2026']} monthly drops, growing the library to ${fmt(T.design.library_total)} pieces.</p>`, `<div class="tiles"><div class="tile"><div class="v">${T.design.intent_to_code.length}/${T.designkit.intent_comps.length}</div><div class="l">v12 Figma designs already shipped in code</div></div><div class="tile"><div class="v">${T.designkit.v12}</div><div class="l">v12 Figma kit updates</div></div><div class="tile"><div class="v">Payload</div><div class="l">carbondesignsystem.com rebuilt off Gatsby</div></div><div class="tile"><div class="v">${T.designkit.cond_done}/${T.designkit.cond_total}</div><div class="l">condensed components shipped in Figma</div></div></div>`],
+  ['pur', 'Designers drew the system', `<p class="big" data-n="${T.design.icons_added['2026'].icons + T.design.icons_added['2026'].pictograms}">${T.design.icons_added['2026'].icons + T.design.icons_added['2026'].pictograms}</p><p class="h">new icons and pictograms in 2026</p><p class="p">${T.design.drops['2026']} monthly drops, growing the library to ${fmt(T.design.library_total)} pieces.</p><p class="p" style="font-size:15px;opacity:.85">And that’s only what shows up in GitHub. Most design work lives in Figma, critiques, research and conversations no repo can count.</p>`, `<div class="tiles"><div class="tile"><div class="v">${T.design.intent_to_code.length}/${T.designkit.intent_comps.length}</div><div class="l">v12 Figma designs already shipped in code</div></div><div class="tile"><div class="v">${T.designkit.v12}</div><div class="l">v12 Figma kit updates</div></div><div class="tile"><div class="v">Payload</div><div class="l">carbondesignsystem.com rebuilt off Gatsby</div></div><div class="tile"><div class="v">${T.designkit.cond_done}/${T.designkit.cond_total}</div><div class="l">condensed components shipped in Figma</div></div></div>`],
   ['b80', 'AI joined the workflow', `<p class="big" data-n="${pct(T.ai_rev, T.ai_base)}">${pct(T.ai_rev, T.ai_base)}<small>%</small></p><p class="h">of new PRs reviewed by AI since August</p>`, `<p class="p">${fmt(T.ai_total)} PRs carry the <code>AIReviewed</code> label. AI agents get repo instructions in an <code>AGENTS.md</code> file, added in February. Since July, an assistant named Bob does a first-pass triage on new bug reports.</p>`],
   ['mag', 'Accessibility', `<p class="big" data-n="${T.a11y26}">${T.a11y26}</p><p class="h">accessibility PRs merged</p>`, `<p class="p">Plus ${T.a11y_issues26} accessibility issues closed, covering keyboard paths, screen-reader announcements, focus and contrast.</p>`],
   ['dark', 'Release train', `<p class="big" data-n="${T.minors26}">${T.minors26}</p><p class="h">minor releases, one every ${T.days} days</p>`, `<p class="p">The biggest was <b>${esc(T.biggest_release.tag)}</b> on ${esc(T.biggest_release.date)}: ${T.biggest_release.feat} features and ${T.biggest_release.fix} fixes.</p>`],
@@ -424,16 +427,16 @@ addEventListener('scroll', () => { if (document.body.classList.contains('dash'))
 const frame = $('#dashFrame');
 let storyY = 0;
 const fdoc = () => { try { return frame.contentDocument; } catch (e) { return null; } };
-function setTab(id) { ['tabStory', 'tabDash'].forEach(x => { const el = document.getElementById(x); if (x === id) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); }); }
+function setTab(id) { ['tabStory', 'tabDash', 'tabTeam'].forEach(x => { const el = document.getElementById(x); if (x === id) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); }); }
 function showDash(section) {
   if (!document.body.classList.contains('dash')) { storyY = scrollY; document.documentElement.classList.remove('snap'); }
-  document.body.classList.add('dash'); $('#dashView').hidden = false; setTab('tabDash'); hookFrame(); fabCheck();
+  document.body.classList.add('dash'); $('#teamView').hidden = true; $('#dashView').hidden = false; setTab('tabDash'); hookFrame(); fabCheck();
   const go = () => { const d = fdoc(); if (!d) return; const el = section ? d.getElementById(section) : null; frame.contentWindow.scrollTo({top: el ? el.getBoundingClientRect().top + frame.contentWindow.scrollY - 8 : (section ? frame.contentWindow.scrollY : 0), behavior: el ? 'smooth' : 'auto'}); dashSpy(); };
   if (fdoc() && fdoc().readyState === 'complete') go(); else frame.addEventListener('load', go, {once: true});
 }
 function showStory(target) {
   const wasDash = document.body.classList.contains('dash');
-  document.body.classList.remove('dash'); $('#dashView').hidden = true;
+  document.body.classList.remove('dash'); $('#dashView').hidden = true; $('#teamView').hidden = true;
   if (wasDash) scrollTo(0, storyY);
   requestAnimationFrame(() => { document.documentElement.classList.add('snap'); if (target) document.getElementById(target).scrollIntoView({behavior: 'smooth'}); });
   setTab('tabStory'); fabCheck();
@@ -444,7 +447,13 @@ function dashSpy() {
 }
 function hookFrame() { try { const w = frame.contentWindow; w.removeEventListener('scroll', dashSpy); w.addEventListener('scroll', dashSpy, {passive: true}); } catch (e) {} }
 hookFrame(); frame.addEventListener('load', () => { hookFrame(); if (document.body.classList.contains('dash')) dashSpy(); });
-['.bar'].forEach(sel => document.querySelector(sel).addEventListener('wheel', e => { if (!document.body.classList.contains('dash')) return; try { frame.contentWindow.scrollBy(0, e.deltaY); e.preventDefault(); } catch (x) {} }, {passive: false}));
+['.bar'].forEach(sel => document.querySelector(sel).addEventListener('wheel', e => { if (!document.body.classList.contains('dash') || $('#dashView').hidden) return; try { frame.contentWindow.scrollBy(0, e.deltaY); e.preventDefault(); } catch (x) {} }, {passive: false}));
+function showTeam() {
+  if (!document.body.classList.contains('dash')) { storyY = scrollY; document.documentElement.classList.remove('snap'); }
+  document.body.classList.add('dash'); $('#dashView').hidden = true; $('#teamView').hidden = false; setTab('tabTeam'); fabCheck();
+}
+$('#tabTeam').addEventListener('click', e => { e.preventDefault(); showTeam(); try { history.replaceState(null, '', '#team'); } catch (x) {} });
+['.bar'].forEach(sel => document.querySelector(sel).addEventListener('wheel', e => { if ($('#teamView').hidden) return; try { $('#teamFrame').contentWindow.scrollBy(0, e.deltaY); e.preventDefault(); } catch (x) {} }, {passive: false}));
 $('#tabDash').addEventListener('click', e => { e.preventDefault(); showDash(); try { history.replaceState(null, '', '#dashboard'); } catch (x) {} });
 $('#tabStory').addEventListener('click', e => { e.preventDefault(); showStory(); scrollTo({top: 0, behavior: 'smooth'}); try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {} });
 $('#fab').addEventListener('click', e => { e.preventDefault(); showStory('signin'); });
@@ -460,7 +469,7 @@ addEventListener('scroll', fabTone, {passive: true}); addEventListener('resize',
 // used by the embedded dashboard's own links back to the story
 window.__wrapped = {showStory, showDash};
 // open straight on the dashboard from a link like #dashboard or #dashboard-ai
-{ const m = location.hash.match(/^#dashboard(?:-([a-z0-9]+))?$/); if (m) showDash(m[1]); }
+{ const m = location.hash.match(/^#dashboard(?:-([a-z0-9]+))?$/); if (m) showDash(m[1]); else if (location.hash === '#team') showTeam(); }
 
 // shared link ?u=
 try { const u = new URLSearchParams(location.search).get('u'); if (u) { $('#u').value = u; $('#form').requestSubmit(); } } catch (e) {}

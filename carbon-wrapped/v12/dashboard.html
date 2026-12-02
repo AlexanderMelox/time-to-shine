@@ -68,6 +68,8 @@ section h2{font-size:clamp(34px,4.2vw,52px);font-weight:300;letter-spacing:-.01e
 section h2 .num{display:none}
 section h2::before{content:"";display:inline-block;width:20px;height:20px;margin-right:16px;vertical-align:4px;background:var(--key,#0f62fe)}
 #headline{--key:#0f62fe}#summary{--key:#1e1f21}#people{--key:#6929c4}#prs{--key:#1e1f21}#issues{--key:#8d8e91}#ai{--key:#002d9c}#a11y{--key:#9f1853}#platform{--key:#005d5d}#docs{--key:#6929c4}#releases{--key:#1e1f21}#collab{--key:#005d5d}#awards{--key:#0f62fe}#method{--key:#8d8e91}#design{--key:#8a3ffc}
+.dnote{font-size:20px;line-height:1.45;font-weight:300;max-width:820px;margin:0 0 16px;padding-left:20px;box-shadow:inset 4px 0 0 #8a3ffc}
+.dnote b{font-weight:600}
 section .sub{color:var(--text2);margin:0 0 40px;max-width:680px;font-size:16px}
 h3{font-size:16px;font-weight:600;margin:0 0 8px}
 code{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere}
@@ -217,6 +219,10 @@ header.site .tabs1 a[aria-current=page]{background:transparent;color:#fff;box-sh
 
 .lb li{border-bottom:0}
 .lb{border-top:0}
+
+.lb li .bar{display:none!important}
+.lb li{padding:10px 0}
+.lb li .r{white-space:nowrap}
 .v12tag{margin-left:auto;align-self:center;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;background:#0f62fe;color:#fff;white-space:nowrap}
 /* Carbon v12: radius tokens */
 .tiles{gap:8px}.tile{border-radius:8px}
@@ -240,7 +246,7 @@ details.tv summary{border-radius:4px}
 <div class="tip" id="tip" role="tooltip"></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
 <header class="site">
-  <div class="bar"><nav class="tabs" aria-label="Site"><a class="tab" href="./"><span class="long">Carbon year wrapped 2026</span><span class="short">Wrapped 2026</span></a><a class="tab" href="dashboard.html" aria-current="page">Full dashboard</a></nav><span class="v12tag" title="Styled with Carbon v12 preview tokens">v12 preview</span></div>
+  <div class="bar"><nav class="tabs" aria-label="Site"><a class="tab" href="./"><span class="long">Carbon year wrapped 2026</span><span class="short">Wrapped 2026</span></a><a class="tab" href="dashboard.html" aria-current="page">Full dashboard</a><a class="tab" href="team.html"><span class="long">Carbon team wall of fame</span><span class="short">Wall of fame</span></a></nav><span class="v12tag" title="Styled with Carbon v12 preview tokens">v12 preview</span></div>
 </header>
 <a class="fab" href="./#signin"><svg class="spark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 3.9 2.1 5.5 6 6-3.9.5-5.5 2.1-6 6-.5-3.9-2.1-5.5-6-6 3.9-.5 5.5-2.1 6-6z" fill="currentColor"/><path d="M13.5 10.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z" fill="currentColor" opacity=".8"/></svg><span>See Your Year Wrapped</span></a>
 <aside class="toc" id="toc" aria-label="On this page"><p class="toch"><span>On this page</span><span class="cur" aria-hidden="true"></span></p><nav><a href="#headline">Headline</a><a href="#summary">Summary</a><a href="#people">Contributors</a><a href="#prs">Pull requests</a><a href="#issues">Issues</a><a href="#ai">AI</a><a href="#a11y">Accessibility</a><a href="#platform">Platform &amp; v12</a><a href="#design">Design</a><a href="#docs">Docs</a><a href="#releases">Releases</a><a href="#collab">Collaboration</a><a href="#awards">Highlights</a><a href="#method">Source</a></nav></aside>
@@ -352,7 +358,8 @@ details.tv summary{border-radius:4px}
 
 <section id="design"><div class="wrap">
   <h2><span class="num">08b</span>Design: the designers’ view</h2>
-  <p class="sub">What Carbon’s designers shipped: icons and pictograms in the main repo, v12 design intent that went from Figma to code, the website move to PayloadCMS, and the Figma kit itself (tracked in <code>carbon-design-kit</code>).</p>
+  <p class="dnote"><b>These numbers don’t do designers justice.</b> Most design work never touches GitHub: it happens in Figma files, critiques, research sessions, workshops, Slack threads and the countless conversations that shape a component before a line of code exists. What follows is only the part that leaves a trace in the repos.</p>
+  <p class="sub">What did leave a trace: icons and pictograms in the main repo, v12 design intent that went from Figma to code, the website move to PayloadCMS, and the Figma kit itself (tracked in <code>carbon-design-kit</code>).</p>
   <div class="tiles" id="dsTiles"></div>
   <div class="cols c2" style="margin-top:16px">
     <div class="card"><h3>New icons and pictograms per month</h3>
@@ -506,7 +513,7 @@ $('#yoy').innerHTML = `<thead><tr><th>Metric</th><th class="n">2025</th><th clas
   }).join('') + '</tbody>';
 
 // ---------- leaderboards ----------
-const lb = (items, color, people = true) => { const m = Math.max(...items.map(i => i.value), 1); return items.map((it, i) => `<li><span class="r">${String(i + 1).padStart(2, '0')}</span><span class="who">${people ? av(it.name) : ''}<span>${esc(it.name)}</span></span><span class="v">${fmt(it.value)}</span><span class="bar"><i style="width:${(it.value / m * 100).toFixed(1)}%;background:${color}"></i></span></li>`).join(''); };
+const lb = (items, color, people = true) => { const m = Math.max(...items.map(i => i.value), 1); const rk = items.map((it, i) => items.findIndex(x => x.value === it.value) + 1); const tie = i => items.filter(x => x.value === items[i].value).length > 1; return items.map((it, i) => `<li><span class="r"${tie(i) ? ` title="Tied at #${rk[i]}"` : ''}>${tie(i) ? '=' : ''}${String(rk[i]).padStart(2, '0')}</span><span class="who">${people ? av(it.name) : ''}<span>${esc(it.name)}</span></span><span class="v">${fmt(it.value)}</span><span class="bar"><i style="width:${(it.value / m * 100).toFixed(1)}%;background:${color}"></i></span></li>`).join(''); };
 function renderBoards(y) {
   const b = D.boards[y]; const col = y === '2025' ? C25 : y === '2026' ? C26 : '#0f62fe';
   const defs = [['Top contributors by merged PRs', b.prs], ['Top contributors by commits (incl. co-authored)', b.commits], ['Widest impact: packages touched', b.packages], ['Top accessibility contributors', b.a11y], ['Top documentation contributors', b.docs], ['Top test contributors', b.tests]];
@@ -682,7 +689,7 @@ $('#comps').innerHTML = `<p style="margin:0 0 6px;font-size:13px;color:var(--tex
   $('#f2c').innerHTML = `<p style="margin:0 0 8px;font-size:14px">Designers updated <b>${D.designkit.intent_comps.length} components</b> with v12 design intent in Figma. <b>${G.intent_to_code.length}</b> of them already have v12 code PRs on <code>main</code>:</p>
     <div class="chips" style="margin-bottom:16px">${G.intent_to_code.map(c => `<span class="chip b">${esc(c)}</span>`).join('')}</div>
     <p style="margin:0 0 8px;font-size:14px">Kit designers who also co-shipped code in 2026:</p>
-    <ol class="lb">${G.co_shippers.map((x, i) => `<li><span class="r">0${i + 1}</span><span class="who">${av(x.name)}<span>${esc(x.name)}</span></span><span class="v">${x.value} PRs</span></li>`).join('')}</ol>`;
+    <ol class="lb">${G.co_shippers.map((x, i) => `<li><span class="r">${String(i + 1).padStart(2, '0')}</span><span class="who">${av(x.name)}<span>${esc(x.name)}</span></span><span class="v">${x.value} PRs</span></li>`).join('')}</ol>`;
   const w = G.website;
   $('#web').innerHTML = `<p style="margin:0 0 12px;font-size:14px">The Gatsby-based site was archived on <b>${w.archived}</b>; carbondesignsystem.com now runs on <b>PayloadCMS</b>.</p>
     <div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr))">
