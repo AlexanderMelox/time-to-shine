@@ -99,9 +99,8 @@ footer,footer.foot{padding-bottom:104px!important}
 .bar:has(.tabs){border-bottom:1px solid #323335;box-sizing:border-box}
 
 
-.aw{max-width:none!important;white-space:nowrap}
-.card{container-type:inline-size}
-@container (max-width:290px){.aw{position:static!important;align-self:flex-start;order:-1;margin-bottom:8px}}
+.nm:has(.aw){display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:4px}
+.aw{position:static!important;display:inline-block;max-width:none!important;white-space:nowrap;margin:0!important;font-weight:400;font-size:10.5px!important;padding:2px 7px!important;letter-spacing:-.01em}
 .v12tag{margin-left:auto;align-self:center;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;background:#0f62fe;color:#fff;white-space:nowrap}
 .card{border-radius:8px}.ph{border-radius:50%}.fab{border-radius:999px}.aw,.hl .bg{border-radius:999px}
 
@@ -248,7 +247,7 @@ const TEAM = [
   ],
   "focus": "Builds Carbon for IBM Products",
   "you": false,
-  "tag": "Top IBM Products contributor"
+  "tag": "#1 in IBM Products"
  },
  {
   "name": "Anamika T S",
@@ -509,7 +508,7 @@ const TEAM = [
   ],
   "focus": "Leads Carbon for AI engineering",
   "you": false,
-  "tag": "Top AI chat contributor"
+  "tag": "#1 in AI chat"
  },
  {
   "name": "Eunyoung Chung",
@@ -1326,9 +1325,8 @@ const slug = s => s.toLowerCase().replace(/[^a-z]+/g, '-');
 $('#wall').innerHTML = `<nav class="rgnav" aria-label="Roles">${sections.map(([n]) => `<a href="#${slug(n)}">${n}<span>${byGroup[n].length}</span></a>`).join('')}</nav>` + sections.map(([n, d]) => `<section class="rg" id="${slug(n)}"><h2>${n}<span>${byGroup[n].length}</span></h2>${d ? `<p class="rgd">${d}</p>` : ''}<div class="grid">${byGroup[n].map(card).join('')}</div></section>`).join('');
 function card(p) { return `
   <article class="card${p.you ? ' you' : ''}${p.hl.length ? '' : ' quiet'}">
-    ${p.tag ? `<span class="aw">${esc(p.tag)}</span>` : ''}
     ${photo(p)}
-    <div class="nm">${esc(p.name)}${p.you ? '<span class="youtag">You</span>' : ''}</div>
+    <div class="nm">${esc(p.name)}${p.you ? '<span class="youtag">You</span>' : ''}${p.tag ? `<span class="aw">${esc(p.tag)}</span>` : ''}</div>
     <div class="rl">${esc(p.role || 'Carbon team')}</div>
     <div class="fc">${esc(p.focus)}</div>
     <div class="hl">${p.hl.length ? p.hl.map((h, i) => `<div class="row${i ? '' : ' lead'}"><span class="n">${esc(h.n)}</span><span class="l">${esc(h.l)}</span></div>`).join('') : `<p class="bgn">Their 2026 work lives beyond GitHub, in strategy, research, standards, design reviews and the decisions that shape Carbon.</p>`}</div>
