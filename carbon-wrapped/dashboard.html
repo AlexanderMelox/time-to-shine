@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>try{if(window.top!==window.self||/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embedded")}catch(e){document.documentElement.classList.add("embedded")}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carbon, by numbers · Carbon Year Wrapped</title>
@@ -162,6 +163,10 @@ header.site .sub a.on{color:#fff;border-bottom-color:#fff}
 .prog{top:86px!important}
 html{scroll-padding-top:96px!important}
 @media(max-width:600px){header.site .bar{gap:8px}header.site .bar .t{display:none}header.site .tabs1{gap:8px}header.site .tabs1 a{padding:6px 8px}}
+
+html.embedded header.site,html.embedded .prog{display:none!important}
+html.embedded{scroll-padding-top:8px!important}
+header.site .tabs1 a[aria-current=page]{background:transparent;box-shadow:inset 0 -2px 0 #fff}
 </style>
 </head>
 <body>
@@ -622,6 +627,12 @@ $('#facts').innerHTML = facts.map(([t, w, why]) => `<div class="award${w ? '' : 
 { const links = [...document.querySelectorAll('header.site .sub a')]; const byId = Object.fromEntries(links.map(a => [a.getAttribute('href').slice(1), a]));
   const spy = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; links.forEach(a => a.classList.remove('on')); const a = byId[e.target.id]; if (a) { a.classList.add('on'); const box = a.parentElement, l = a.offsetLeft, r = l + a.offsetWidth; if (l < box.scrollLeft || r > box.scrollLeft + box.clientWidth) box.scrollLeft = l - 24; } }), {rootMargin: '-100px 0px -60% 0px'});
   Object.keys(byId).forEach(id => { const s = document.getElementById(id); if (s) spy.observe(s); }); }
+
+// ---------- embedded: links back to the story switch the parent's tab ----------
+if (document.documentElement.classList.contains('embedded')) document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="./"]'); if (!a) return;
+  try { const w = window.parent.__wrapped; if (!w) return; e.preventDefault(); const h = a.getAttribute('href').split('#')[1]; w.showStory(h || null); if (!h) window.parent.scrollTo({top: 0}); } catch (x) {}
+});
 
 // ---------- scroll progress (same as the story) ----------
 { const pb = document.getElementById('prog'); addEventListener('scroll', () => { const h = document.documentElement; pb.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%'; }, {passive: true}); }
