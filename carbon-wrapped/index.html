@@ -24,7 +24,7 @@ a{color:inherit}
 .light :focus-visible{outline-color:var(--blue)}
 .bar{position:fixed;inset:0 0 auto 0;height:48px;z-index:30;display:flex;align-items:center;gap:16px;padding:0 max(4vw,16px);background:#161616;font-size:14px}
 .bar b{font-weight:600}.bar span.t{font-weight:400;color:var(--g30);margin-left:12px}
-.bar a.home{display:flex;align-items:center;text-decoration:none;color:#fff;padding:6px 10px;margin-left:-10px;white-space:nowrap}
+.bar a.home{display:flex;align-items:center;height:48px;text-decoration:none;color:#fff;padding:0 12px;margin-left:-12px;white-space:nowrap}
 .bar a.home:hover,.bar a.home:focus-visible{background:#525252}
 .bar a.home:hover span.t{color:#fff}
 .bar nav{margin-left:auto;display:flex;gap:24px}
@@ -35,17 +35,8 @@ a{color:inherit}
 /* selected tab: a line beneath, nothing else changes */
 .bar nav a{height:48px;display:flex;align-items:center}
 .bar nav #tabDash[aria-current=page]{box-shadow:inset 0 3px 0 #0f62fe;color:#fff}
-/* second-level menu */
-.sub{position:fixed;top:48px;left:0;right:0;z-index:30;background:#393939;border-top:1px solid #525252}
-.sub[hidden]{display:none}
-.subin{display:flex;overflow-x:auto;padding:0 max(4vw,16px);scrollbar-width:none}.subin::-webkit-scrollbar{display:none}
-.sub a{flex:none;color:#c6c6c6;text-decoration:none;font-size:14px;height:40px;display:flex;align-items:center;padding:0 16px;white-space:nowrap}
-.sub a:first-child{margin-left:-16px}
-.sub a:hover{color:#fff;background:#525252}
-.sub a.on{color:#fff;box-shadow:inset 0 3px 0 #0f62fe}
-body.dash .prog{top:86px}
 /* the dashboard view */
-#dashView{position:fixed;left:0;right:0;bottom:0;top:89px;z-index:10;background:#fff}
+#dashView{position:fixed;left:0;right:0;bottom:0;top:48px;z-index:10;background:#fff}
 #dashView[hidden]{display:none}
 #dashFrame{width:100%;height:100%;border:0;display:block}
 body.dash{overflow:hidden}
@@ -125,7 +116,6 @@ button::after,.btn::after{content:"→";position:absolute;right:16px}
 <body>
 <div class="bar"><a class="home" href="#start" id="tabStory" aria-current="page"><b>Carbon</b><span class="t">Year Wrapped 2026</span></a>
   <nav aria-label="Site"><a href="#signin" id="tabYou">Your Wrapped</a><a href="#dashboard" id="tabDash">Full dashboard</a></nav></div>
-<nav class="sub" id="sub" aria-label="Dashboard sections" hidden><div class="subin"><a href="#dashboard-headline" data-s="headline">Headline</a><a href="#dashboard-summary" data-s="summary">Summary</a><a href="#dashboard-people" data-s="people">Contributors</a><a href="#dashboard-prs" data-s="prs">Pull requests</a><a href="#dashboard-issues" data-s="issues">Issues</a><a href="#dashboard-ai" data-s="ai">AI</a><a href="#dashboard-a11y" data-s="a11y">Accessibility</a><a href="#dashboard-platform" data-s="platform">Platform &amp; v12</a><a href="#dashboard-docs" data-s="docs">Docs</a><a href="#dashboard-releases" data-s="releases">Releases</a><a href="#dashboard-collab" data-s="collab">Collaboration</a><a href="#dashboard-awards" data-s="awards">Highlights</a><a href="#dashboard-method" data-s="method">Method</a></div></nav>
 <div class="prog" id="prog"></div>
 <div id="dashView" hidden><iframe id="dashFrame" title="Carbon, by numbers: full dashboard" src="dashboard.html?embed=1&amp;v=7"></iframe></div>
 
@@ -397,19 +387,19 @@ const prog = $('#prog');
 addEventListener('scroll', () => { if (document.body.classList.contains('dash')) return; const h = document.documentElement; prog.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%'; }, {passive: true});
 
 // ---------- tabs: story <-> full dashboard on the same page ----------
-const frame = $('#dashFrame'), sub = $('#sub'), subLinks = [...sub.querySelectorAll('a')];
+const frame = $('#dashFrame');
 let storyY = 0;
 const fdoc = () => { try { return frame.contentDocument; } catch (e) { return null; } };
 function setTab(id) { ['tabStory', 'tabYou', 'tabDash'].forEach(x => { const el = document.getElementById(x); if (x === id) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); }); }
 function showDash(section) {
   if (!document.body.classList.contains('dash')) { storyY = scrollY; document.documentElement.classList.remove('snap'); }
-  document.body.classList.add('dash'); $('#dashView').hidden = false; sub.hidden = false; setTab('tabDash'); hookFrame();
+  document.body.classList.add('dash'); $('#dashView').hidden = false; setTab('tabDash'); hookFrame();
   const go = () => { const d = fdoc(); if (!d) return; const el = section ? d.getElementById(section) : null; frame.contentWindow.scrollTo({top: el ? el.getBoundingClientRect().top + frame.contentWindow.scrollY - 8 : (section ? frame.contentWindow.scrollY : 0), behavior: el ? 'smooth' : 'auto'}); dashSpy(); };
   if (fdoc() && fdoc().readyState === 'complete') go(); else frame.addEventListener('load', go, {once: true});
 }
 function showStory(target) {
   const wasDash = document.body.classList.contains('dash');
-  document.body.classList.remove('dash'); $('#dashView').hidden = true; sub.hidden = true;
+  document.body.classList.remove('dash'); $('#dashView').hidden = true;
   if (wasDash) scrollTo(0, storyY);
   requestAnimationFrame(() => { document.documentElement.classList.add('snap'); if (target) document.getElementById(target).scrollIntoView({behavior: 'smooth'}); });
   setTab(target === 'signin' || target === 'me' ? 'tabYou' : 'tabStory');
@@ -417,18 +407,13 @@ function showStory(target) {
 function dashSpy() {
   const w = frame.contentWindow, d = fdoc(); if (!d || !d.body) return;
   const h = d.documentElement; prog.style.width = (100 * w.scrollY / Math.max(1, h.scrollHeight - w.innerHeight)) + '%';
-  let cur = subLinks[0];
-  for (const a of subLinks) { const s = d.getElementById(a.dataset.s); if (s && s.getBoundingClientRect().top <= 120) cur = a; }
-  subLinks.forEach(a => a.classList.toggle('on', a === cur));
-  const box = cur.parentElement, l = cur.offsetLeft, r = l + cur.offsetWidth; if (l < box.scrollLeft || r > box.scrollLeft + box.clientWidth) box.scrollLeft = l - 24;
 }
 function hookFrame() { try { const w = frame.contentWindow; w.removeEventListener('scroll', dashSpy); w.addEventListener('scroll', dashSpy, {passive: true}); } catch (e) {} }
 hookFrame(); frame.addEventListener('load', () => { hookFrame(); if (document.body.classList.contains('dash')) dashSpy(); });
-['.bar', '#sub'].forEach(sel => document.querySelector(sel).addEventListener('wheel', e => { if (!document.body.classList.contains('dash')) return; try { frame.contentWindow.scrollBy(0, e.deltaY); e.preventDefault(); } catch (x) {} }, {passive: false}));
+['.bar'].forEach(sel => document.querySelector(sel).addEventListener('wheel', e => { if (!document.body.classList.contains('dash')) return; try { frame.contentWindow.scrollBy(0, e.deltaY); e.preventDefault(); } catch (x) {} }, {passive: false}));
 $('#tabDash').addEventListener('click', e => { e.preventDefault(); showDash(); try { history.replaceState(null, '', '#dashboard'); } catch (x) {} });
 $('#tabStory').addEventListener('click', e => { e.preventDefault(); showStory(); scrollTo({top: 0, behavior: 'smooth'}); try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {} });
 $('#tabYou').addEventListener('click', e => { e.preventDefault(); showStory('signin'); });
-subLinks.forEach(a => a.addEventListener('click', e => { e.preventDefault(); showDash(a.dataset.s); try { history.replaceState(null, '', '#dashboard-' + a.dataset.s); } catch (x) {} }));
 // story view also marks "Your Wrapped" while the sign-in or personal slides are on screen
 const youIO = new IntersectionObserver(es => { if (document.body.classList.contains('dash')) return; const vis = es.some(e => e.isIntersecting); if (vis) setTab('tabYou'); else if (scrollY < $('#signin').offsetTop - innerHeight / 2) setTab('tabStory'); }, {threshold: .35});
 youIO.observe($('#signin'));
