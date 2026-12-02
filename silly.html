@@ -90,6 +90,7 @@ textarea{min-height:90px;resize:vertical}
 .knob[data-mood="meh"]{background:#FFE08A}
 .worknote{margin:16px 0 0;padding:10px 16px;border:3px dashed var(--line);border-radius:14px;background:var(--card);font-weight:600;color:var(--ink)}
 .worknote[hidden]{display:none}
+.opt{font-size:.6em;font-weight:400;font-family:inherit;letter-spacing:0;text-transform:none;opacity:.7;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -114,7 +115,7 @@ textarea{min-height:90px;resize:vertical}
     </section>
     <section class="sec">
       <span class="lab">Round 3</span>
-      <h2>The juicy details</h2>
+      <h2>The juicy details <span class="opt">(optional)</span></h2>
       <p class="sub">One tiny example beats a whole essay.</p>
       <div class="fields">
         <div><label class="fl" for="keep">Keep doing (don't change a thing)</label><textarea id="keep" maxlength="600" placeholder="The stuff that works"></textarea></div>
@@ -124,7 +125,7 @@ textarea{min-height:90px;resize:vertical}
     </section>
     <section class="sec">
       <span class="lab">Final round</span>
-      <h2>Sign it or stay mysterious</h2>
+      <h2>Sign it or stay mysterious <span class="opt">(optional)</span></h2>
       <div class="two" style="margin-top:14px">
         <div><label class="fl" for="nm">Your name (optional)</label><input id="nm" type="text" maxlength="60" autocomplete="off" placeholder="Secret agent mode is fine"></div>
         <div><label class="fl" for="rel">How often we hang out, work-wise</label>
