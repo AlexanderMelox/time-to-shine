@@ -541,5 +541,6 @@ setInterval(function(){i=(i+1)%R.length;document.querySelectorAll('.roll').forEa
 document.querySelectorAll('.roll .ticks i:first-child').forEach(function(t){t.classList.add('on')});
 setTimeout(function(){document.querySelectorAll('.roll .ticks i:first-child').forEach(function(t){t.classList.add('on')})},300);})();
 </script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.fab');if(a){try{gtag('event','see_your_year_wrapped_click',{page_title:document.title,cta_text:'See Your Year Wrapped'})}catch(x){}}},true);</script>
 </body>
 </html>
