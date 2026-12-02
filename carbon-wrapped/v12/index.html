@@ -159,6 +159,8 @@ footer,footer.foot{padding-bottom:104px!important}
 .pa{position:relative;width:36px;height:36px;border-radius:50%;overflow:hidden;flex:none}
 .pa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pi{display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#1e1f21;background:#d0e2ff}
+
+.upnote{margin-top:20px;max-width:560px;opacity:.9}
 .v12tag{margin-left:auto;align-self:center;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;background:#0f62fe;color:#fff;white-space:nowrap}
 /* Carbon v12: radius tokens */
 .fab,.pri,.sec,button,.btn{border-radius:999px}
@@ -393,10 +395,12 @@ function renderMe(p, login, profile) {
     if (Math.max(...mm, 0) > 0) S.push(['pur', 'Your rhythm', `<p class="h w" style="margin-top:0">${MONL[pkm]} was your month.</p><p class="p">${mm[pkm]} merged PRs that month.</p>`, cols(mm, pkm, MON.map(x => x[0]))]);
     S.push(['b80', 'Your Carbon persona', `<p class="big" style="font-size:clamp(56px,9vw,132px)">${ar[0]}</p>`, `<p class="p" style="margin-top:0">${ar[1]}</p>`]);
   } else if (!y.prs) {
-    S.push(['dark', 'Your 2026', `<p class="big">0</p><p class="h">merged PRs on main in 2026</p>`, `<p class="p">${p.y25.prs ? `In 2025 you shipped ${p.y25.prs} PRs to Carbon. We’d love to see you back in 2027.` : 'Your contributions so far are on other branches or repos.'}</p>`]);
+    S.push(['dark', 'Your 2026', `<p class="big">0</p><p class="h">merged PRs on main in 2026</p>`, `<p class="p">${p.y25.prs ? `In 2025 you shipped ${p.y25.prs} PRs to Carbon, and that work ships in every Carbon release today. Thank you.` : 'Your contributions so far are on other branches or repos.'}</p>`]);
   } else {
-    S.push(['dark', 'You shipped', `<p class="big" data-n="${y.prs}">${y.prs}</p><p class="h">pull requests merged</p>`,
-      `<div class="tiles"><div class="tile"><div class="v">#${rank}</div><div class="l">of ${N} contributors · top ${topPct}%</div></div><div class="tile"><div class="v">${yoy == null ? 'New' : (yoy >= 0 ? '+' : '') + yoy + '%'}</div><div class="l">${yoy == null ? 'no PRs in 2025' : `vs ${p.y25.prs} in 2025`}</div></div><div class="tile"><div class="v">${authored}</div><div class="l">as author</div></div><div class="tile"><div class="v">${co}</div><div class="l">as co-author</div></div></div>`]);
+    const down = yoy != null && yoy < 0;
+    const upNote = down ? `<p class="p upnote">${ecoAll > y.prs ? `And that’s just Carbon core: you shipped ${ecoAll} PRs across the Carbon family this year.` : `Fewer PRs than 2025, but every one of them is now part of Carbon, and you still finished in the top ${topPct}% of contributors.`}</p>` : '';
+    S.push(['dark', 'You shipped', `<p class="big" data-n="${y.prs}">${y.prs}</p><p class="h">pull requests merged</p>${upNote}`,
+      `<div class="tiles"><div class="tile"><div class="v">#${rank}</div><div class="l">of ${N} contributors · top ${topPct}%</div></div><div class="tile">${down ? (ecoAll > y.prs ? `<div class="v">${ecoAll}</div><div class="l">PRs across the Carbon family in 2026</div>` : `<div class="v">${p.y25.prs + y.prs}</div><div class="l">PRs across 2025–2026 · two years of shipping</div>`) : `<div class="v">${yoy == null ? 'New' : '+' + yoy + '%'}</div><div class="l">${yoy == null ? 'no PRs in 2025' : `vs ${p.y25.prs} in 2025`}</div>`}</div><div class="tile"><div class="v">${authored}</div><div class="l">as author</div></div><div class="tile"><div class="v">${co}</div><div class="l">as co-author</div></div></div>`]);
     const pk = p.months.indexOf(Math.max(...p.months));
     S.push(['pur', 'Your rhythm', `<p class="h w" style="margin-top:0">${MONL[pk]} was your month.</p><p class="p">${p.months[pk]} PRs merged that month${p.weekday ? `, and ${esc(p.weekday)} was your favourite day to ship` : ''}.</p>`, cols(p.months, pk, MON.map(m => m[0]))]);
     const pm = Math.max(...p.pk.map(x => x[1]), 1);
