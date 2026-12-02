@@ -81,7 +81,6 @@ textarea{min-height:96px;resize:vertical}
 .go:disabled{opacity:.5;cursor:default}
 .msg{font-size:.875rem;color:var(--ink2);min-height:1.4em;margin:0;flex:1 1 220px}
 .msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
-.opt{font-size:.6em;font-weight:400;font-family:inherit;letter-spacing:0;text-transform:none;opacity:.7;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -106,7 +105,7 @@ textarea{min-height:96px;resize:vertical}
     </section>
     <section class="sec">
       <div class="lab"><b>3 / 4</b> Notes</div>
-      <h2>Say a little more <span class="opt">(optional)</span></h2>
+      <h2>Say a little more</h2>
       <p class="sub">A quick example beats a long essay.</p>
       <div class="fields">
         <div><label class="fl" for="keep">Keep doing</label><textarea id="keep" maxlength="600" placeholder="What I do that helps"></textarea></div>
@@ -116,7 +115,7 @@ textarea{min-height:96px;resize:vertical}
     </section>
     <section class="sec">
       <div class="lab"><b>4 / 4</b> Sign</div>
-      <h2>Sign it, or don't <span class="opt">(optional)</span></h2>
+      <h2>Sign it, or don't</h2>
       <div class="two" style="margin-top:14px">
         <div><label class="fl" for="nm">Your name (optional)</label><input id="nm" type="text" maxlength="60" autocomplete="off" placeholder="Blank is fine"></div>
         <div><label class="fl" for="rel">How often we work together</label>
@@ -176,6 +175,7 @@ textarea{min-height:96px;resize:vertical}
     var r=refs[k],v=state.ratings[k],has=typeof v==='number';
     r.knob.style.top='calc((100% - 40px) * '+(has?(10-v)/9:0.5)+')';
     r.knob.classList.toggle('idle',!has);
+    r.knob.setAttribute('data-mood',!has?'':v<=3?'sad':v<=6?'meh':'happy');
     r.ledEls.forEach(function(l,i){
       var on=has&&i+1<=v;
       l.classList.toggle('on',on);
@@ -186,7 +186,15 @@ textarea{min-height:96px;resize:vertical}
     if(has){r.track.setAttribute('aria-valuenow',String(v));r.track.setAttribute('aria-valuetext',v+' out of 10, '+tagFor(v))}
     else{r.track.removeAttribute('aria-valuenow');r.track.setAttribute('aria-valuetext','not set')}
   }
-  function setVal(k,v){state.ratings[k]=v;paint(k)}
+  function note(){
+    if(!T.workOn)return;
+    var el=$('worknote');
+    if(!el){el=document.createElement('p');el.id='worknote';el.className='worknote';el.setAttribute('role','status');el.setAttribute('aria-live','polite');$('desk').after(el)}
+    var low=CH.filter(function(c){return typeof state.ratings[c.k]==='number'&&state.ratings[c.k]<=4}).map(function(c){return c.n});
+    el.textContent=low.length?T.workOn.replace('{list}',low.join(', ')):'';
+    el.hidden=!low.length;
+  }
+  function setVal(k,v){state.ratings[k]=v;paint(k);note()}
   function valFromY(track,y){
     var r=track.getBoundingClientRect();
     var t=Math.min(1,Math.max(0,(y-r.top-20)/(r.height-40)));

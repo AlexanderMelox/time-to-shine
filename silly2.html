@@ -88,6 +88,13 @@ textarea{min-height:90px;resize:vertical}
   .knob{transition:top .08s cubic-bezier(.3,1.6,.5,1)}
 }
 .opt{font-size:.6em;font-weight:400;font-family:inherit;letter-spacing:0;text-transform:none;opacity:.7;white-space:nowrap}
+
+.knob[data-mood="sad"]::after{top:26px;border:3px solid #12304A;border-bottom:0;border-radius:12px 12px 0 0}
+.knob[data-mood="meh"]::after{top:25px;height:0;border:0;border-top:3px solid #12304A;border-radius:0}
+.knob[data-mood="sad"]{background:#9FC5FF}
+.knob[data-mood="meh"]{background:#FFE08A}
+.worknote{margin:16px 0 0;padding:10px 16px;border:3px dashed var(--line);border-radius:14px;background:var(--card);font-weight:600;color:var(--ink)}
+.worknote[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -144,7 +151,7 @@ textarea{min-height:90px;resize:vertical}
 </div>
 <script>
 window.SIGNAL_LABELS={helpful:['Helpful','rescues stranded crew'],clarity:['Clear','signal, not static'],innovative:['Innovative','new planets found'],reliable:['Reliable','on time, every orbit'],knowledgeable:['Knowledgeable','star-map memorised']};
-window.SIGNAL_TEXT={tags:['Houston?','Wobbly orbit','Cruising','Smooth landing','Legendary'],sending:'Launching...',btn:'Launch it',sent:'Signal received! Ego safely re-entered the atmosphere. Thank you!',fail:'Signal lost in space. Try again?',empty:'Set a lever first.',three:'Cargo full: three words max.',already:'Already launched. Thank you, astronaut!',needSlide:'Every lever needs a setting. Check them all!',needWord:'Pick at least one word, please.'};
+window.SIGNAL_TEXT={tags:['Houston?','Wobbly orbit','Cruising','Smooth landing','Legendary'],sending:'Launching...',btn:'Launch it',sent:'Signal received! Ego safely re-entered the atmosphere. Thank you!',fail:'Signal lost in space. Try again?',empty:'Set a lever first.',three:'Cargo full: three words max.',already:'Already launched. Thank you, astronaut!',needSlide:'Every lever needs a setting. Check them all!',workOn:'Ouch. Noted on: {list}. I will work on it.',needWord:'Pick at least one word, please.'};
 (function(){
   var CH=[
     {k:'helpful',n:'Helpful',h:'easy to ask for help'},
@@ -184,6 +191,7 @@ window.SIGNAL_TEXT={tags:['Houston?','Wobbly orbit','Cruising','Smooth landing',
     var r=refs[k],v=state.ratings[k],has=typeof v==='number';
     r.knob.style.top='calc((100% - 40px) * '+(has?(10-v)/9:0.5)+')';
     r.knob.classList.toggle('idle',!has);
+    r.knob.setAttribute('data-mood',!has?'':v<=3?'sad':v<=6?'meh':'happy');
     r.ledEls.forEach(function(l,i){
       var on=has&&i+1<=v;
       l.classList.toggle('on',on);
@@ -194,7 +202,15 @@ window.SIGNAL_TEXT={tags:['Houston?','Wobbly orbit','Cruising','Smooth landing',
     if(has){r.track.setAttribute('aria-valuenow',String(v));r.track.setAttribute('aria-valuetext',v+' out of 10, '+tagFor(v))}
     else{r.track.removeAttribute('aria-valuenow');r.track.setAttribute('aria-valuetext','not set')}
   }
-  function setVal(k,v){state.ratings[k]=v;paint(k)}
+  function note(){
+    if(!T.workOn)return;
+    var el=$('worknote');
+    if(!el){el=document.createElement('p');el.id='worknote';el.className='worknote';el.setAttribute('role','status');el.setAttribute('aria-live','polite');$('desk').after(el)}
+    var low=CH.filter(function(c){return typeof state.ratings[c.k]==='number'&&state.ratings[c.k]<=4}).map(function(c){return c.n});
+    el.textContent=low.length?T.workOn.replace('{list}',low.join(', ')):'';
+    el.hidden=!low.length;
+  }
+  function setVal(k,v){state.ratings[k]=v;paint(k);note()}
   function valFromY(track,y){
     var r=track.getBoundingClientRect();
     var t=Math.min(1,Math.max(0,(y-r.top-20)/(r.height-40)));
