@@ -160,10 +160,7 @@ html.embedded .toc{top:0}
 .toc nav a{font-size:14px;line-height:1.3;color:#525252;text-decoration:none;padding:10px 16px 10px 24px;box-shadow:inset 2px 0 0 transparent}
 .toc nav a:hover{background:#e8e8e8;color:#161616}
 .toc nav a.on{color:#161616;font-weight:600;box-shadow:inset 3px 0 0 #0f62fe}
-@media(min-width:1100px){body{padding-right:256px}.tocbtn{display:none}}
-.tocbtn{position:fixed;right:16px;bottom:16px;z-index:16;height:48px;padding:0 20px;border:0;background:#161616;color:#fff;font:inherit;font-size:14px;cursor:pointer}
-.tocbtn:hover{background:#525252}
-@media(max-width:1099px){.toc{display:none;top:auto;bottom:72px;right:16px;left:auto;width:min(300px,calc(100vw - 32px));max-height:70vh;border:1px solid #c6c6c6;box-shadow:0 4px 16px rgba(0,0,0,.2);padding:20px 16px 12px 0}.toc.open{display:block}}
+body{padding-right:256px}
 .prog{top:45px!important}
 html{scroll-padding-top:64px!important}
 @media(max-width:600px){header.site .bar{gap:8px}header.site .bar .t{display:none}header.site .tabs1{gap:8px}header.site .tabs1 a{padding:6px 8px}}
@@ -182,7 +179,7 @@ header.site .tabs1 a[aria-current=page]{background:transparent;color:#fff;box-sh
     <nav class="tabs1" aria-label="Site"><a href="./#signin">Your Wrapped</a><a href="dashboard.html" aria-current="page">Full dashboard</a></nav></div>
 </header>
 <aside class="toc" id="toc" aria-label="On this page"><p class="toch">On this page</p><nav><a href="#headline">Headline</a><a href="#summary">Summary</a><a href="#people">Contributors</a><a href="#prs">Pull requests</a><a href="#issues">Issues</a><a href="#ai">AI</a><a href="#a11y">Accessibility</a><a href="#platform">Platform &amp; v12</a><a href="#docs">Docs</a><a href="#releases">Releases</a><a href="#collab">Collaboration</a><a href="#awards">Highlights</a><a href="#method">Method</a></nav></aside>
-<button class="tocbtn" id="tocbtn" type="button" aria-controls="toc" aria-expanded="false">Contents</button>
+
 
 <header class="hero"><div class="wrap">
   <div>
@@ -628,11 +625,6 @@ const facts = [
   ['Most commented PR', null, 'Needs comment counts'],
 ];
 $('#facts').innerHTML = facts.map(([t, w, why]) => `<div class="award${w ? '' : ' na'}" ><div class="t">${t}</div><div class="w">${w ? esc(w) : 'Not in public data'}</div><div class="why">${why}</div></div>`).join('');
-
-// ---------- contents button (narrow screens) ----------
-{ const btn = document.getElementById('tocbtn'), toc = document.getElementById('toc');
-  btn.addEventListener('click', () => { const o = toc.classList.toggle('open'); btn.setAttribute('aria-expanded', o); btn.textContent = o ? 'Close' : 'Contents'; });
-  toc.addEventListener('click', e => { if (e.target.closest('a') && toc.classList.contains('open')) { toc.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Contents'; } }); }
 
 // ---------- second-level menu: highlight the section in view ----------
 { const links = [...document.querySelectorAll('#toc nav a')]; const byId = Object.fromEntries(links.map(a => [a.getAttribute('href').slice(1), a]));
