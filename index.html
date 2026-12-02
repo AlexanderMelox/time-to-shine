@@ -57,7 +57,7 @@ h2{font:800 1.5rem/1.15 var(--disp);font-stretch:110%;margin:0 0 6px;text-wrap:b
 .knob.idle{opacity:.5}
 .track:focus-visible .knob{outline:3px solid var(--focus);outline-offset:2px}
 .out{font:500 1.15rem var(--mono);color:var(--desk-ink);min-height:1.4em}
-.tag{font:500 .68rem var(--mono);letter-spacing:.04em;color:var(--desk-dim);min-height:1.1em;text-align:center}
+.tag{font:500 .68rem var(--mono);letter-spacing:.04em;color:#F0987F;font-weight:600;min-height:1.1em;text-align:center}
 .nm{font:700 .52rem var(--disp);letter-spacing:-.02em;text-transform:uppercase;color:var(--desk-ink);overflow-wrap:anywhere;text-align:center}
 .hint{font-size:.7rem;line-height:1.3;color:var(--desk-dim);text-align:center;overflow-wrap:break-word}
 @media (min-width:560px){.nm{font-size:.82rem;letter-spacing:.07em;font-stretch:110%}.hint{font-size:.76rem}}
@@ -194,7 +194,7 @@ window.SIGNAL_TEXT={tags:['Potato','Needs work','Solid',"Chef's kiss",'Legend'],
     return e;
   }
   /* red (low) to yellow to green (high) */
-  var R=[218,30,40],Y=[241,194,27],G=[36,161,72];
+  var R=[233,110,105],Y=[245,205,100],G=[96,192,134];
   function mix(a,b,t){return a.map(function(x,j){return Math.round(x+(b[j]-x)*t)})}
   function grad(i){
     var t=(i-1)/9,c=t<0.5?mix(R,Y,t/0.5):mix(Y,G,(t-0.5)/0.5);
