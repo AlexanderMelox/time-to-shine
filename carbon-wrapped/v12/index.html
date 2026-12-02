@@ -133,6 +133,17 @@ button::after,.btn::after{content:"→";position:absolute;right:16px}
 @media(min-width:601px){.tab .short{display:none}}
 @media(max-width:600px){.fab{right:16px;bottom:16px;height:44px;font-size:15px;padding:0 16px 0 14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.roll{display:inline-flex;align-items:center;gap:0;flex-wrap:wrap;row-gap:8px}
+.roll .win{display:inline-block;height:1.35em;overflow:hidden;vertical-align:bottom;position:relative}
+.roll .rn{display:inline-block;font-weight:600;transition:transform .45s cubic-bezier(.2,0,.38,.9),opacity .45s}
+.roll .rn.out{transform:translateY(-110%);opacity:0}.roll .rn.in{transform:translateY(110%);opacity:0;transition:none}
+.roll .ticks{display:inline-flex;gap:4px;margin-left:16px}
+.roll .ticks i{width:14px;height:2px;background:currentColor;opacity:.3;transition:opacity .3s,width .3s}
+.roll .ticks i.on{opacity:1;width:24px}
+.roll .rc{margin-left:10px;font-family:'IBM Plex Mono',monospace;font-size:.8em;opacity:.7}
+@media(prefers-reduced-motion:reduce){.roll .rn{transition:none}}
+@media(max-width:600px){.roll .ticks{margin-left:0}}
 .v12tag{margin-left:auto;align-self:center;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;background:#0f62fe;color:#fff;white-space:nowrap}
 /* Carbon v12: radius tokens */
 .fab,.pri,.sec,button,.btn{border-radius:999px}
@@ -172,7 +183,7 @@ button::after,.btn::after{content:"→";position:absolute;right:16px}
   </div>
 </section>
 <main id="me" aria-live="polite"></main>
-<footer class="foot">Carbon Year Wrapped 2026 · built from public data on carbon-design-system/carbon · An independent, unofficial summary, not published by IBM.</footer>
+<footer class="foot">Carbon Year Wrapped 2026 · built from public data on carbon, ibm-products, carbon-ai-chat, carbon-labs, carbon-mcp, carbon-website and carbon-design-kit (carbon-design-system on GitHub) · An independent, unofficial summary, not published by IBM.</footer>
 
 <script>
 {
@@ -195,7 +206,7 @@ const cols = (vals, hi, labels) => { const m = Math.max(...vals, 1); return `<di
 const peakI = T.months.indexOf(Math.max(...T.months));
 const up = Math.round((T.prs26 / T.prs25 - 1) * 100);
 const slides = [
-  ['blue', 'carbon-design-system/carbon · 2026', `<p class="big" style="font-size:clamp(64px,11vw,168px)">Carbon<br>Year Wrapped<br>2026</p>`, `<p class="p">A year of building IBM’s open-source design system in the open. Scroll to see what Carbon shipped, then see your own year.</p>`, true],
+  ['blue', `2026 · <span class="roll" role="img" aria-label="Built from 7 public Carbon repos: carbon, ibm-products, carbon-ai-chat, carbon-labs, carbon-mcp, carbon-website, carbon-design-kit"><span class="rp">carbon-design-system/</span><span class="win"><span class="rn">carbon</span></span><span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rc" aria-hidden="true">01/07</span></span>`, `<p class="big" style="font-size:clamp(64px,11vw,168px)">Carbon<br>Year Wrapped<br>2026</p>`, `<p class="p">A year of building IBM’s open-source design system in the open. Scroll to see what Carbon shipped, then see your own year.</p>`, true],
   ['dark', 'Pull requests merged in 2026', `<p class="big" data-n="${T.prs26}">${fmt(T.prs26)}</p><p class="h">up ${up}% on 2025</p><p class="p">${fmt(T.opened26)} opened, ${fmt(T.feat26)} features and ${fmt(T.fix26)} fixes. The busiest month was ${MONL[peakI]}, with ${T.months[peakI]} merges.</p>`, cols(T.months, peakI, MON.map(m => m[0]))],
   ['b80', 'The Carbon family', `<p class="big" data-n="${T.eco.total26}">${fmt(T.eco.total26)}</p><p class="h">merged PRs across six Carbon repos</p><p class="p">${T.eco.people26} people shipped to Carbon core, Carbon for IBM Products, Carbon AI chat, Carbon Labs, Carbon MCP and the website. ${T.eco.multi26} of them worked across two or more.</p>`,
     `<div class="rows">${T.eco.repos.map(r => { const m = Math.max(...T.eco.repos.map(x => x.prs26)); return `<div class="row"><div class="n"><span>${esc(r.label)}</span><b>${fmt(r.prs26)}</b></div><div class="t"><i style="width:${(100 * r.prs26 / m).toFixed(1)}%"></i></div></div>`; }).join('')}</div>`],
@@ -491,6 +502,15 @@ window.__wrapped = {showStory, showDash};
 // shared link ?u=
 try { const u = new URLSearchParams(location.search).get('u'); if (u) { $('#u').value = u; $('#form').requestSubmit(); } } catch (e) {}
 }
+</script>
+<script>
+(function(){const R=["carbon", "ibm-products", "carbon-ai-chat", "carbon-labs", "carbon-mcp", "carbon-website", "carbon-design-kit"];let i=0;
+setInterval(function(){i=(i+1)%R.length;document.querySelectorAll('.roll').forEach(function(el){const n=el.querySelector('.rn');if(!n)return;
+ const go=function(){n.textContent=R[i];el.querySelectorAll('.ticks i').forEach(function(t,j){t.classList.toggle('on',j===i)});el.querySelector('.rc').textContent=String(i+1).padStart(2,'0')+'/'+String(R.length).padStart(2,'0');};
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){go();return;}
+ n.classList.add('out');setTimeout(function(){n.classList.remove('out');n.classList.add('in');go();void n.offsetWidth;n.classList.remove('in');},450);});},2200);
+document.querySelectorAll('.roll .ticks i:first-child').forEach(function(t){t.classList.add('on')});
+setTimeout(function(){document.querySelectorAll('.roll .ticks i:first-child').forEach(function(t){t.classList.add('on')})},300);})();
 </script>
 </body>
 </html>
