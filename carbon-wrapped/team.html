@@ -1316,7 +1316,7 @@ const ORDER = ['Accessibility', 'Product and program management', 'AI', 'Researc
 const PLACE = {'Russ Bennett': 'Product and program management', 'Rory McDonald': 'Design'};
 const groupOf = p => { if (PLACE[p.name]) return PLACE[p.name]; const r = p.role || ''; for (const n of ORDER) { const g = GROUPS.find(x => x[0] === n); if (g[2](r)) return n; } return 'Also on the team'; };
 const byGroup = {}; TEAM.forEach(p => (byGroup[groupOf(p)] = byGroup[groupOf(p)] || []).push(p));
-const sections = GROUPS.map(g => [g[0], g[1]]).concat([['Also on the team', '']]).filter(([n]) => byGroup[n]);
+const sections = GROUPS.map(g => [g[0], g[1]]).concat([['Also on the team', '']]).filter(([n]) => byGroup[n]).sort((a, b) => (a[0] === 'Also on the team') - (b[0] === 'Also on the team') || byGroup[b[0]].length - byGroup[a[0]].length);
 const slug = s => s.toLowerCase().replace(/[^a-z]+/g, '-');
 $('#wall').innerHTML = `<nav class="rgnav" aria-label="Roles">${sections.map(([n]) => `<a href="#${slug(n)}">${n}<span>${byGroup[n].length}</span></a>`).join('')}</nav>` + sections.map(([n, d]) => `<section class="rg" id="${slug(n)}"><h2>${n}<span>${byGroup[n].length}</span></h2>${d ? `<p class="rgd">${d}</p>` : ''}<div class="grid">${byGroup[n].map(card).join('')}</div></section>`).join('');
 function card(p) { return `
