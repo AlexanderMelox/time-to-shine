@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>How am I doing?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap">
 <style>
 /* Soft pastel weather-forecast mixing desk: knobs show sun / partly cloudy / rain as the score changes. */
 :root{
@@ -13,8 +13,8 @@
   --orange:#E9806A; --yellow:#FFE9B8; --teal:#CDEBE2; --pink:#F6D5DD;
   --shadow:rgba(80,60,110,.16); --seg-off:#EFE8EE; --rail:#D9CFE0; --focus:#5B7FE8;
   --ok:#2F8F6B; --err:#C2413B; --knob:#FFFFFF;
-  --disp:'Fredoka','Trebuchet MS',system-ui,sans-serif;
-  --body:'Fredoka','Trebuchet MS',system-ui,sans-serif;
+  --disp:'Baloo 2','Trebuchet MS',system-ui,sans-serif;
+  --body:'Nunito','Trebuchet MS',system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
@@ -100,8 +100,8 @@ textarea{min-height:90px;resize:vertical}
   <main id="give">
     <section class="sec">
       <span class="lab">Round 1</span>
-      <h2>Check the forecast</h2>
-      <p class="sub">Top is 10. Set all five. Sunny is great, rainy means I have homework.</p>
+      <h2>Rate me on each of these</h2>
+      <p class="sub">Drag each icon up or down. Top is 10. Sunny means great, rainy means I have homework. All five are required.</p>
       <div class="desk" id="desk"></div>
     </section>
     <section class="sec">
@@ -144,7 +144,7 @@ textarea{min-height:90px;resize:vertical}
 </div>
 <script>
 window.SIGNAL_LABELS={helpful:['Helpful','saves the day (usually)'],clarity:['Clear','less mumbling, more words'],innovative:['Innovative','big brain energy'],reliable:['Reliable','shows up when promised'],knowledgeable:['Knowledgeable','knows everything']};
-window.SIGNAL_TEXT={tags:['Potato','Needs work','Solid','Chef\'s kiss','Legend'],sending:'Launching...',btn:'Fire it off',sent:'Received! My ego has been gently adjusted. Thank you!',fail:'A pigeon dropped it. Try again?',empty:'Wiggle a fader, pick a word or write something first.',three:'Three words max. Choose wisely, bard.',already:'Already sent. You are a legend.',needSlide:'Every forecast needs setting. Check them all!',workOn:'Ouch. Noted on: {list}. I will work on it.',needWord:'Pick at least one word, please.'};
+window.SIGNAL_TEXT={tags:['Potato','Needs work','Solid','Chef\'s kiss','Legend'],sending:'Launching...',btn:'Fire it off',sent:'Received! My ego has been gently adjusted. Thank you!',fail:'A pigeon dropped it. Try again?',empty:'Wiggle a fader, pick a word or write something first.',three:'Three words max. Choose wisely, bard.',already:'Already sent. You are a legend.',needSlide:'Please set all five ratings.',workOn:'Ouch. Noted on: {list}. I will work on it.',needWord:'Pick at least one word, please.'};
 (function(){
   var CH=[
     {k:'helpful',n:'Helpful',h:'easy to ask for help'},
