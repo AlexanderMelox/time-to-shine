@@ -40,12 +40,12 @@ html.embedded header.site,html.embedded .fab{display:none!important}
 html.embedded .letters{top:0}
 .letters a{flex:none;font-family:var(--mono);font-size:13px;color:var(--g70);text-decoration:none;width:36px;height:40px;display:flex;align-items:center;justify-content:center}
 .letters a:hover{background:#eaebee;color:var(--g100)}
-main{padding:24px max(5vw,16px) 96px}
+main{padding:40px max(5vw,16px) 96px}
 .group{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:32px 0;border-top:1px solid var(--g20)}
 .group:first-child{border-top:0}
 .group h2{font-size:40px;font-weight:300;margin:0;line-height:1;color:var(--blue)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.card{background:var(--g10);padding:24px;display:flex;flex-direction:column;gap:6px;min-height:260px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--g10);padding:24px;display:flex;flex-direction:column;gap:6px;min-height:340px;position:relative}
 .card.you{box-shadow:inset 0 0 0 2px var(--blue)}
 .ph{width:88px;height:88px;border-radius:50%;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:var(--avbg);color:var(--avfg);margin-bottom:12px;flex:none}
 .ph b{font-size:30px;font-weight:600}
@@ -53,7 +53,16 @@ main{padding:24px max(5vw,16px) 96px}
 .nm{font-size:20px;font-weight:600;line-height:1.25}
 .nm .youtag{font-size:12px;font-weight:400;background:var(--blue);color:#fff;padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:3px}
 .rl{font-size:13px;color:var(--g70);line-height:1.4}
-.hl{margin-top:auto;padding-top:14px}
+.fc{font-size:14px;color:#0043ce;margin-top:6px;line-height:1.35}
+.hl{margin-top:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.hl .row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline}
+.hl .row .n{font-size:22px;font-weight:300;line-height:1;font-variant-numeric:tabular-nums;min-width:44px}
+.hl .row.lead .n{font-size:40px}
+.hl .row .l{font-size:13px;color:var(--g70);line-height:1.35}
+.hl .bgn{font-size:14px;line-height:1.5;color:var(--g70);margin:0}
+.ar{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.ar span{font-size:11px;background:#fff;color:var(--g70);padding:3px 8px;border-radius:10px;border:1px solid var(--g20)}
+.card.quiet .fc{font-size:18px;font-weight:300;color:var(--g100)}
 .hl .st{font-size:36px;font-weight:300;line-height:1}
 .hl .dt{font-size:13px;color:var(--g70);margin-top:6px;line-height:1.4}
 .hl .bg{font-size:12px;color:var(--g70);border:1px solid var(--g30);padding:3px 10px;border-radius:12px;display:inline-block}
@@ -81,10 +90,9 @@ footer{padding:32px max(5vw,16px);font-size:13px;color:#a3a5a7;background:#1e1f2
 <section class="hero">
   <div class="eyebrow">Carbon Design System · 2026</div>
   <h1>Carbon team<br><b>wall of fame</b></h1>
-  <p>The people across design, engineering, accessibility, research and product who built Carbon this year. In alphabetical order.</p>
+  <p>The people across design, engineering, accessibility, research, AI and product who built Carbon this year, in code, in Figma and far beyond GitHub.</p>
   <div class="facts" id="facts"></div>
 </section>
-<nav class="letters" id="letters" aria-label="Jump to letter"></nav>
 <main id="wall"></main>
 <footer>Carbon team wall of fame · highlights from public GitHub data for carbon-design-system/carbon and carbon-design-kit, 2025–2026 · An independent, unofficial summary, not published by IBM.</footer>
 <script>
@@ -94,523 +102,1061 @@ const TEAM = [
   "name": "Adam Case",
   "role": "SaaS & Select Acceleration, Software",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Brings Carbon to IBM teams and partners",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Afsal K",
   "role": "Front End Developer, Carbon for IBM Products",
   "login": "makafsal",
-  "stat": "14",
-  "detail": "PRs shipped in 2026 \u00b7 #19 of 119. Most in @carbon/react",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 69,
+    "l": "commits to IBM Products in 2026"
+   },
+   {
+    "n": 14,
+    "l": "PRs shipped to Carbon core in 2026 \u00b7 #19 of 119 contributors"
+   },
+   {
+    "n": 3,
+    "l": "commits to Carbon Labs in 2026"
+   }
+  ],
+  "areas": [
+   "IBM Products",
+   "Carbon core",
+   "Carbon Labs"
+  ],
+  "focus": "Builds Carbon for IBM Products",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Alexander Melo",
   "role": "Front-End Developer, Carbon for IBM Products",
   "login": null,
-  "stat": "1",
-  "detail": "PR shipped in 2025\u20132026",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 86,
+    "l": "commits to Carbon AI chat in 2026"
+   },
+   {
+    "n": 36,
+    "l": "commits to IBM Products in 2025"
+   }
+  ],
+  "areas": [
+   "Carbon AI chat",
+   "IBM Products",
+   "Carbon core",
+   "Carbon Labs"
+  ],
+  "focus": "Builds Carbon for IBM Products",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Alina Jacob",
   "role": "UX and Visual Designer, Carbon Design System",
   "login": "alina-jacob",
-  "stat": "18",
-  "detail": "Figma kit issues filed in 2026 \u00b7 11 for v12",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 300,
+    "l": "issues and PRs involved in across Carbon, 2026"
+   },
+   {
+    "n": 18,
+    "l": "Figma kit issues in 2026, 11 for v12"
+   },
+   {
+    "n": 17,
+    "l": "website updates, 2025\u20132026"
+   }
+  ],
+  "areas": [
+   "Figma kit",
+   "Website"
+  ],
+  "focus": "Designs Carbon experiences",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Amal Joy",
   "role": "Front End Developer Lead (India), Carbon for IBM Products",
   "login": "amal-k-joy",
-  "stat": "33",
-  "detail": "PRs shipped in 2026 \u00b7 #11 of 119. 8 for v12, most in @carbon/react",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 207,
+    "l": "commits to IBM Products in 2026"
+   },
+   {
+    "n": 33,
+    "l": "PRs shipped to Carbon core in 2026 \u00b7 #11 of 119 contributors"
+   },
+   {
+    "n": 8,
+    "l": "v12 PRs"
+   }
+  ],
+  "areas": [
+   "IBM Products",
+   "Carbon core",
+   "Carbon Labs"
+  ],
+  "focus": "Builds Carbon for IBM Products",
+  "you": false,
+  "tag": "Top IBM Products contributor"
  },
  {
   "name": "Anamika T S",
   "role": "Associate Front-End Developer, Carbon for IBM Products",
   "login": "anamikaanu96",
-  "stat": "21",
-  "detail": "PRs shipped in 2026 \u00b7 #13 of 119. 10 for v12, most in @carbon/react",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 105,
+    "l": "commits to IBM Products in 2026"
+   },
+   {
+    "n": 10,
+    "l": "v12 PRs"
+   },
+   {
+    "n": 21,
+    "l": "PRs shipped to Carbon core in 2026 \u00b7 #13 of 119 contributors"
+   }
+  ],
+  "areas": [
+   "IBM Products",
+   "Carbon core"
+  ],
+  "focus": "Builds Carbon for IBM Products",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Anastasiia Demchuk",
   "role": "Advisory Project Manager, Carbon Design System",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Drives Carbon\u2019s roadmap and delivery",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Andrew Wang",
   "role": "Front End Developer, Carbon Design System",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Builds Carbon components",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Anisha Patro",
   "role": "Product Manager, Carbon Design System",
   "login": "anishapatroibm",
-  "stat": "1",
-  "detail": "Figma kit issue filed in 2026",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 11,
+    "l": "issues and PRs involved in across Carbon, 2026"
+   }
+  ],
+  "areas": [
+   "Figma kit"
+  ],
+  "focus": "Drives Carbon\u2019s roadmap and delivery",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Anna Wen",
   "role": "Advisory Front-End Developer, Carbon for AI",
   "login": "annawen1",
-  "stat": "70",
-  "detail": "PRs shipped in 2026 \u00b7 #7 of 119. 11 for v12, 8 accessibility, most in @carbon/web-components",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 109,
+    "l": "commits to Carbon AI chat in 2026"
+   },
+   {
+    "n": 70,
+    "l": "PRs shipped to Carbon core in 2026 \u00b7 #7 of 119 contributors"
+   },
+   {
+    "n": 11,
+    "l": "v12 PRs"
+   }
+  ],
+  "areas": [
+   "Carbon AI chat",
+   "Carbon core",
+   "Carbon Labs",
+   "Website"
+  ],
+  "focus": "Builds Carbon for AI",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Ariella Gilmore",
   "role": "AI Engineer, Carbon Design System",
   "login": "ariellalgilmore",
-  "stat": "71",
-  "detail": "PRs shipped in 2025 \u00b7 3 more in 2026",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 25,
+    "l": "commits to Carbon Labs in 2025"
+   },
+   {
+    "n": 13,
+    "l": "commits to Carbon MCP in 2026"
+   },
+   {
+    "n": 8,
+    "l": "website updates, 2025\u20132026"
+   }
+  ],
+  "areas": [
+   "Carbon core",
+   "Carbon Labs",
+   "Carbon MCP",
+   "Website"
+  ],
+  "focus": "Builds Carbon\u2019s AI tooling",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Bridget Ndege",
   "role": "Visual/UX Designer, Carbon for IBM Products",
   "login": "bndege2",
-  "stat": "5",
-  "detail": "Figma kit issues filed in 2026 \u00b7 4 for v12",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 158,
+    "l": "issues and PRs involved in across Carbon, 2026"
+   },
+   {
+    "n": 5,
+    "l": "Figma kit issues in 2026, 4 for v12"
+   }
+  ],
+  "areas": [
+   "Figma kit"
+  ],
+  "focus": "Designs Carbon for IBM Products",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Cameron Calder",
   "role": "Design Principal, Head of Design, Carbon Design System",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Sets Carbon\u2019s design direction",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Chance Gong",
   "role": "Software Developer (Co-Op)",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [
+   "Website"
+  ],
+  "focus": "Builds Carbon components",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Chris Grimley",
   "role": "Accessibility Technical Lead",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Champions accessibility across IBM products",
+  "you": false,
+  "tag": null
  },
  {
   "name": "David Menendez",
   "role": "Front End Developer, Carbon for IBM Products",
   "login": "davidmenendez",
-  "stat": "11",
-  "detail": "PRs shipped in 2026 \u00b7 #23 of 119. Most in @carbon/web-components",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 117,
+    "l": "commits to Carbon AI chat in 2026"
+   },
+   {
+    "n": 4,
+    "l": "accessibility fixes"
+   },
+   {
+    "n": 11,
+    "l": "PRs shipped to Carbon core in 2026"
+   }
+  ],
+  "areas": [
+   "Carbon AI chat",
+   "IBM Products",
+   "Carbon core",
+   "Carbon Labs"
+  ],
+  "focus": "Builds Carbon for IBM Products",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Elysia Hwang",
   "role": "Senior Software Development Manager, Carbon Design System",
   "login": "elycheea",
-  "stat": "2",
-  "detail": "PRs shipped in 2025\u20132026",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 76,
+    "l": "commits to IBM Products in 2025"
+   },
+   {
+    "n": 10,
+    "l": "commits to Carbon Labs in 2025"
+   }
+  ],
+  "areas": [
+   "IBM Products",
+   "Carbon Labs",
+   "Carbon core",
+   "Website"
+  ],
+  "focus": "Leads Carbon engineering teams",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Ethan Winters",
   "role": "Development Lead, Carbon for AI",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 288,
+    "l": "commits to Carbon AI chat in 2026"
+   }
+  ],
+  "areas": [
+   "Carbon AI chat"
+  ],
+  "focus": "Leads Carbon for AI engineering",
+  "you": false,
+  "tag": "Top AI chat contributor"
  },
  {
   "name": "Eunyoung Chung",
   "role": "User Researcher",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Grounds Carbon in user research",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Gadrielle Jane Garrido",
   "role": "Visual Designer (Co-Op)",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Designs Carbon experiences",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Gavin R Clifford",
   "role": "Group Product Manager, Product Experiences",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Drives Carbon\u2019s roadmap and delivery",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Gururaj J",
   "role": "Software Developer, Carbon Design System",
   "login": "gururajj77",
-  "stat": "81",
-  "detail": "PRs shipped in 2025 \u00b7 3 more in 2026",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 7,
+    "l": "website updates, 2025\u20132026"
+   },
+   {
+    "n": 4,
+    "l": "commits to Carbon Labs in 2026"
+   },
+   {
+    "n": 3,
+    "l": "PRs shipped to Carbon core in 2026"
+   }
+  ],
+  "areas": [
+   "Carbon core",
+   "Website",
+   "Carbon Labs"
+  ],
+  "focus": "Builds Carbon components",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Heloise Lui",
   "role": "Front End Developer, Carbon Design System",
   "login": "heloiselui",
-  "stat": "256",
-  "detail": "PRs shipped in 2026 \u00b7 #1 of 119. 9 for v12, 29 accessibility, most in @carbon/web-components",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 256,
+    "l": "PRs shipped to Carbon core in 2026 \u00b7 #1 of 119 contributors"
+   },
+   {
+    "n": 29,
+    "l": "accessibility fixes"
+   },
+   {
+    "n": 9,
+    "l": "v12 PRs"
+   }
+  ],
+  "areas": [
+   "Carbon core",
+   "Website",
+   "Carbon Labs",
+   "IBM Products"
+  ],
+  "focus": "Builds Carbon components",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Ignacio Becerra Aguilar",
   "role": "AI Engineer, Carbon Design System",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 14,
+    "l": "commits to Carbon Labs in 2025"
+   },
+   {
+    "n": 9,
+    "l": "commits to Carbon MCP in 2026"
+   }
+  ],
+  "areas": [
+   "Carbon Labs",
+   "Carbon MCP",
+   "Carbon core",
+   "IBM Products"
+  ],
+  "focus": "Builds Carbon\u2019s AI tooling",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Jeff Chew",
   "role": "Head of Engineering, Carbon Design System",
   "login": "jeffchew",
-  "stat": "4",
-  "detail": "PRs shipped in 2025\u20132026",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 5,
+    "l": "commits to Carbon Labs in 2026"
+   }
+  ],
+  "areas": [
+   "Carbon Labs",
+   "Carbon core",
+   "Website",
+   "IBM Products"
+  ],
+  "focus": "Leads Carbon engineering",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Jeff Longshore",
   "role": "Front End Developer, Carbon Signal / Carbon Community",
   "login": null,
-  "stat": "1",
-  "detail": "PR shipped in 2025\u20132026",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 5,
+    "l": "commits to IBM Products in 2026"
+   },
+   {
+    "n": 3,
+    "l": "commits to Carbon Labs in 2026"
+   }
+  ],
+  "areas": [
+   "IBM Products",
+   "Carbon Labs",
+   "Carbon core"
+  ],
+  "focus": "Builds Carbon Signal and community tools",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Jessica Lin",
   "role": "Design Lead for IBM Accessibility",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Champions accessibility across IBM products",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Judith Benjamin",
   "role": "UX Content Designer, Carbon Design System",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Shapes how Carbon speaks",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Kenny Lam",
   "role": "Senior Software Developer, Carbon Design System",
   "login": "kennylam",
-  "stat": "125",
-  "detail": "PRs shipped in 2026 \u00b7 #3 of 119. 6 accessibility, most in @carbon/react",
-  "tag": "Widest impact",
-  "you": false
+  "hl": [
+   {
+    "n": 125,
+    "l": "PRs shipped to Carbon core in 2026 \u00b7 #3 of 119 contributors"
+   },
+   {
+    "n": 37,
+    "l": "commits to Carbon Labs in 2026"
+   },
+   {
+    "n": 6,
+    "l": "accessibility fixes"
+   }
+  ],
+  "areas": [
+   "Carbon core",
+   "Carbon Labs",
+   "Website",
+   "IBM Products"
+  ],
+  "focus": "Builds Carbon components",
+  "you": false,
+  "tag": "Widest impact"
  },
  {
   "name": "Kiran Ravindra",
   "role": "UX Designer",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Designs Carbon experiences",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Kritvi Bhatia",
   "role": "UX and Visual Designer, Carbon Design System",
   "login": "Kritvi-bhatia17",
-  "stat": "18",
-  "detail": "PRs shipped in 2026 \u00b7 #16 of 119. Most in @carbon/styles. Plus 18 Figma kit issues",
-  "tag": null,
-  "you": true
+  "hl": [
+   {
+    "n": 18,
+    "l": "Figma kit issues in 2026, 10 for v12"
+   },
+   {
+    "n": 35,
+    "l": "website updates, 2025\u20132026"
+   },
+   {
+    "n": 18,
+    "l": "PRs shipped to Carbon core in 2026 \u00b7 #16 of 119 contributors"
+   }
+  ],
+  "areas": [
+   "Website",
+   "Carbon core",
+   "Figma kit"
+  ],
+  "focus": "Designs Carbon experiences",
+  "you": true,
+  "tag": null
  },
  {
   "name": "Lauren Rice",
   "role": "Senior Visual Design Lead, Carbon Design System",
   "login": "laurenmrice",
-  "stat": "32",
-  "detail": "Figma kit issues filed in 2026 \u00b7 2 for v12 \u00b7 3 code PRs co-shipped",
-  "tag": "Top kit issue filer",
-  "you": false
+  "hl": [
+   {
+    "n": 32,
+    "l": "Figma kit issues in 2026, 2 for v12"
+   },
+   {
+    "n": 55,
+    "l": "website updates, 2025\u20132026"
+   },
+   {
+    "n": 3,
+    "l": "PRs shipped to Carbon core in 2026"
+   }
+  ],
+  "areas": [
+   "Website",
+   "Figma kit",
+   "Carbon core"
+  ],
+  "focus": "Leads Carbon design teams",
+  "you": false,
+  "tag": "Top kit issue filer"
  },
  {
   "name": "Liz Barker",
   "role": "Select T Acceleration Lead",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Brings Carbon to IBM teams and partners",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Louise McCarthy",
   "role": "DesignOps and UX Designer, Carbon Design System",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Keeps design operations running",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Mahmoud Radwan",
   "role": "Front-End Developer, Carbon Design System",
   "login": "maradwan26",
-  "stat": "118",
-  "detail": "PRs shipped in 2026 \u00b7 #5 of 119. 11 for v12, 12 accessibility, most in @carbon/web-components",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 118,
+    "l": "PRs shipped to Carbon core in 2026 \u00b7 #5 of 119 contributors"
+   },
+   {
+    "n": 12,
+    "l": "accessibility fixes"
+   },
+   {
+    "n": 11,
+    "l": "v12 PRs"
+   }
+  ],
+  "areas": [
+   "Carbon core",
+   "Website",
+   "Carbon Labs"
+  ],
+  "focus": "Builds Carbon components",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Mary Jo Mueller",
   "role": "Accessibility Standards Program Manager, Inclusive Design",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Champions accessibility across IBM products",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Namrata Singh",
   "role": "Software Developer, IBM Accessibility",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Champions accessibility across IBM products",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Nandan Devadula",
   "role": "Front End Developer, Carbon Design System",
   "login": "devadula-nandan",
-  "stat": "57",
-  "detail": "PRs shipped in 2026 \u00b7 #9 of 119. 7 for v12, most in @carbon/react",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 57,
+    "l": "PRs shipped to Carbon core in 2026 \u00b7 #9 of 119 contributors"
+   },
+   {
+    "n": 7,
+    "l": "v12 PRs"
+   },
+   {
+    "n": 15,
+    "l": "commits to IBM Products in 2025"
+   }
+  ],
+  "areas": [
+   "Carbon core",
+   "Carbon AI chat",
+   "IBM Products",
+   "Carbon Labs"
+  ],
+  "focus": "Builds Carbon components",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Nicole Keyes",
   "role": "Cross-Software Program Owner",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Drives Carbon\u2019s roadmap and delivery",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Nikhil Tomar",
   "role": "Software Developer, Carbon Design System",
   "login": "2nikhiltom",
-  "stat": "14",
-  "detail": "PRs shipped in 2026 \u00b7 #20 of 119. Most in @carbon/react",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 14,
+    "l": "PRs shipped to Carbon core in 2026 \u00b7 #20 of 119 contributors"
+   }
+  ],
+  "areas": [
+   "Carbon core",
+   "Carbon Labs",
+   "Website"
+  ],
+  "focus": "Builds Carbon components",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Olivia Carson",
   "role": "Senior Design Lead, Carbon Design System",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Leads Carbon design teams",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Rachel Jacobs",
   "role": "UX Design Manager",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Leads Carbon design teams",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Rich Kummer",
   "role": "Design Lead, Carbon for IBM Products",
   "login": "RichKummer",
-  "stat": "6",
-  "detail": "Figma kit issues filed in 2026 \u00b7 4 for v12",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 225,
+    "l": "issues and PRs involved in across Carbon, 2026"
+   },
+   {
+    "n": 6,
+    "l": "Figma kit issues in 2026, 4 for v12"
+   },
+   {
+    "n": 6,
+    "l": "commits to IBM Products in 2025"
+   }
+  ],
+  "areas": [
+   "IBM Products",
+   "Figma kit",
+   "Website"
+  ],
+  "focus": "Leads design for Carbon for IBM Products",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Riddhi Bansal",
   "role": "Associate Front-End Developer, Carbon Design System",
   "login": "riddhybansal",
-  "stat": "48",
-  "detail": "PRs shipped in 2026 \u00b7 #10 of 119. Most in @carbon/web-components",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 48,
+    "l": "PRs shipped to Carbon core in 2026 \u00b7 #10 of 119 contributors"
+   }
+  ],
+  "areas": [
+   "Carbon core",
+   "Carbon Labs"
+  ],
+  "focus": "Builds Carbon components",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Robin Langerak",
   "role": "Platform UXR Lead",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Grounds Carbon in user research",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Rory McDonald",
   "role": "",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [
+   "Website"
+  ],
+  "focus": "Part of the Carbon team",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Rucha Sohoni",
   "role": "Full Stack Developer, Carbon Design System",
   "login": "ruchas31",
-  "stat": "19",
-  "detail": "PRs shipped in 2026 \u00b7 #15 of 119. 13 for v12, most in @carbon/web-components",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 61,
+    "l": "commits to IBM Products in 2026"
+   },
+   {
+    "n": 13,
+    "l": "v12 PRs"
+   },
+   {
+    "n": 19,
+    "l": "PRs shipped to Carbon core in 2026 \u00b7 #15 of 119 contributors"
+   }
+  ],
+  "areas": [
+   "IBM Products",
+   "Carbon core"
+  ],
+  "focus": "Builds Carbon components",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Russ Bennett",
   "role": "Senior Design Manager, Carbon Design System",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Leads Carbon design teams",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Sangeetha Babu",
   "role": "Front End Developer, Carbon Design System",
   "login": "sangeethababu9223",
-  "stat": "87",
-  "detail": "PRs shipped in 2026 \u00b7 #6 of 119. 5 accessibility, most in @carbon/react",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 87,
+    "l": "PRs shipped to Carbon core in 2026 \u00b7 #6 of 119 contributors"
+   },
+   {
+    "n": 38,
+    "l": "commits to IBM Products in 2025"
+   },
+   {
+    "n": 31,
+    "l": "commits to Carbon AI chat in 2025"
+   }
+  ],
+  "areas": [
+   "Carbon core",
+   "IBM Products",
+   "Carbon AI chat",
+   "Carbon Labs"
+  ],
+  "focus": "Builds Carbon components",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Scott Strubberg",
   "role": "Product Manager / Development Manager, Carbon Design System",
   "login": "sstrubberg",
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 167,
+    "l": "issues and PRs involved in across Carbon, 2026"
+   },
+   {
+    "n": 4,
+    "l": "website updates, 2025\u20132026"
+   }
+  ],
+  "areas": [
+   "Website"
+  ],
+  "focus": "Leads Carbon engineering teams",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Shawn Koid",
   "role": "Product Manager, Carbon for AI",
   "login": "shawnkoid",
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 38,
+    "l": "issues and PRs involved in across Carbon, 2026"
+   }
+  ],
+  "areas": [],
+  "focus": "Drives the Carbon for AI roadmap",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Shunguo Yan",
   "role": "AI Lead & Solution Architect, Accessibility Technologies",
   "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [],
+  "areas": [],
+  "focus": "Brings AI to accessibility",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Sinta Augustine",
   "role": "Front End Developer, Carbon for IBM Products",
   "login": null,
-  "stat": "13",
-  "detail": "PRs shipped in 2026 \u00b7 #22 of 119. 8 for v12, most in @carbon/react",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 81,
+    "l": "commits to IBM Products in 2026"
+   },
+   {
+    "n": 8,
+    "l": "v12 PRs"
+   },
+   {
+    "n": 13,
+    "l": "PRs shipped to Carbon core in 2026"
+   }
+  ],
+  "areas": [
+   "IBM Products",
+   "Carbon core",
+   "Carbon Labs"
+  ],
+  "focus": "Builds Carbon for IBM Products",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Stephanie Oh",
   "role": "Visual Designer, Carbon Design System",
   "login": "ohstephanie",
-  "stat": "1",
-  "detail": "Figma kit issue filed in 2026",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 51,
+    "l": "issues and PRs involved in across Carbon, 2026"
+   }
+  ],
+  "areas": [
+   "Figma kit"
+  ],
+  "focus": "Designs Carbon experiences",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Tom Brunet",
   "role": "STSM, Product Accessibility and Architecture, IBM Accessibility",
   "login": null,
-  "stat": "2",
-  "detail": "PRs shipped in 2025\u20132026",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 1,
+    "l": "PR shipped to Carbon core in 2026"
+   }
+  ],
+  "areas": [
+   "Carbon core"
+  ],
+  "focus": "Champions accessibility across IBM products",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Tracey King",
   "role": "Senior Visual & UX Designer, Carbon Design System",
   "login": "kingtraceyj",
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 141,
+    "l": "issues and PRs involved in across Carbon, 2026"
+   }
+  ],
+  "areas": [
+   "Website"
+  ],
+  "focus": "Designs Carbon experiences",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Warren Blood",
   "role": "Full Stack Developer, Carbon Design System",
   "login": "warrenmblood",
-  "stat": "15",
-  "detail": "PRs shipped in 2025 \u00b7 3 more in 2026",
-  "tag": null,
-  "you": false
+  "hl": [
+   {
+    "n": 109,
+    "l": "commits to Carbon AI chat in 2026"
+   },
+   {
+    "n": 3,
+    "l": "PRs shipped to Carbon core in 2026"
+   }
+  ],
+  "areas": [
+   "Carbon AI chat",
+   "Carbon core",
+   "IBM Products",
+   "Carbon Labs"
+  ],
+  "focus": "Builds Carbon components",
+  "you": false,
+  "tag": null
  },
  {
   "name": "Will Scott",
   "role": "Head of AI Technology, Carbon Design System",
-  "login": null,
-  "stat": null,
-  "detail": null,
-  "tag": null,
-  "you": false
+  "login": "sct-will",
+  "hl": [
+   {
+    "n": 9,
+    "l": "commits to Carbon MCP in 2026"
+   }
+  ],
+  "areas": [
+   "Carbon MCP",
+   "Website"
+  ],
+  "focus": "Leads Carbon\u2019s AI direction",
+  "you": false,
+  "tag": null
  }
 ];
 const $ = s => document.querySelector(s);
@@ -625,21 +1171,19 @@ function photo(p) {
 }
 const withData = TEAM.filter(p => p.stat).length;
 const prs = TEAM.filter(p => /PRs? shipped in 2026/.test(p.detail || '')).reduce((a, p) => a + (+p.stat || 0), 0);
-$('#facts').innerHTML = `<div><b>${TEAM.length}</b><span>people on the wall</span></div><div><b>${withData}</b><span>with highlights in the code and Figma kit data</span></div>`;
-const groups = {};
-TEAM.forEach(p => { const L = p.name[0].toUpperCase(); (groups[L] = groups[L] || []).push(p); });
-const letters = Object.keys(groups).sort();
-$('#letters').innerHTML = letters.map(L => `<a href="#L-${L}">${L}</a>`).join('');
-$('#wall').innerHTML = letters.map(L => `<section class="group" id="L-${L}"><h2>${L}</h2><div class="grid">${groups[L].map(p => `
-  <article class="card${p.you ? ' you' : ''}">
+$('#facts').innerHTML = `<div><b>${TEAM.length}</b><span>people</span></div><div><b>2,556</b><span>contributions across Carbon repos in 2026</span></div><div><b>7</b><span>places their work lands: 6 repos and the Figma kit</span></div>`;
+$('#wall').innerHTML = `<div class="grid">${TEAM.map(p => `
+  <article class="card${p.you ? ' you' : ''}${p.hl.length ? '' : ' quiet'}">
     ${p.tag ? `<span class="aw">${esc(p.tag)}</span>` : ''}
     ${photo(p)}
     <div class="nm">${esc(p.name)}${p.you ? '<span class="youtag">You</span>' : ''}</div>
     <div class="rl">${esc(p.role || 'Carbon team')}</div>
+    <div class="fc">${esc(p.focus)}</div>
+    <div class="hl">${p.hl.length ? p.hl.map((h, i) => `<div class="row${i ? '' : ' lead'}"><span class="n">${esc(h.n)}</span><span class="l">${esc(h.l)}</span></div>`).join('') : `<p class="bgn">Their 2026 work lives beyond GitHub, in strategy, research, standards, design reviews and the decisions that shape Carbon.</p>`}</div>
+    ${p.areas.length ? `<div class="ar">${p.areas.map(a => `<span>${esc(a)}</span>`).join('')}</div>` : ''}
     ${p.login ? `<a class="gh" href="https://github.com/${encodeURIComponent(p.login)}" target="_blank" rel="noopener">@${esc(p.login)}</a>` : ''}
-    <div class="hl">${p.stat ? `<div class="st">${esc(p.stat)}</div><div class="dt">${esc(p.detail)}</div>` : `<span class="bg">Beyond GitHub</span>`}</div>
-  </article>`).join('')}</div></section>`).join('') +
-  `<p class="note">Highlights come from merged PRs on Carbon’s <code>main</code> branch (author or co-author), new icon and pictogram files, and 2026 issues in the Carbon design kit repo. People marked “Beyond GitHub” lead work that doesn’t show up there: design direction, research, accessibility, product and program management, AI and partnerships.</p>`;
+  </article>`).join('')}</div>
+  <p class="note">Highlights come from public GitHub activity in 2025–2026 across carbon, ibm-products, carbon-ai-chat, carbon-labs, carbon-mcp, the Carbon website and the Carbon design kit: merged PRs and commits (author or co-author), icon and pictogram files, Figma kit issues, and the issues and PRs each person took part in. A lot of what this team does never shows up there.</p>`;
 // embedded in the story page: links back to the story switch the parent's tab
 if (document.documentElement.classList.contains('embedded')) document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="./"]'); if (!a) return;
