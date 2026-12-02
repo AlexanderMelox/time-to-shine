@@ -23,7 +23,9 @@ a{color:inherit}
 :focus-visible{outline:2px solid #fff;outline-offset:2px}
 .light :focus-visible{outline-color:var(--blue)}
 .bar{position:fixed;inset:0 0 auto 0;height:48px;z-index:30;display:flex;align-items:center;gap:16px;padding:0 max(4vw,16px);background:rgba(22,22,22,.92);backdrop-filter:blur(6px);font-size:14px}
-.bar b{font-weight:600}.bar span.t{font-weight:400;color:var(--g30)}
+.bar b{font-weight:600}.bar span.t{font-weight:400;color:var(--g30);margin-left:12px}
+.bar a.home{display:flex;align-items:center;text-decoration:none;color:#fff;padding:6px 0;white-space:nowrap}
+.bar a.home:hover span.t{color:#fff;text-decoration:underline}
 .bar nav{margin-left:auto;display:flex;gap:4px}
 .bar nav a{text-decoration:none;color:var(--g30);padding:6px 10px}
 .bar nav a:hover{color:#fff;background:var(--g90)}
@@ -97,13 +99,13 @@ button::after,.btn::after{content:"→";position:absolute;right:16px}
 .card .g div span{font-size:13px;color:var(--g70)}
 @media(max-width:520px){.card .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .foot{padding:32px max(5vw,16px);font-size:13px;color:var(--g50);background:var(--g100)}
-@media(max-width:600px){.bar{gap:8px}.bar .t,.bar nav a:first-child{display:none}.bar nav a{white-space:nowrap;padding:6px 8px}}
+@media(max-width:600px){.bar{gap:8px}.bar .t{display:none}.bar nav a{white-space:nowrap;padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="bar"><b>Carbon</b><span class="t">Year Wrapped 2026</span>
-  <nav aria-label="Pages"><a href="#start">Team</a><a href="#signin">Your Wrapped</a><a href="dashboard.html" id="dashLink">Full dashboard</a></nav></div>
+<div class="bar"><a class="home" href="#start" aria-label="Carbon Year Wrapped 2026, back to the start"><b>Carbon</b><span class="t">Year Wrapped 2026</span></a>
+  <nav aria-label="Pages"><a href="#signin">Your Wrapped</a><a href="dashboard.html" id="dashLink">Full dashboard →</a></nav></div>
 <div class="prog" id="prog"></div>
 
 <main id="team"></main>
