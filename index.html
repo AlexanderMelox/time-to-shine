@@ -257,8 +257,8 @@ html{background:var(--bg)}
 
 
   /* ---------- sending ---------- */
-  // Paste your Zapier or Make "catch hook" webhook address between the quotes.
-  var WEBHOOK_URL='PASTE_WEBHOOK_URL_HERE';
+  // Responses go to a Zapier webhook, which adds a row to the owner's Notion database.
+  var WEBHOOK_URL='https://hooks.zapier.com/hooks/catch/29662991/6YlTx7nSevd187cq/';
   function msg(text,kind){var m=$('msg');m.textContent=text;m.className='msg'+(kind?' '+kind:'')}
   function send(){
     var btn=$('send');
@@ -276,7 +276,7 @@ html{background:var(--bg)}
     if(WEBHOOK_URL.indexOf('PASTE_')===0){msg('This form is not connected yet. The owner still needs to add the webhook address.','err');return}
     if(window.__sent){msg('Already sent. Thank you.','ok');return}
     btn.disabled=true;btn.textContent='Sending…';msg('');
-    fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data)})
+    fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)})
     .then(function(){
       window.__sent=true;
       btn.textContent='Sent';
