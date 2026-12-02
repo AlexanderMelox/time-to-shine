@@ -85,6 +85,8 @@ button::after,.btn::after{content:"→";position:absolute;right:16px}
 .white .pri{background:var(--blue)}.white .pri:hover{background:#0353e9}
 .white .sec{color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
 .msg{min-height:24px;margin-top:12px;font-size:15px}
+.ctas{display:flex;flex-direction:column;gap:16px;width:min(100%,320px)}
+.ctas > button,.ctas > .btn{width:100%;margin:0}
 .note{font-size:13px;opacity:.8;margin-top:24px;max-width:52ch;line-height:1.5}
 .cue{position:absolute;bottom:24px;right:max(5vw,16px);font-size:13px;opacity:.8}
 .avatar{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.2);display:block;margin-bottom:24px;object-fit:cover}
@@ -306,7 +308,7 @@ function renderMe(p, login, profile) {
     <div><b>${y.prs}</b><span>PRs merged</span></div><div><b>${rank ? '#' + rank : '—'}</b><span>of ${N} contributors</span></div><div><b>${p.npk}</b><span>packages</span></div>
     <div><b>${y.a11y}</b><span>a11y PRs</span></div><div><b>${y.v12}</b><span>v12 PRs</span></div><div><b>${fmt(y.add)}</b><span>lines added</span></div></div>
     <p style="margin:24px 0 0;font-size:15px">${esc(p.arche || '')}${p.collab[0] ? ` · built most with ${esc(p.collab[0][0])}` : ''}</p></div>`,
-    `<div class="btns" style="flex-direction:column;align-items:flex-start"><button class="pri" type="button" id="copy">Copy my summary</button><button class="sec" type="button" id="again">Look up someone else</button><a class="sec btn" href="#start">Replay Carbon’s 2026</a></div><p class="msg" id="copied" role="status"></p>`]);
+    `<div class="ctas"><button class="pri" type="button" id="copy">Copy my summary</button><button class="sec" type="button" id="again">Look up someone else</button><a class="sec btn" href="#start">Replay Carbon’s 2026</a></div><p class="msg" id="copied" role="status"></p>`]);
   $('#me').innerHTML = S.map(([c, lab, main, side]) => `<section class="slide ${c}"><div class="lab">${lab}</div><div class="main">${main}</div><div class="side">${side || ''}</div></section>`).join('');
   $('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(summary); $('#copied').textContent = 'Copied.'; } catch (e) { $('#copied').textContent = summary; } });
   $('#again').addEventListener('click', () => { $('#u').value = ''; $('#signin').scrollIntoView(); $('#u').focus({preventScroll: true}); });
@@ -353,7 +355,7 @@ async function renderLive(login, profile) {
     <div><b>${R}</b><span>PRs reviewed</span></div><div><b>${I}</b><span>issues opened</span></div><div><b>${fmt(C)}</b><span>conversations joined</span></div>
     <div><b>${inCarbon}</b><span>issues in carbon</span></div><div><b>${kit}</b><span>in the design kit</span></div><div><b>${Object.keys(repos).length}</b><span>repos</span></div></div>
     <p style="margin:24px 0 0;font-size:15px">${persona}</p></div><p class="note">Live from GitHub for @${esc(login)}, 2026. Design work outside GitHub, in Figma or in meetings, isn’t counted here, but it counted.</p>`,
-    `<div class="btns" style="flex-direction:column;align-items:flex-start"><button class="pri" type="button" id="copy">Copy my summary</button><button class="sec" type="button" id="again">Look up someone else</button><a class="sec btn" href="#start">Replay Carbon’s 2026</a></div><p class="msg" id="copied" role="status"></p>`]);
+    `<div class="ctas"><button class="pri" type="button" id="copy">Copy my summary</button><button class="sec" type="button" id="again">Look up someone else</button><a class="sec btn" href="#start">Replay Carbon’s 2026</a></div><p class="msg" id="copied" role="status"></p>`]);
   $('#me').innerHTML = S.map(([c, lab, main, side]) => `<section class="slide ${c}"><div class="lab">${lab}</div><div class="main">${main}</div><div class="side">${side || ''}</div></section>`).join('');
   $('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(summary); $('#copied').textContent = 'Copied.'; } catch (e) { $('#copied').textContent = summary; } });
   $('#again').addEventListener('click', () => { $('#u').value = ''; $('#signin').scrollIntoView(); $('#u').focus({preventScroll: true}); });
