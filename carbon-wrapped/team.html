@@ -4,7 +4,7 @@
 <script>try{if(window.top!==window.self||/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embedded")}catch(e){document.documentElement.classList.add("embedded")}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Carbon team wall of fame</title>
+<title>Carbon’s wall of fame</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
@@ -82,20 +82,27 @@ footer{padding:32px max(5vw,16px);font-size:13px;color:#c6c6c6;background:#16161
 @media(prefers-reduced-motion:reduce){.fab::before,.fab .spark{animation:none}}
 @media(max-width:600px){.bar .tabs{gap:4px}.bar .tab{padding:0 10px}.bar .tab:first-child{margin-left:-10px}.tab .long{display:none}.group{grid-template-columns:1fr}.group h2{font-size:32px}.fab{right:16px;bottom:16px;height:44px;font-size:15px}}
 @media(min-width:601px){.tab .short{display:none}}
+.rgnav{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 8px}
+.rgnav a{display:inline-flex;gap:8px;align-items:center;height:32px;padding:0 14px;background:var(--g10);color:var(--g100);text-decoration:none;font-size:14px}
+.rgnav a:hover{background:#e8e8e8}.rgnav span{color:var(--g70);font-family:var(--mono);font-size:12px}
+.rg{padding-top:48px;scroll-margin-top:56px}
+.rg h2{font-size:clamp(28px,3.2vw,40px);font-weight:300;margin:0 0 6px;display:flex;align-items:baseline;gap:12px}
+.rg h2 span{font-family:var(--mono);font-size:14px;color:var(--g70)}
+.rgd{margin:0 0 20px;color:var(--g70);font-size:16px}
 </style>
 </head>
 <body>
-<header class="site"><div class="bar"><nav class="tabs" aria-label="Site"><a class="tab" href="./"><span class="long">Carbon year wrapped 2026</span><span class="short">Wrapped 2026</span></a><a class="tab" href="dashboard.html">Full dashboard</a><a class="tab" href="team.html" aria-current="page"><span class="long">Carbon team wall of fame</span><span class="short">Wall of fame</span></a></nav></div></header>
+<header class="site"><div class="bar"><nav class="tabs" aria-label="Site"><a class="tab" href="./"><span class="long">Carbon year wrapped 2026</span><span class="short">Wrapped 2026</span></a><a class="tab" href="dashboard.html">Full dashboard</a><a class="tab" href="team.html" aria-current="page"><span class="long">Carbon’s wall of fame</span><span class="short">Wall of fame</span></a></nav></div></header>
 <a class="fab" href="./#signin"><svg class="spark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 3.9 2.1 5.5 6 6-3.9.5-5.5 2.1-6 6-.5-3.9-2.1-5.5-6-6 3.9-.5 5.5-2.1 6-6z" fill="currentColor"/><path d="M13.5 10.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z" fill="currentColor" opacity=".8"/></svg><span>See Your Year Wrapped</span></a>
 <section class="hero">
   <div class="eyebrow">Carbon Design System · 2026</div>
-  <h1>Carbon team<br><b>wall of fame</b></h1>
+  <h1>Carbon’s<br><b>wall of fame</b></h1>
   <p>The people across design, engineering, accessibility, research, AI and product who built Carbon this year, in code, in Figma and far beyond GitHub.</p>
   <div class="facts" id="facts"></div>
 </section>
 <aside class="justice"><b>This wall can’t do this team full justice.</b> Much of Carbon’s work happens in internal IBM repositories, design files, research, reviews and conversations that aren’t public, so none of it is counted here. The numbers below are only the part of a remarkable year that left a public trace.</aside>
 <main id="wall"></main>
-<footer>Carbon team wall of fame · highlights from public GitHub data for carbon-design-system/carbon and carbon-design-kit, 2025–2026 · An independent, unofficial summary, not published by IBM.</footer>
+<footer>Carbon’s wall of fame · highlights from public GitHub data for carbon-design-system/carbon and carbon-design-kit, 2025–2026 · An independent, unofficial summary, not published by IBM.</footer>
 <script>
 {
 const TEAM = [
@@ -1259,7 +1266,22 @@ function photo(p) {
 const withData = TEAM.filter(p => p.stat).length;
 const prs = TEAM.filter(p => /PRs? shipped in 2026/.test(p.detail || '')).reduce((a, p) => a + (+p.stat || 0), 0);
 $('#facts').innerHTML = `<div><b>${TEAM.length}</b><span>people</span></div><div><b>2,023</b><span>contributions across Carbon repos in 2026</span></div><div><b>7</b><span>places their work lands: 6 repos and the Figma kit</span></div>`;
-$('#wall').innerHTML = `<div class="grid">${TEAM.map(p => `
+const GROUPS = [
+  ['Design', 'Visual, UX and content designers, design leads and DesignOps', r => /design/i.test(r) && !/accessib/i.test(r)],
+  ['Engineering', 'Front-end, full-stack and software developers, and engineering leads', r => /develop|engineer|full stack/i.test(r)],
+  ['AI', 'The people building Carbon for an AI-first world', r => /AI Engineer|Head of AI|AI Lead/.test(r)],
+  ['Accessibility', 'Standards, architecture and design for inclusive products', r => /accessib|inclusive/i.test(r)],
+  ['Research', 'User and platform research', r => /research|uxr/i.test(r)],
+  ['Product and program management', 'Product, project and program managers', r => /product manager|project manager|program/i.test(r)],
+  ['Adoption and acceleration', 'Bringing Carbon to IBM teams and partners', r => /accelerat/i.test(r)],
+];
+const ORDER = ['Accessibility', 'Product and program management', 'AI', 'Research', 'Adoption and acceleration', 'Engineering', 'Design'];
+const groupOf = p => { const r = p.role || ''; for (const n of ORDER) { const g = GROUPS.find(x => x[0] === n); if (g[2](r)) return n; } return 'Also on the team'; };
+const byGroup = {}; TEAM.forEach(p => (byGroup[groupOf(p)] = byGroup[groupOf(p)] || []).push(p));
+const sections = GROUPS.map(g => [g[0], g[1]]).concat([['Also on the team', '']]).filter(([n]) => byGroup[n]);
+const slug = s => s.toLowerCase().replace(/[^a-z]+/g, '-');
+$('#wall').innerHTML = `<nav class="rgnav" aria-label="Roles">${sections.map(([n]) => `<a href="#${slug(n)}">${n}<span>${byGroup[n].length}</span></a>`).join('')}</nav>` + sections.map(([n, d]) => `<section class="rg" id="${slug(n)}"><h2>${n}<span>${byGroup[n].length}</span></h2>${d ? `<p class="rgd">${d}</p>` : ''}<div class="grid">${byGroup[n].map(card).join('')}</div></section>`).join('');
+function card(p) { return `
   <article class="card${p.you ? ' you' : ''}${p.hl.length ? '' : ' quiet'}">
     ${p.tag ? `<span class="aw">${esc(p.tag)}</span>` : ''}
     ${photo(p)}
@@ -1269,8 +1291,8 @@ $('#wall').innerHTML = `<div class="grid">${TEAM.map(p => `
     <div class="hl">${p.hl.length ? p.hl.map((h, i) => `<div class="row${i ? '' : ' lead'}"><span class="n">${esc(h.n)}</span><span class="l">${esc(h.l)}</span></div>`).join('') : `<p class="bgn">Their 2026 work lives beyond GitHub, in strategy, research, standards, design reviews and the decisions that shape Carbon.</p>`}</div>
     ${p.areas.length ? `<div class="ar">${p.areas.map(a => `<span>${esc(a)}</span>`).join('')}</div>` : ''}
     ${p.login ? `<a class="gh" href="https://github.com/${encodeURIComponent(p.login)}" target="_blank" rel="noopener">@${esc(p.login)}</a>` : ''}
-  </article>`).join('')}</div>
-  <p class="note">Highlights come from public GitHub activity in 2025–2026 across carbon, ibm-products, carbon-ai-chat, carbon-labs, carbon-mcp, the Carbon website and the Carbon design kit: merged PRs and commits (author or co-author), icon and pictogram files, Figma kit issues, and the issues and PRs each person took part in. A lot of what this team does never shows up there.</p>`;
+  </article>`; }
+$('#wall').insertAdjacentHTML('beforeend', `<p class="note">Highlights come from public GitHub activity in 2025–2026 across carbon, ibm-products, carbon-ai-chat, carbon-labs, carbon-mcp, the Carbon website and the Carbon design kit: merged PRs and commits (author or co-author), icon and pictogram files, Figma kit issues, and the issues and PRs each person took part in. A lot of what this team does never shows up there.</p>`);
 // embedded in the story page: links back to the story switch the parent's tab
 if (document.documentElement.classList.contains('embedded')) document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="./"]'); if (!a) return;
