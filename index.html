@@ -118,7 +118,7 @@ html{background:var(--bg)}
     <section class="sec">
       <div class="lab"><b>1 / 4</b> Slide</div>
       <h2>Slide to rate</h2>
-      <p class="sub">Top is 10. Skip any you can't judge.</p>
+      <p class="sub">Top is 10. All five are required.</p>
       <div class="desk" id="desk"></div>
     </section>
     <section class="sec">
@@ -267,14 +267,19 @@ html{background:var(--bg)}
       worked_together:$('rel').value?REL[$('rel').value]:'',
       submitted_at:new Date().toISOString()
     };
-    var has=Object.keys(r).length||state.words.size||data.keep||data.start||data.stop;
-    if(!has){msg(T.empty,'err');return}
+    var missing=CH.filter(function(c){return !r[c.k]});
+    if(missing.length){msg(T.needSlide||('Please move all five faders ('+missing.length+' to go).'),'err');$('desk').scrollIntoView({behavior:'smooth',block:'center'});return}
+    if(!state.words.size){msg(T.needWord||'Please pick at least one word.','err');$('chips').scrollIntoView({behavior:'smooth',block:'center'});return}
     if(window.__sent){msg(T.already,'ok');return}
     btn.disabled=true;btn.textContent=T.sending;msg('');
     fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)})
     .then(function(){window.__sent=true;btn.textContent='Sent';msg(T.sent,'ok')})
     .catch(function(){btn.disabled=false;btn.textContent=T.btn;msg(T.fail,'err')});
   }
+  ['desk','chips'].forEach(function(id){
+    var hd=$(id).parentNode.querySelector('h2');
+    if(hd){var s=document.createElement('span');s.textContent=' *';s.setAttribute('aria-hidden','true');s.title='Required';hd.append(s)}
+  });
   buildDesk();buildChips();syncChips();
   $('send').addEventListener('click',send);
 })();

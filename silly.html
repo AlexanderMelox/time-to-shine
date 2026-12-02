@@ -96,7 +96,7 @@ textarea{min-height:90px;resize:vertical}
     <section class="sec">
       <span class="lab">Round 1</span>
       <h2>Drag the little faces</h2>
-      <p class="sub">Top is 10. Can't judge one? Leave that face alone, it won't mind.</p>
+      <p class="sub">Top is 10. All five faces need a vote.</p>
       <div class="desk" id="desk"></div>
     </section>
     <section class="sec">
@@ -139,7 +139,7 @@ textarea{min-height:90px;resize:vertical}
 </div>
 <script>
 window.SIGNAL_LABELS={helpful:['Helpful','saves the day (usually)'],clarity:['Clear','less mumbling, more words'],innovative:['Innovative','big brain energy'],reliable:['Reliable','shows up when promised'],knowledgeable:['Knowledgeable','knows everything']};
-window.SIGNAL_TEXT={tags:['Potato','Meh-ish','Solid','Chef\'s kiss','Legend'],sending:'Launching...',btn:'Fire it off',sent:'Received! My ego has been gently adjusted. Thank you!',fail:'A pigeon dropped it. Try again?',empty:'Wiggle a fader, pick a word or write something first.',three:'Three words max. Choose wisely, bard.',already:'Already sent. You are a legend.'};
+window.SIGNAL_TEXT={tags:['Potato','Meh-ish','Solid','Chef\'s kiss','Legend'],sending:'Launching...',btn:'Fire it off',sent:'Received! My ego has been gently adjusted. Thank you!',fail:'A pigeon dropped it. Try again?',empty:'Wiggle a fader, pick a word or write something first.',three:'Three words max. Choose wisely, bard.',already:'Already sent. You are a legend.',needSlide:'Every face needs a vote. Wiggle them all!',needWord:'Pick at least one word, please.'};
 (function(){
   var CH=[
     {k:'helpful',n:'Helpful',h:'easy to ask for help'},
@@ -247,14 +247,19 @@ window.SIGNAL_TEXT={tags:['Potato','Meh-ish','Solid','Chef\'s kiss','Legend'],se
       worked_together:$('rel').value?REL[$('rel').value]:'',
       submitted_at:new Date().toISOString()
     };
-    var has=Object.keys(r).length||state.words.size||data.keep||data.start||data.stop;
-    if(!has){msg(T.empty,'err');return}
+    var missing=CH.filter(function(c){return !r[c.k]});
+    if(missing.length){msg(T.needSlide||('Please move all five faders ('+missing.length+' to go).'),'err');$('desk').scrollIntoView({behavior:'smooth',block:'center'});return}
+    if(!state.words.size){msg(T.needWord||'Please pick at least one word.','err');$('chips').scrollIntoView({behavior:'smooth',block:'center'});return}
     if(window.__sent){msg(T.already,'ok');return}
     btn.disabled=true;btn.textContent=T.sending;msg('');
     fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)})
     .then(function(){window.__sent=true;btn.textContent='Sent';msg(T.sent,'ok')})
     .catch(function(){btn.disabled=false;btn.textContent=T.btn;msg(T.fail,'err')});
   }
+  ['desk','chips'].forEach(function(id){
+    var hd=$(id).parentNode.querySelector('h2');
+    if(hd){var s=document.createElement('span');s.textContent=' *';s.setAttribute('aria-hidden','true');s.title='Required';hd.append(s)}
+  });
   buildDesk();buildChips();syncChips();
   $('send').addEventListener('click',send);
 })();
