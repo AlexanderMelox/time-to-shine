@@ -35,6 +35,13 @@ a{color:inherit}
 /* selected tab: a line beneath, nothing else changes */
 .bar nav a{height:48px;display:flex;align-items:center}
 .bar nav #tabDash[aria-current=page]{box-shadow:inset 0 3px 0 #0f62fe;color:#fff}
+/* floating "Your Wrapped" button */
+.fab{position:fixed;right:24px;bottom:24px;z-index:40;display:inline-flex;align-items:center;height:48px;padding:0 64px 0 16px;background:#0f62fe;color:#fff;text-decoration:none;font-size:16px;box-shadow:0 4px 16px rgba(0,0,0,.3);transition:opacity .15s,transform .15s}
+.fab::after{content:"→";position:absolute;right:16px}
+.fab:hover{background:#0050e6}
+.fab:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.fab.away{opacity:0;transform:translateY(8px);pointer-events:none}
+.fab.onblue{background:#161616}.fab.onblue:hover{background:#525252}
 /* the dashboard view */
 #dashView{position:fixed;left:0;right:0;bottom:0;top:48px;z-index:10;background:#fff}
 #dashView[hidden]{display:none}
@@ -115,7 +122,8 @@ button::after,.btn::after{content:"→";position:absolute;right:16px}
 </head>
 <body>
 <div class="bar"><a class="home" href="#start" id="tabStory" aria-current="page"><b>Carbon</b><span class="t">Year Wrapped 2026</span></a>
-  <nav aria-label="Site"><a href="#signin" id="tabYou">Your Wrapped</a><a href="#dashboard" id="tabDash">Full dashboard</a></nav></div>
+  <nav aria-label="Site"><a href="#dashboard" id="tabDash">Full dashboard</a></nav></div>
+<a class="fab" id="fab" href="#signin">Your Wrapped</a>
 <div class="prog" id="prog"></div>
 <div id="dashView" hidden><iframe id="dashFrame" title="Carbon, by numbers: full dashboard" src="dashboard.html?embed=1&amp;v=7"></iframe></div>
 
@@ -390,10 +398,10 @@ addEventListener('scroll', () => { if (document.body.classList.contains('dash'))
 const frame = $('#dashFrame');
 let storyY = 0;
 const fdoc = () => { try { return frame.contentDocument; } catch (e) { return null; } };
-function setTab(id) { ['tabStory', 'tabYou', 'tabDash'].forEach(x => { const el = document.getElementById(x); if (x === id) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); }); }
+function setTab(id) { ['tabStory', 'tabDash'].forEach(x => { const el = document.getElementById(x); if (x === id) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); }); }
 function showDash(section) {
   if (!document.body.classList.contains('dash')) { storyY = scrollY; document.documentElement.classList.remove('snap'); }
-  document.body.classList.add('dash'); $('#dashView').hidden = false; setTab('tabDash'); hookFrame();
+  document.body.classList.add('dash'); $('#dashView').hidden = false; setTab('tabDash'); hookFrame(); fabCheck();
   const go = () => { const d = fdoc(); if (!d) return; const el = section ? d.getElementById(section) : null; frame.contentWindow.scrollTo({top: el ? el.getBoundingClientRect().top + frame.contentWindow.scrollY - 8 : (section ? frame.contentWindow.scrollY : 0), behavior: el ? 'smooth' : 'auto'}); dashSpy(); };
   if (fdoc() && fdoc().readyState === 'complete') go(); else frame.addEventListener('load', go, {once: true});
 }
@@ -402,7 +410,7 @@ function showStory(target) {
   document.body.classList.remove('dash'); $('#dashView').hidden = true;
   if (wasDash) scrollTo(0, storyY);
   requestAnimationFrame(() => { document.documentElement.classList.add('snap'); if (target) document.getElementById(target).scrollIntoView({behavior: 'smooth'}); });
-  setTab(target === 'signin' || target === 'me' ? 'tabYou' : 'tabStory');
+  setTab('tabStory'); fabCheck();
 }
 function dashSpy() {
   const w = frame.contentWindow, d = fdoc(); if (!d || !d.body) return;
@@ -413,10 +421,16 @@ hookFrame(); frame.addEventListener('load', () => { hookFrame(); if (document.bo
 ['.bar'].forEach(sel => document.querySelector(sel).addEventListener('wheel', e => { if (!document.body.classList.contains('dash')) return; try { frame.contentWindow.scrollBy(0, e.deltaY); e.preventDefault(); } catch (x) {} }, {passive: false}));
 $('#tabDash').addEventListener('click', e => { e.preventDefault(); showDash(); try { history.replaceState(null, '', '#dashboard'); } catch (x) {} });
 $('#tabStory').addEventListener('click', e => { e.preventDefault(); showStory(); scrollTo({top: 0, behavior: 'smooth'}); try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {} });
-$('#tabYou').addEventListener('click', e => { e.preventDefault(); showStory('signin'); });
+$('#fab').addEventListener('click', e => { e.preventDefault(); showStory('signin'); });
 // story view also marks "Your Wrapped" while the sign-in or personal slides are on screen
-const youIO = new IntersectionObserver(es => { if (document.body.classList.contains('dash')) return; const vis = es.some(e => e.isIntersecting); if (vis) setTab('tabYou'); else if (scrollY < $('#signin').offsetTop - innerHeight / 2) setTab('tabStory'); }, {threshold: .35});
-youIO.observe($('#signin'));
+// the floating button steps aside while the sign-in or your own slides are on screen
+const fab = $('#fab'); const seen = new Set();
+function fabCheck() { fab.classList.toggle('away', !document.body.classList.contains('dash') && seen.size > 0); if (typeof fabTone === 'function') fabTone(); }
+const youIO = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); fabCheck(); }, {threshold: 0, rootMargin: '-40% 0px -40% 0px'});
+youIO.observe($('#signin')); youIO.observe($('#me'));
+// over a blue slide the blue button would vanish, so it turns black there
+function fabTone() { if (document.body.classList.contains('dash')) { fab.classList.remove('onblue'); return; } const r = fab.getBoundingClientRect(); const under = document.elementsFromPoint(r.left + 8, r.top + r.height / 2).find(el => el.classList && el.classList.contains('slide')); fab.classList.toggle('onblue', !!(under && (under.classList.contains('blue') || under.classList.contains('b80')))); }
+addEventListener('scroll', fabTone, {passive: true}); addEventListener('resize', fabTone); requestAnimationFrame(fabTone);
 // used by the embedded dashboard's own links back to the story
 window.__wrapped = {showStory, showDash};
 // open straight on the dashboard from a link like #dashboard or #dashboard-ai

@@ -153,14 +153,18 @@ header.site .tabs1 a{text-decoration:none;color:#c6c6c6;padding:6px 10px;white-s
 header.site .tabs1 a:hover{color:#fff;background:#525252}
 header.site .tabs1 a[aria-current=page]{color:#fff;background:#262626}
 /* table of contents on the right */
-.toc{position:fixed;right:0;top:48px;bottom:0;width:256px;z-index:15;background:#fff;border-left:1px solid #e0e0e0;padding:32px 24px 32px 0;overflow-y:auto}
-html.embedded .toc{top:0}
-.toc .toch{font-size:14px;font-weight:600;color:#161616;margin:0 0 12px 24px}
+.toc{position:fixed;right:24px;top:72px;width:232px;max-height:calc(100vh - 168px);z-index:15;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.18);padding:20px 0 12px;overflow-y:auto}
+html.embedded .toc{top:24px;max-height:calc(100vh - 120px)}
+.toc .toch{font-size:14px;font-weight:600;color:#161616;margin:0 0 8px 20px}
 .toc nav{display:flex;flex-direction:column}
-.toc nav a{font-size:14px;line-height:1.3;color:#525252;text-decoration:none;padding:10px 16px 10px 24px;box-shadow:inset 2px 0 0 transparent}
+.toc nav a{font-size:14px;line-height:1.3;color:#525252;text-decoration:none;padding:8px 16px 8px 20px}
 .toc nav a:hover{background:#e8e8e8;color:#161616}
 .toc nav a.on{color:#161616;font-weight:600;box-shadow:inset 3px 0 0 #0f62fe}
-body{padding-right:256px}
+body{padding-right:280px}
+.fab{position:fixed;right:24px;bottom:24px;z-index:40;display:inline-flex;align-items:center;height:48px;padding:0 64px 0 16px;background:#0f62fe;color:#fff;text-decoration:none;font-size:16px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.fab::after{content:"→";position:absolute;right:16px}
+.fab:hover{background:#0050e6}
+html.embedded .fab{display:none}
 .prog{top:45px!important}
 html{scroll-padding-top:64px!important}
 @media(max-width:600px){header.site .bar{gap:8px}header.site .bar .t{display:none}header.site .tabs1{gap:8px}header.site .tabs1 a{padding:6px 8px}}
@@ -176,8 +180,9 @@ header.site .tabs1 a[aria-current=page]{background:transparent;color:#fff;box-sh
 <div class="prog" id="prog" aria-hidden="true"></div>
 <header class="site">
   <div class="bar"><a class="home" href="./" aria-label="Carbon Year Wrapped 2026, back to the story"><b>Carbon</b><span class="t">Year Wrapped 2026</span></a>
-    <nav class="tabs1" aria-label="Site"><a href="./#signin">Your Wrapped</a><a href="dashboard.html" aria-current="page">Full dashboard</a></nav></div>
+    <nav class="tabs1" aria-label="Site"><a href="dashboard.html" aria-current="page">Full dashboard</a></nav></div>
 </header>
+<a class="fab" href="./#signin">Your Wrapped</a>
 <aside class="toc" id="toc" aria-label="On this page"><p class="toch">On this page</p><nav><a href="#headline">Headline</a><a href="#summary">Summary</a><a href="#people">Contributors</a><a href="#prs">Pull requests</a><a href="#issues">Issues</a><a href="#ai">AI</a><a href="#a11y">Accessibility</a><a href="#platform">Platform &amp; v12</a><a href="#docs">Docs</a><a href="#releases">Releases</a><a href="#collab">Collaboration</a><a href="#awards">Highlights</a><a href="#method">Method</a></nav></aside>
 
 
