@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How am I doing? (Plex edition)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;600&display=swap">
+<style>
+/* Layout concept: a Carbon-style form. Dark masthead, square tiles, flat controls, one blue action. Palette and type follow IBM Design Language (Carbon). No logos. */
+:root{
+  --bg:#FFFFFF; --layer:#F4F4F4; --layer2:#E8E8E8; --ink:#161616; --ink2:#525252; --line:#C6C6C6; --field-line:#8D8D8D;
+  --band:#161616; --band-ink:#F4F4F4; --band-dim:#C6C6C6;
+  --blue:#0F62FE; --blue-hover:#0353E9; --on-blue:#FFFFFF; --focus:#0F62FE;
+  --seg-off:#E0E0E0; --knob:#161616; --rail:#C6C6C6;
+  --ok:#198038; --err:#DA1E28;
+  --sans:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;
+  --mono:'IBM Plex Mono',Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#161616; --layer:#262626; --layer2:#393939; --ink:#F4F4F4; --ink2:#C6C6C6; --line:#525252; --field-line:#8D8D8D;
+    --band:#000000; --blue:#4589FF; --blue-hover:#78A9FF; --on-blue:#161616; --focus:#FFFFFF;
+    --seg-off:#393939; --knob:#F4F4F4; --rail:#525252; --ok:#42BE65; --err:#FA4D56;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161616; --layer:#262626; --layer2:#393939; --ink:#F4F4F4; --ink2:#C6C6C6; --line:#525252; --field-line:#8D8D8D;
+  --band:#000000; --blue:#4589FF; --blue-hover:#78A9FF; --on-blue:#161616; --focus:#FFFFFF;
+  --seg-off:#393939; --knob:#F4F4F4; --rail:#525252; --ok:#42BE65; --err:#FA4D56;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);margin:0}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 72px}
+.band{background:var(--band);color:var(--band-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.band .wrap{padding-block:48px 40px}
+.eyebrow{font:400 .75rem var(--mono);letter-spacing:.32px;text-transform:uppercase;color:var(--band-dim);margin:0 0 16px}
+h1{font:300 clamp(2.4rem,9vw,4.2rem)/1.1 var(--sans);margin:0 0 20px;text-wrap:balance;overflow-wrap:anywhere}
+.lede{font-size:1.125rem;line-height:1.55;max-width:34em;color:var(--band-dim);margin:0}
+.sec{margin-top:56px}
+.lab{font:400 .75rem var(--mono);letter-spacing:.32px;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+.lab b{color:var(--ink);font-weight:500;margin-right:8px}
+h2{font:400 1.75rem/1.25 var(--sans);margin:0 0 8px;text-wrap:balance}
+.sub{margin:0 0 24px;color:var(--ink2);font-size:.875rem}
+.desk{background:var(--layer);border-top:3px solid var(--blue);padding:32px 8px 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 2px}
+.ch{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.pair{display:flex;gap:8px;align-items:stretch;height:170px}
+.leds{display:flex;flex-direction:column-reverse;justify-content:space-between;width:8px}
+.led{display:block;height:12px;background:var(--seg-off)}
+.track{position:relative;width:34px;height:100%;touch-action:none;cursor:ns-resize;outline:none}
+.rail{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--rail)}
+.knob{position:absolute;left:0;width:34px;height:40px;background:var(--knob)}
+.knob::after{content:"";position:absolute;left:6px;right:6px;top:50%;height:2px;margin-top:-1px;background:var(--bg)}
+.knob.idle{opacity:.45}
+.track:focus-visible .knob{outline:2px solid var(--focus);outline-offset:2px}
+.out{font:400 1.25rem var(--mono);color:var(--ink);min-height:1.4em}
+.tag{font:400 .7rem var(--mono);color:var(--ink2);min-height:1.1em;text-align:center}
+.nm{font:600 .8rem var(--sans);color:var(--ink);text-align:center;overflow-wrap:anywhere}
+.hint{font-size:.7rem;line-height:1.3;color:var(--ink2);text-align:center;overflow-wrap:anywhere}
+@media (min-width:560px){.hint{font-size:.78rem}.nm{font-size:.875rem}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:400 .875rem var(--sans);padding:6px 16px;min-height:32px;border:0;border-radius:16px;background:var(--layer2);color:var(--ink);cursor:pointer}
+.chip:hover{background:var(--line)}
+.chip[aria-pressed="true"]{background:var(--blue);color:var(--on-blue)}
+.chip:focus-visible,.go:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.count{font:400 .75rem var(--mono);color:var(--ink2);margin:12px 0 0}
+.fields{display:grid;gap:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+.fl{display:block;font:400 .75rem var(--sans);letter-spacing:.32px;color:var(--ink2);margin-bottom:8px}
+textarea,input,select{width:100%;font:inherit;color:var(--ink);background:var(--layer);border:0;border-bottom:1px solid var(--field-line);border-radius:0;padding:12px 16px}
+textarea{min-height:96px;resize:vertical}
+.privacy{font-size:.875rem;color:var(--ink2);margin:24px 0 0}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:32px}
+.go{font:400 1rem var(--sans);background:var(--blue);color:var(--on-blue);border:0;border-radius:0;min-height:48px;padding:12px 64px 12px 16px;cursor:pointer;text-align:left;position:relative}
+.go::after{content:"\2192";position:absolute;right:16px;top:50%;transform:translateY(-50%)}
+.go:hover{background:var(--blue-hover)}
+.go:disabled{opacity:.5;cursor:default}
+.msg{font-size:.875rem;color:var(--ink2);min-height:1.4em;margin:0;flex:1 1 220px}
+.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap"><header>
+    <p class="eyebrow">Quick feedback · about two minutes</p>
+    <h1>How am I doing?</h1>
+    <p class="lede">Thanks for taking a minute. Slide each one to where I land for you, pick a few words, and say a little more if you like. Kind and honest both help.</p>
+  </header></div></div>
+<div class="wrap">
+  <main id="give">
+    <section class="sec">
+      <div class="lab"><b>1 / 4</b> Slide</div>
+      <h2>Slide to rate</h2>
+      <p class="sub">Top is 10. Skip any you can't judge.</p>
+      <div class="desk" id="desk"></div>
+    </section>
+    <section class="sec">
+      <div class="lab"><b>2 / 4</b> Words</div>
+      <h2>Pick up to three words that sound like me</h2>
+      <div class="chips" id="chips" style="margin-top:14px"></div>
+      <p class="count" id="chipcount">0 of 3 picked</p>
+    </section>
+    <section class="sec">
+      <div class="lab"><b>3 / 4</b> Notes</div>
+      <h2>Say a little more</h2>
+      <p class="sub">A quick example beats a long essay.</p>
+      <div class="fields">
+        <div><label class="fl" for="keep">Keep doing</label><textarea id="keep" maxlength="600" placeholder="What I do that helps"></textarea></div>
+        <div><label class="fl" for="start">Try starting</label><textarea id="start" maxlength="600" placeholder="Something I could add"></textarea></div>
+        <div><label class="fl" for="stop">Maybe stop</label><textarea id="stop" maxlength="600" placeholder="Something that gets in the way"></textarea></div>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="lab"><b>4 / 4</b> Sign</div>
+      <h2>Sign it, or don't</h2>
+      <div class="two" style="margin-top:14px">
+        <div><label class="fl" for="nm">Your name (optional)</label><input id="nm" type="text" maxlength="60" autocomplete="off" placeholder="Blank is fine"></div>
+        <div><label class="fl" for="rel">How often we work together</label>
+          <select id="rel">
+            <option value="">Prefer not to say</option>
+            <option value="daily">Almost every day</option>
+            <option value="weekly">A few times a week</option>
+            <option value="monthly">A few times a month</option>
+            <option value="rare">Rarely</option>
+          </select></div>
+      </div>
+      <p class="privacy">Only I can read the answers. Leave the name blank and I won't know who sent it.</p>
+      <div class="actions">
+        <button class="go" id="send" type="button">Send it</button>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+(function(){
+  var CH=[
+    {k:'clarity',n:'Clear',h:'easy to follow'},
+    {k:'reliability',f:'reliable',n:'Reliable',h:'does what they say'},
+    {k:'ideas',n:'Ideas',h:'fresh angles'},
+    {k:'teamwork',n:'Teamwork',h:'makes room for others'},
+    {k:'energy',n:'Energy',h:'lifts the room'},
+    {k:'listens',n:'Listens',h:'I feel heard'},
+    {k:'respect',n:'Respect',h:'kind to people'},
+    {k:'helpful',n:'Helpful',h:'easy to ask for help'}
+  ];
+  var WORDS=['Steady','Sharp','Warm','Bold','Patient','Direct','Curious','Generous','Dependable','Thoughtful','Funny','Flexible','Intense','Quiet','Hurried','Scattered'];
+  var REL={daily:'Almost every day',weekly:'A few times a week',monthly:'A few times a month',rare:'Rarely'};
+  var WEBHOOK_URL='https://hooks.zapier.com/hooks/catch/29662991/6YlTx7nSevd187cq/';
+  var $=function(id){return document.getElementById(id)};
+  function h(tag,props){
+    var e=document.createElement(tag),p=props||{};
+    Object.keys(p).forEach(function(k){
+      var v=p[k];
+      if(k==='class')e.className=v;
+      else if(v!==false&&v!=null)e.setAttribute(k,v);
+    });
+    for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}
+    return e;
+  }
+  /* yellow (low) to green (high) */
+  var Y=[241,194,27],G=[36,161,72];
+  function grad(i){
+    var t=(i-1)/9,c=Y.map(function(y,j){return Math.round(y+(G[j]-y)*t)});
+    return 'rgb('+c.join(',')+')';
+  }
+  function tagFor(v){return v<=2?'Not yet':v<=4?'Getting there':v<=6?'Okay':v<=8?'Good':'Great'}
+  var state={ratings:{},words:new Set()};
+  var refs={},chipEls={};
+  function paint(k){
+    var r=refs[k],v=state.ratings[k],has=typeof v==='number';
+    r.knob.style.top='calc((100% - 40px) * '+(has?(10-v)/9:0.5)+')';
+    r.knob.classList.toggle('idle',!has);
+    r.ledEls.forEach(function(l,i){
+      var on=has&&i+1<=v;
+      l.classList.toggle('on',on);
+      l.style.background=on?grad(i+1):'';
+    });
+    r.out.textContent=has?String(v):'-';
+    r.tag.textContent=has?tagFor(v):'';
+    if(has){r.track.setAttribute('aria-valuenow',String(v));r.track.setAttribute('aria-valuetext',v+' out of 10, '+tagFor(v))}
+    else{r.track.removeAttribute('aria-valuenow');r.track.setAttribute('aria-valuetext','not set')}
+  }
+  function setVal(k,v){state.ratings[k]=v;paint(k)}
+  function valFromY(track,y){
+    var r=track.getBoundingClientRect();
+    var t=Math.min(1,Math.max(0,(y-r.top-20)/(r.height-40)));
+    return 10-Math.round(t*9);
+  }
+  function buildDesk(){
+    var desk=$('desk');
+    CH.forEach(function(c){
+      var leds=h('div',{class:'leds','aria-hidden':'true'}),ledEls=[];
+      for(var i=1;i<=10;i++){var l=h('i',{class:'led'});ledEls.push(l);leds.append(l)}
+      var knob=h('div',{class:'knob idle'});
+      var track=h('div',{class:'track',role:'slider',tabindex:'0','aria-label':c.n+', '+c.h,'aria-valuemin':'1','aria-valuemax':'10'},h('div',{class:'rail'}),knob);
+      var out=h('output',{class:'out','aria-hidden':'true'},'-');
+      var tag=h('div',{class:'tag','aria-hidden':'true'});
+      refs[c.k]={track:track,knob:knob,ledEls:ledEls,out:out,tag:tag};
+      track.addEventListener('pointerdown',function(e){track.setPointerCapture(e.pointerId);track.dataset.drag='1';setVal(c.k,valFromY(track,e.clientY))});
+      track.addEventListener('pointermove',function(e){if(track.dataset.drag)setVal(c.k,valFromY(track,e.clientY))});
+      ['pointerup','pointercancel'].forEach(function(n){track.addEventListener(n,function(){delete track.dataset.drag})});
+      track.addEventListener('keydown',function(e){
+        var cur=state.ratings[c.k],n=null,base=typeof cur==='number'?cur:5;
+        if(e.key==='ArrowUp'||e.key==='ArrowRight')n=base+1;
+        else if(e.key==='ArrowDown'||e.key==='ArrowLeft')n=base-1;
+        else if(e.key==='Home')n=1;else if(e.key==='End')n=10;
+        if(n!==null){e.preventDefault();setVal(c.k,Math.min(10,Math.max(1,n)))}
+      });
+      desk.append(h('div',{class:'ch'},h('div',{class:'pair'},leds,track),out,tag,h('div',{class:'nm'},c.n),h('div',{class:'hint'},c.h)));
+      paint(c.k);
+    });
+  }
+  function syncChips(){
+    Object.keys(chipEls).forEach(function(w){chipEls[w].setAttribute('aria-pressed',String(state.words.has(w)))});
+    $('chipcount').textContent=state.words.size+' of 3 picked';
+  }
+  function buildChips(){
+    var box=$('chips');
+    WORDS.forEach(function(w){
+      var b=h('button',{type:'button',class:'chip','aria-pressed':'false'},w);
+      b.addEventListener('click',function(){
+        if(state.words.has(w))state.words.delete(w);
+        else if(state.words.size<3)state.words.add(w);
+        else{$('chipcount').textContent='That is three. Tap one to swap it out.';return}
+        syncChips();
+      });
+      chipEls[w]=b;box.append(b);
+    });
+  }
+  function msg(text,kind){var m=$('msg');m.textContent=text;m.className='msg'+(kind?' '+kind:'')}
+  function send(){
+    var btn=$('send'),r=state.ratings;
+    var data={
+      name:$('nm').value.trim(),
+      clarity:r.clarity||'',reliable:r.reliability||'',ideas:r.ideas||'',teamwork:r.teamwork||'',energy:r.energy||'',
+      listens:r.listens||'',respect:r.respect||'',helpful:r.helpful||'',
+      words:Array.from(state.words).join(', '),
+      keep:$('keep').value.trim(),start:$('start').value.trim(),stop:$('stop').value.trim(),
+      worked_together:$('rel').value?REL[$('rel').value]:'',
+      submitted_at:new Date().toISOString()
+    };
+    var has=Object.keys(r).length||state.words.size||data.keep||data.start||data.stop;
+    if(!has){msg('Slide one, pick a word or write a note first.','err');return}
+    if(window.__sent){msg('Already sent. Thank you!','ok');return}
+    btn.disabled=true;btn.textContent='Sending...';msg('');
+    fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)})
+    .then(function(){window.__sent=true;btn.textContent='Sent';msg('Got it. Thank you, that really helps!','ok')})
+    .catch(function(){btn.disabled=false;btn.textContent='Send it';msg('That did not go through. Check your connection and try again.','err')});
+  }
+  buildDesk();buildChips();syncChips();
+  $('send').addEventListener('click',send);
+})();
+</script>
+</body>
+</html>
