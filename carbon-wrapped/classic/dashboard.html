@@ -255,7 +255,7 @@ footer,footer.foot{padding-bottom:104px!important}
   <div class="bar"><nav class="tabs" aria-label="Site"><a class="tab" href="./"><span class="long">Carbon Year Wrapped 2026</span><span class="short">Wrapped 2026</span></a><a class="tab" href="dashboard.html" aria-current="page">Full Dashboard</a><a class="tab" href="team.html"><span class="long">Carbon’s Wall of Fame</span><span class="short">Wall of Fame</span></a></nav></div>
 </header>
 <a class="fab" href="./#signin"><svg class="spark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 3.9 2.1 5.5 6 6-3.9.5-5.5 2.1-6 6-.5-3.9-2.1-5.5-6-6 3.9-.5 5.5-2.1 6-6z" fill="currentColor"/><path d="M13.5 10.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z" fill="currentColor" opacity=".8"/></svg><span>See Your Year Wrapped</span></a>
-<aside class="toc" id="toc" aria-label="On this page"><p class="toch"><span>On this page</span><span class="cur" aria-hidden="true"></span></p><nav><a href="#headline">Headline</a><a href="#summary">Summary</a><a href="#eco">Ecosystem</a><a href="#people">Contributors</a><a href="#prs">Pull requests</a><a href="#issues">Issues</a><a href="#ai">AI</a><a href="#a11y">Accessibility</a><a href="#platform">Platform &amp; v12</a><a href="#design">Design</a><a href="#docs">Docs</a><a href="#releases">Releases</a><a href="#collab">Collaboration</a><a href="#awards">Highlights</a><a href="#method">Source</a></nav></aside>
+<aside class="toc" id="toc" aria-label="On this page"><p class="toch"><span>On this page</span><span class="cur" aria-hidden="true"></span></p><nav><a href="#headline">Headline</a><a href="#summary">Summary</a><a href="#ai">AI Impact</a><a href="#eco">Ecosystem</a><a href="#people">Contributors</a><a href="#prs">Pull requests</a><a href="#issues">Issues</a><a href="#a11y">Accessibility</a><a href="#platform">Platform &amp; v12</a><a href="#design">Design</a><a href="#docs">Docs</a><a href="#releases">Releases</a><a href="#collab">Collaboration</a><a href="#awards">Highlights</a><a href="#method">Source</a></nav></aside>
 
 
 <header class="hero"><div class="wrap">
@@ -285,8 +285,22 @@ footer,footer.foot{padding-bottom:104px!important}
   <div class="card" style="padding:0;overflow-x:auto"><table id="yoy"></table></div>
 </div></section>
 
+<section id="ai"><div class="wrap">
+  <h2><span class="num">03</span>AI impact &amp; adoption</h2>
+  <p class="sub">What public data shows. PRs get an <code>AIReviewed</code> label when an AI review runs. AI agents get repo instructions in <code>AGENTS.md</code>. "Bob" does a first-pass AI triage on new bug reports.</p>
+  <div class="tiles" id="aiTiles"></div>
+  <div class="cols c2" style="margin-top:16px">
+    <div class="card"><h3>AI review coverage since August 2026</h3>
+      <div style="font-size:48px;font-weight:600" id="aiCov"></div>
+      <div class="progress"><i id="aiCovBar"></i></div>
+      <p class="note" id="aiCovNote"></p></div>
+    <div class="card"><h3>AI adoption timeline</h3><table id="aiTimeline"></table></div>
+  </div>
+  <div class="fam"><h3>AI work across the Carbon family</h3><p class="note">Merged PRs whose title is about AI (agents, MCP, LLMs, Copilot, Claude) or that list an AI co-author. Carbon AI chat and Carbon MCP are AI products, so all of their work is AI work.</p><div class="card" style="padding:0;overflow-x:auto"><table id="fam-ai"></table></div></div>
+</div></section>
+
 <section id="eco"><div class="wrap">
-  <h2><span class="num">02b</span>The Carbon ecosystem</h2>
+  <h2><span class="num">04</span>The Carbon ecosystem</h2>
   <p class="sub">Carbon is more than one repository. This section counts merged pull requests by people (not bots) across six public repos: Carbon core, Carbon for IBM Products, Carbon AI chat, Carbon Labs, Carbon MCP and the Carbon website. Carbon MCP has no pull-request titles in its history, so its commits are counted instead.</p>
   <div class="tiles" id="ecoTiles"></div>
   <div class="card" style="padding:0;overflow-x:auto;margin-top:16px"><table id="ecoTable"></table></div>
@@ -300,7 +314,7 @@ footer,footer.foot{padding-bottom:104px!important}
 </div></section>
 
 <section id="people"><div class="wrap">
-  <h2><span class="num">03</span>Contributor insights</h2>
+  <h2><span class="num">05</span>Contributor insights</h2>
   <p class="sub">People counted from commit authors and co-authors, with aliases merged across names and emails. Bots are excluded. A "new" contributor is someone whose first commit to Carbon ever landed in that year.</p>
   <div class="tabs" role="tablist" id="lbTabs"><button role="tab" data-y="2025">2025</button><button role="tab" data-y="2026" aria-selected="true">2026</button><button role="tab" data-y="all">Both Years</button></div>
   <div class="cols c3" id="boards"></div>
@@ -316,7 +330,7 @@ footer,footer.foot{padding-bottom:104px!important}
 </div></section>
 
 <section id="prs"><div class="wrap">
-  <h2><span class="num">04</span>Pull request health &amp; velocity</h2>
+  <h2><span class="num">06</span>Pull request health &amp; velocity</h2>
   <p class="sub">PR counts come from GitHub search across all six Carbon repos. Sizes and packages come from the merged commits on each repo’s main branch; each non-core repo counts as one package. Size means lines added plus lines deleted.</p>
   <div class="tiles" id="prTiles"></div>
   <div class="card" style="margin-top:16px"><h3>Merged PRs per month</h3>
@@ -340,28 +354,16 @@ footer,footer.foot{padding-bottom:104px!important}
 </div></section>
 
 <section id="issues"><div class="wrap">
-  <h2><span class="num">05</span>Issue &amp; backlog health</h2>
+  <h2><span class="num">07</span>Issue &amp; backlog health</h2>
   <p class="sub">From GitHub search counts across all six Carbon repos. In 2026 Carbon began using GitHub's built-in Bug issue type instead of the <code>type: bug 🐛</code> label, so the label-based bug count isn't comparable across the two years.</p>
   <div class="tiles" id="issueTiles"></div>
   <div class="fam"><h3>Issues across the Carbon family</h3><p class="note">Issues opened and closed in each public repo (GitHub search).</p><div class="card" style="padding:0;overflow-x:auto"><table id="fam-issues"></table></div></div>
 </div></section>
 
-<section id="ai"><div class="wrap">
-  <h2><span class="num">06</span>AI impact &amp; adoption</h2>
-  <p class="sub">What public data shows. PRs get an <code>AIReviewed</code> label when an AI review runs. AI agents get repo instructions in <code>AGENTS.md</code>. "Bob" does a first-pass AI triage on new bug reports.</p>
-  <div class="tiles" id="aiTiles"></div>
-  <div class="cols c2" style="margin-top:16px">
-    <div class="card"><h3>AI review coverage since August 2026</h3>
-      <div style="font-size:48px;font-weight:600" id="aiCov"></div>
-      <div class="progress"><i id="aiCovBar"></i></div>
-      <p class="note" id="aiCovNote"></p></div>
-    <div class="card"><h3>AI adoption timeline</h3><table id="aiTimeline"></table></div>
-  </div>
-  <div class="fam"><h3>AI work across the Carbon family</h3><p class="note">Merged PRs whose title is about AI (agents, MCP, LLMs, Copilot, Claude) or that list an AI co-author. Carbon AI chat and Carbon MCP are AI products, so all of their work is AI work.</p><div class="card" style="padding:0;overflow-x:auto"><table id="fam-ai"></table></div></div>
-</div></section>
+
 
 <section id="a11y"><div class="wrap">
-  <h2><span class="num">07</span>Accessibility &amp; design-system quality</h2>
+  <h2><span class="num">08</span>Accessibility &amp; design-system quality</h2>
   <p class="sub">Accessibility PRs are merged PRs whose titles mention a11y, ARIA, focus, keyboard, screen readers, contrast and similar terms. PRs are counted across all six Carbon repos. Issues closed use Carbon core’s <code>type: a11y ♿</code> label.</p>
   <div class="tiles" id="a11yTiles"></div>
   <div class="cols c2" style="margin-top:16px">
@@ -372,7 +374,7 @@ footer,footer.foot{padding-bottom:104px!important}
 </div></section>
 
 <section id="platform"><div class="wrap">
-  <h2><span class="num">08</span>Carbon platform evolution &amp; v12</h2>
+  <h2><span class="num">09</span>Carbon platform evolution &amp; v12</h2>
   <p class="sub">Component counts come from new component folders in <code>packages/react</code> and <code>packages/web-components</code>, checked by hand against their PR titles.</p>
   <div class="tiles" id="platTiles"></div>
   <div class="cols c2" style="margin-top:16px">
@@ -382,7 +384,7 @@ footer,footer.foot{padding-bottom:104px!important}
 </div></section>
 
 <section id="design"><div class="wrap">
-  <h2><span class="num">08b</span>Design: the designers’ view</h2>
+  <h2><span class="num">10</span>Design: the designers’ view</h2>
   <p class="dnote"><b>These numbers don’t do designers justice.</b> Most design work never touches GitHub: it happens in Figma files, critiques, research sessions, workshops, Slack threads and the countless conversations that shape a component before a line of code exists. What follows is only the part that leaves a trace in the repos.</p>
   <p class="sub">What did leave a trace: icons and pictograms in the main repo, v12 design intent that went from Figma to code, the website move to PayloadCMS, and the Figma kit itself (tracked in <code>carbon-design-kit</code>).</p>
   <div class="tiles" id="dsTiles"></div>
@@ -409,13 +411,13 @@ footer,footer.foot{padding-bottom:104px!important}
 </div></section>
 
 <section id="docs"><div class="wrap">
-  <h2><span class="num">09</span>Documentation &amp; knowledge sharing</h2>
+  <h2><span class="num">11</span>Documentation &amp; knowledge sharing</h2>
   <div class="tiles" id="docTiles"></div>
   <div class="fam"><h3>Docs across the Carbon family</h3><p class="note">Docs PRs in each repo, plus every merged PR to the Carbon website.</p><div class="card" style="padding:0;overflow-x:auto"><table id="fam-docs"></table></div></div>
 </div></section>
 
 <section id="releases"><div class="wrap">
-  <h2><span class="num">10</span>Release health</h2>
+  <h2><span class="num">12</span>Release health</h2>
   <p class="sub">From Carbon core’s git tags (release counts for the other repos are in the table below). Feature and fix counts are human <code>feat</code> and <code>fix</code> PRs merged between one v11 minor release and the next.</p>
   <div class="tiles" id="relTiles"></div>
   <div class="card" style="margin-top:16px"><h3>Changes shipped per v11 minor release</h3><div class="chart" id="chRel"></div>
@@ -424,7 +426,7 @@ footer,footer.foot{padding-bottom:104px!important}
 </div></section>
 
 <section id="collab"><div class="wrap">
-  <h2><span class="num">11</span>Collaboration &amp; review culture</h2>
+  <h2><span class="num">13</span>Collaboration &amp; review culture</h2>
   <p class="sub">Collaboration is measured from <code>Co-authored-by</code> pairs on merged PRs across all six Carbon repos. Review data (reviewers, approvals, comments) needs GitHub API access, which this build didn't have.</p>
   <div class="tiles" id="collabTiles"></div>
   <div class="cols c2" style="margin-top:16px">
@@ -435,14 +437,14 @@ footer,footer.foot{padding-bottom:104px!important}
 </div></section>
 
 <section id="awards"><div class="wrap">
-  <h2><span class="num">12</span>Wrapped highlights</h2><p class="sub">The people and moments that defined the two years, chosen from the data above.</p>
+  <h2><span class="num">14</span>Wrapped highlights</h2><p class="sub">The people and moments that defined the two years, chosen from the data above.</p>
   <div class="awards" id="awardsGrid"></div>
   <h3 style="margin:48px 0 16px;font-size:20px;font-weight:400">By the numbers</h3>
   <div class="awards" id="facts"></div>
 </div></section>
 
 <section id="method"><div class="wrap">
-  <h2><span class="num">13</span>Source &amp; what's not here yet</h2>
+  <h2><span class="num">15</span>Source &amp; what's not here yet</h2>
   <h3 style="margin:0 0 4px;font-size:20px;font-weight:400">The seven repos behind this site</h3>
   <p class="note" style="margin:0 0 12px">Every number comes from public, read-only data in these repos. Nothing was written to any of them.</p>
   <div class="card" style="padding:0;overflow-x:auto;margin-bottom:16px"><table><thead><tr><th>Repo</th><th>Feeds</th></tr></thead><tbody><tr><td><a class="prlink" href="https://github.com/carbon-design-system/carbon" target="_blank" rel="noopener">carbon-design-system/<b>carbon</b></a><br><span style="color:var(--text3);font-size:12px">Carbon core</span></td><td style="font-size:14px">Contributors, pull requests, accessibility, AI, platform &amp; v12, docs, releases, collaboration and highlights</td></tr><tr><td><a class="prlink" href="https://github.com/carbon-design-system/ibm-products" target="_blank" rel="noopener">carbon-design-system/<b>ibm-products</b></a><br><span style="color:var(--text3);font-size:12px">Carbon for IBM Products</span></td><td style="font-size:14px">Ecosystem, every “across the Carbon family” table, personal Wrapped and wall of fame</td></tr><tr><td><a class="prlink" href="https://github.com/carbon-design-system/carbon-ai-chat" target="_blank" rel="noopener">carbon-design-system/<b>carbon-ai-chat</b></a><br><span style="color:var(--text3);font-size:12px">Carbon AI chat</span></td><td style="font-size:14px">Ecosystem, family tables, AI, personal Wrapped and wall of fame</td></tr><tr><td><a class="prlink" href="https://github.com/carbon-design-system/carbon-labs" target="_blank" rel="noopener">carbon-design-system/<b>carbon-labs</b></a><br><span style="color:var(--text3);font-size:12px">Carbon Labs</span></td><td style="font-size:14px">Ecosystem, family tables, releases, personal Wrapped and wall of fame</td></tr><tr><td><a class="prlink" href="https://github.com/carbon-design-system/carbon-mcp" target="_blank" rel="noopener">carbon-design-system/<b>carbon-mcp</b></a><br><span style="color:var(--text3);font-size:12px">Carbon MCP</span></td><td style="font-size:14px">Ecosystem, family tables, AI, personal Wrapped and wall of fame (commits, since it has no PR titles)</td></tr><tr><td><a class="prlink" href="https://github.com/carbon-design-system/carbon-website" target="_blank" rel="noopener">carbon-design-system/<b>carbon-website</b></a><br><span style="color:var(--text3);font-size:12px">Carbon website</span></td><td style="font-size:14px">Ecosystem, docs, family tables and wall of fame</td></tr><tr><td><a class="prlink" href="https://github.com/carbon-design-system/carbon-design-kit" target="_blank" rel="noopener">carbon-design-system/<b>carbon-design-kit</b></a><br><span style="color:var(--text3);font-size:12px">Carbon design kit</span></td><td style="font-size:14px">Design section and Figma kit highlights on the wall of fame</td></tr><tr><td>GitHub search across <b>all</b> public carbon-design-system repos</td><td style="font-size:14px">Issue counts, and the “issues and PRs involved in” numbers on the wall of fame</td></tr></tbody></table></div>
