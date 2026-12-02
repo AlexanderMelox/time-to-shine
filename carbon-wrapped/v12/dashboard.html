@@ -408,7 +408,8 @@ function av(name, size = 24) {
   const login = (D.avatars || {})[name];
   const ini = String(name).split(/[\s._-]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
   let h = 0; for (const ch of String(name)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const [bg, fg] = AVC[h % AVC.length];
-  const img = login ? `<img src="https://github.com/${encodeURIComponent(login)}.png?size=${size * 2}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : '';
+  const L = encodeURIComponent(login || '');
+  const img = login ? `<img src="https://avatars.githubusercontent.com/${L}?s=${size * 2}&v=4" data-alt="https://github.com/${L}.png?size=${size * 2}" alt="" referrerpolicy="no-referrer" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.removeAttribute('data-alt')}else{this.remove()}">` : '';
   return `<span class="av" aria-hidden="true" style="--s:${size}px;--avbg:${bg};--avfg:${fg}"><b>${esc(ini)}</b>${img}</span>`;
 }
 
