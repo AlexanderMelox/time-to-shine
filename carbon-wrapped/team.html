@@ -94,6 +94,10 @@ footer{padding:32px max(5vw,16px);font-size:13px;color:#c6c6c6;background:#16161
 .fab{background:rgba(15,98,254,.85)!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);box-shadow:0 4px 20px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.22)}
 .fab:hover{background:rgba(0,80,230,.94)!important}
 .fab.onblue{background:rgba(22,22,22,.55)!important}.fab.onblue:hover{background:rgba(82,82,82,.75)!important}
+
+/* keep the footer clear of the floating CTA */
+footer,footer.foot{padding-bottom:104px!important}
+@media(max-width:600px){footer,footer.foot{padding-bottom:92px!important}}
 </style>
 </head>
 <body>
@@ -107,7 +111,7 @@ footer{padding:32px max(5vw,16px);font-size:13px;color:#c6c6c6;background:#16161
 </section>
 <aside class="justice"><b>This wall can’t do this team full justice.</b> Much of Carbon’s work happens in internal IBM repositories, design files, research, reviews and conversations that aren’t public, so none of it is counted here. The numbers below are only the part of a remarkable year that left a public trace.</aside>
 <main id="wall"></main>
-<footer>Carbon’s wall of fame · highlights from public GitHub data for carbon-design-system/carbon and carbon-design-kit, 2025–2026 · An independent, unofficial summary, not published by IBM.</footer>
+<footer>Carbon’s wall of fame · highlights from public GitHub data on carbon, ibm-products, carbon-ai-chat, carbon-labs, carbon-mcp, carbon-website and carbon-design-kit, 2025–2026 · An independent, unofficial summary, not published by IBM.</footer>
 <script>
 {
 const TEAM = [

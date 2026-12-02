@@ -149,6 +149,10 @@ button::after,.btn::after{content:"→";position:absolute;right:16px}
 .fab{background:rgba(15,98,254,.85)!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);box-shadow:0 4px 20px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.22)}
 .fab:hover{background:rgba(0,80,230,.94)!important}
 .fab.onblue{background:rgba(22,22,22,.55)!important}.fab.onblue:hover{background:rgba(82,82,82,.75)!important}
+
+/* keep the footer clear of the floating CTA */
+footer,footer.foot{padding-bottom:104px!important}
+@media(max-width:600px){footer,footer.foot{padding-bottom:92px!important}}
 .v12tag{margin-left:auto;align-self:center;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;background:#0f62fe;color:#fff;white-space:nowrap}
 /* Carbon v12: radius tokens */
 .fab,.pri,.sec,button,.btn{border-radius:999px}
