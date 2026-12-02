@@ -81,6 +81,7 @@ textarea{min-height:96px;resize:vertical}
 .go:disabled{opacity:.5;cursor:default}
 .msg{font-size:.875rem;color:var(--ink2);min-height:1.4em;margin:0;flex:1 1 220px}
 .msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.opt{font-size:.6em;font-weight:400;font-family:inherit;letter-spacing:0;text-transform:none;opacity:.7;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -105,7 +106,7 @@ textarea{min-height:96px;resize:vertical}
     </section>
     <section class="sec">
       <div class="lab"><b>3 / 4</b> Notes</div>
-      <h2>Say a little more</h2>
+      <h2>Say a little more <span class="opt">(optional)</span></h2>
       <p class="sub">A quick example beats a long essay.</p>
       <div class="fields">
         <div><label class="fl" for="keep">Keep doing</label><textarea id="keep" maxlength="600" placeholder="What I do that helps"></textarea></div>
@@ -115,7 +116,7 @@ textarea{min-height:96px;resize:vertical}
     </section>
     <section class="sec">
       <div class="lab"><b>4 / 4</b> Sign</div>
-      <h2>Sign it, or don't</h2>
+      <h2>Sign it, or don't <span class="opt">(optional)</span></h2>
       <div class="two" style="margin-top:14px">
         <div><label class="fl" for="nm">Your name (optional)</label><input id="nm" type="text" maxlength="60" autocomplete="off" placeholder="Blank is fine"></div>
         <div><label class="fl" for="rel">How often we work together</label>
