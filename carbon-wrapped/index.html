@@ -38,23 +38,20 @@ a{color:inherit}
 .bar .tab:hover{background:#525252;color:#fff}
 .bar .tab[aria-current=page]{color:#fff;box-shadow:inset 0 -3px 0 #0f62fe}
 .bar .tab:focus-visible{outline:2px solid #fff;outline-offset:-2px}
-.fab.away{animation:none}
 /* selected tab: a line beneath, nothing else changes */
 .bar nav a{height:48px;display:flex;align-items:center}
 
 /* floating "Your Wrapped" button */
-.fab{position:fixed;right:24px;bottom:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;background:#0f62fe;color:#fff;text-decoration:none;font-size:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.3);animation:fabping 2.6s ease-out infinite;transition:opacity .15s,transform .2s,background .15s}
+.fab{position:fixed;right:24px;bottom:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;background:#0f62fe;color:#fff;text-decoration:none;font-size:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.3);transition:opacity .15s,transform .2s,background .15s}
 .fab::before{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:fabshine 3.6s ease-in-out infinite;pointer-events:none}
 .fab .spark{width:18px;height:18px;flex:none;animation:fabtwinkle 1.8s ease-in-out infinite}
 .fab:hover{background:#0050e6;transform:translateY(-2px)}
 .fab:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 @keyframes fabshine{0%,55%{left:-70%}100%{left:140%}}
-@keyframes fabping{0%{box-shadow:0 4px 16px rgba(0,0,0,.3),0 0 0 0 rgba(15,98,254,.55)}70%,100%{box-shadow:0 4px 16px rgba(0,0,0,.3),0 0 0 16px rgba(15,98,254,0)}}
 @keyframes fabtwinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(20deg)}}
 @media(prefers-reduced-motion:reduce){.fab,.fab::before,.fab .spark{animation:none}.fab::before{display:none}}
 .fab.away{opacity:0;transform:translateY(8px);pointer-events:none}
-.fab.onblue{background:#161616;animation-name:fabpingw}.fab.onblue:hover{background:#525252}
-@keyframes fabpingw{0%{box-shadow:0 4px 16px rgba(0,0,0,.3),0 0 0 0 rgba(255,255,255,.5)}70%,100%{box-shadow:0 4px 16px rgba(0,0,0,.3),0 0 0 16px rgba(255,255,255,0)}}
+.fab.onblue{background:#161616}.fab.onblue:hover{background:#525252}
 /* the dashboard view */
 #dashView{position:fixed;left:0;right:0;bottom:0;top:48px;z-index:10;background:#fff}
 #dashView[hidden]{display:none}
