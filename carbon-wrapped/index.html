@@ -39,10 +39,10 @@ a{color:inherit}
 .sub{position:fixed;top:48px;left:0;right:0;z-index:30;background:#262626;border-top:1px solid #393939}
 .sub[hidden]{display:none}
 .subin{display:flex;overflow-x:auto;padding:0 max(4vw,16px);scrollbar-width:none}.subin::-webkit-scrollbar{display:none}
-.sub a{flex:none;color:#c6c6c6;text-decoration:none;font-size:14px;height:40px;display:flex;align-items:center;padding:0 12px;white-space:nowrap}
-.sub a:first-child{margin-left:-12px}
+.sub a{flex:none;color:#c6c6c6;text-decoration:none;font-size:14px;height:40px;display:flex;align-items:center;padding:0 16px;white-space:nowrap}
+.sub a:first-child{margin-left:-16px}
 .sub a:hover{color:#fff;background:#393939}
-.sub a.on{color:#fff;box-shadow:inset 0 -2px 0 #fff}
+.sub a.on{color:#fff;box-shadow:inset 0 3px 0 #0f62fe}
 body.dash .prog{top:86px}
 /* the dashboard view */
 #dashView{position:fixed;left:0;right:0;bottom:0;top:89px;z-index:10;background:#fff}
@@ -403,7 +403,7 @@ const fdoc = () => { try { return frame.contentDocument; } catch (e) { return nu
 function setTab(id) { ['tabStory', 'tabYou', 'tabDash'].forEach(x => { const el = document.getElementById(x); if (x === id) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); }); }
 function showDash(section) {
   if (!document.body.classList.contains('dash')) { storyY = scrollY; document.documentElement.classList.remove('snap'); }
-  document.body.classList.add('dash'); $('#dashView').hidden = false; sub.hidden = false; setTab('tabDash');
+  document.body.classList.add('dash'); $('#dashView').hidden = false; sub.hidden = false; setTab('tabDash'); hookFrame();
   const go = () => { const d = fdoc(); if (!d) return; const el = section ? d.getElementById(section) : null; frame.contentWindow.scrollTo({top: el ? el.getBoundingClientRect().top + frame.contentWindow.scrollY - 8 : (section ? frame.contentWindow.scrollY : 0), behavior: el ? 'smooth' : 'auto'}); dashSpy(); };
   if (fdoc() && fdoc().readyState === 'complete') go(); else frame.addEventListener('load', go, {once: true});
 }
@@ -422,7 +422,9 @@ function dashSpy() {
   subLinks.forEach(a => a.classList.toggle('on', a === cur));
   const box = cur.parentElement, l = cur.offsetLeft, r = l + cur.offsetWidth; if (l < box.scrollLeft || r > box.scrollLeft + box.clientWidth) box.scrollLeft = l - 24;
 }
-frame.addEventListener('load', () => { try { frame.contentWindow.addEventListener('scroll', dashSpy, {passive: true}); } catch (e) {} });
+function hookFrame() { try { const w = frame.contentWindow; w.removeEventListener('scroll', dashSpy); w.addEventListener('scroll', dashSpy, {passive: true}); } catch (e) {} }
+hookFrame(); frame.addEventListener('load', () => { hookFrame(); if (document.body.classList.contains('dash')) dashSpy(); });
+['.bar', '#sub'].forEach(sel => document.querySelector(sel).addEventListener('wheel', e => { if (!document.body.classList.contains('dash')) return; try { frame.contentWindow.scrollBy(0, e.deltaY); e.preventDefault(); } catch (x) {} }, {passive: false}));
 $('#tabDash').addEventListener('click', e => { e.preventDefault(); showDash(); try { history.replaceState(null, '', '#dashboard'); } catch (x) {} });
 $('#tabStory').addEventListener('click', e => { e.preventDefault(); showStory(); scrollTo({top: 0, behavior: 'smooth'}); try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {} });
 $('#tabYou').addEventListener('click', e => { e.preventDefault(); showStory('signin'); });
