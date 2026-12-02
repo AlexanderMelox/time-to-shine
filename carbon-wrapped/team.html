@@ -40,7 +40,9 @@ html.embedded header.site,html.embedded .fab{display:none!important}
 html.embedded .letters{top:0}
 .letters a{flex:none;font-family:var(--mono);font-size:13px;color:var(--g70);text-decoration:none;width:36px;height:40px;display:flex;align-items:center;justify-content:center}
 .letters a:hover{background:#e8e8e8;color:var(--g100)}
-main{padding:40px max(5vw,16px) 96px}
+main{padding:24px max(5vw,16px) 96px}
+.justice{display:block;margin:40px max(5vw,16px) 0;max-width:900px;font-size:20px;line-height:1.45;font-weight:300;padding-left:20px;box-shadow:inset 4px 0 0 #0f62fe}
+.justice b{font-weight:600}
 .group{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:32px 0;border-top:1px solid var(--g20)}
 .group:first-child{border-top:0}
 .group h2{font-size:40px;font-weight:300;margin:0;line-height:1;color:var(--blue)}
@@ -91,6 +93,7 @@ footer{padding:32px max(5vw,16px);font-size:13px;color:#c6c6c6;background:#16161
   <p>The people across design, engineering, accessibility, research, AI and product who built Carbon this year, in code, in Figma and far beyond GitHub.</p>
   <div class="facts" id="facts"></div>
 </section>
+<aside class="justice"><b>This wall can’t do this team full justice.</b> Much of Carbon’s work happens in internal IBM repositories, design files, research, reviews and conversations that aren’t public, so none of it is counted here. The numbers below are only the part of a remarkable year that left a public trace.</aside>
 <main id="wall"></main>
 <footer>Carbon team wall of fame · highlights from public GitHub data for carbon-design-system/carbon and carbon-design-kit, 2025–2026 · An independent, unofficial summary, not published by IBM.</footer>
 <script>
@@ -112,8 +115,12 @@ const TEAM = [
   "login": "makafsal",
   "hl": [
    {
-    "n": 69,
+    "n": 53,
     "l": "commits to IBM Products in 2026"
+   },
+   {
+    "n": 727,
+    "l": "issues and PRs involved in across Carbon, 2026"
    },
    {
     "n": 14,
@@ -139,11 +146,11 @@ const TEAM = [
   "login": null,
   "hl": [
    {
-    "n": 86,
+    "n": 78,
     "l": "commits to Carbon AI chat in 2026"
    },
    {
-    "n": 36,
+    "n": 31,
     "l": "commits to IBM Products in 2025"
    }
   ],
@@ -171,7 +178,7 @@ const TEAM = [
     "l": "Figma kit issues in 2026, 11 for v12"
    },
    {
-    "n": 17,
+    "n": 14,
     "l": "website updates, 2025\u20132026"
    }
   ],
@@ -189,8 +196,12 @@ const TEAM = [
   "login": "amal-k-joy",
   "hl": [
    {
-    "n": 207,
+    "n": 126,
     "l": "commits to IBM Products in 2026"
+   },
+   {
+    "n": 1255,
+    "l": "issues and PRs involved in across Carbon, 2026"
    },
    {
     "n": 33,
@@ -216,8 +227,12 @@ const TEAM = [
   "login": "anamikaanu96",
   "hl": [
    {
-    "n": 105,
+    "n": 75,
     "l": "commits to IBM Products in 2026"
+   },
+   {
+    "n": 741,
+    "l": "issues and PRs involved in across Carbon, 2026"
    },
    {
     "n": 10,
@@ -279,12 +294,16 @@ const TEAM = [
   "login": "annawen1",
   "hl": [
    {
-    "n": 109,
-    "l": "commits to Carbon AI chat in 2026"
-   },
-   {
     "n": 70,
     "l": "PRs shipped to Carbon core in 2026 \u00b7 #7 of 119 contributors"
+   },
+   {
+    "n": 1149,
+    "l": "issues and PRs involved in across Carbon, 2026"
+   },
+   {
+    "n": 80,
+    "l": "commits to Carbon AI chat in 2026"
    },
    {
     "n": 11,
@@ -309,6 +328,10 @@ const TEAM = [
    {
     "n": 25,
     "l": "commits to Carbon Labs in 2025"
+   },
+   {
+    "n": 163,
+    "l": "issues and PRs involved in across Carbon, 2026"
    },
    {
     "n": 13,
@@ -388,8 +411,12 @@ const TEAM = [
   "login": "davidmenendez",
   "hl": [
    {
-    "n": 117,
+    "n": 95,
     "l": "commits to Carbon AI chat in 2026"
+   },
+   {
+    "n": 740,
+    "l": "issues and PRs involved in across Carbon, 2026"
    },
    {
     "n": 4,
@@ -416,11 +443,15 @@ const TEAM = [
   "login": "elycheea",
   "hl": [
    {
-    "n": 76,
+    "n": 46,
     "l": "commits to IBM Products in 2025"
    },
    {
-    "n": 10,
+    "n": 71,
+    "l": "issues and PRs involved in across Carbon, 2026"
+   },
+   {
+    "n": 8,
     "l": "commits to Carbon Labs in 2025"
    }
   ],
@@ -440,7 +471,7 @@ const TEAM = [
   "login": null,
   "hl": [
    {
-    "n": 288,
+    "n": 247,
     "l": "commits to Carbon AI chat in 2026"
    }
   ],
@@ -487,7 +518,11 @@ const TEAM = [
   "login": "gururajj77",
   "hl": [
    {
-    "n": 7,
+    "n": 153,
+    "l": "issues and PRs involved in across Carbon, 2026"
+   },
+   {
+    "n": 6,
     "l": "website updates, 2025\u20132026"
    },
    {
@@ -518,6 +553,10 @@ const TEAM = [
     "l": "PRs shipped to Carbon core in 2026 \u00b7 #1 of 119 contributors"
    },
    {
+    "n": 1335,
+    "l": "issues and PRs involved in across Carbon, 2026"
+   },
+   {
     "n": 29,
     "l": "accessibility fixes"
    },
@@ -529,8 +568,7 @@ const TEAM = [
   "areas": [
    "Carbon core",
    "Website",
-   "Carbon Labs",
-   "IBM Products"
+   "Carbon Labs"
   ],
   "focus": "Builds Carbon components",
   "you": false,
@@ -565,6 +603,10 @@ const TEAM = [
   "role": "Head of Engineering, Carbon Design System",
   "login": "jeffchew",
   "hl": [
+   {
+    "n": 55,
+    "l": "issues and PRs involved in across Carbon, 2026"
+   },
    {
     "n": 5,
     "l": "commits to Carbon Labs in 2026"
@@ -633,18 +675,22 @@ const TEAM = [
     "l": "PRs shipped to Carbon core in 2026 \u00b7 #3 of 119 contributors"
    },
    {
-    "n": 37,
-    "l": "commits to Carbon Labs in 2026"
+    "n": 1088,
+    "l": "issues and PRs involved in across Carbon, 2026"
    },
    {
     "n": 6,
     "l": "accessibility fixes"
+   },
+   {
+    "n": 4,
+    "l": "v12 PRs"
    }
   ],
   "areas": [
    "Carbon core",
-   "Carbon Labs",
    "Website",
+   "Carbon Labs",
    "IBM Products"
   ],
   "focus": "Builds Carbon components",
@@ -667,11 +713,15 @@ const TEAM = [
   "login": "Kritvi-bhatia17",
   "hl": [
    {
+    "n": 325,
+    "l": "issues and PRs involved in across Carbon, 2026"
+   },
+   {
     "n": 18,
     "l": "Figma kit issues in 2026, 10 for v12"
    },
    {
-    "n": 35,
+    "n": 23,
     "l": "website updates, 2025\u20132026"
    },
    {
@@ -694,11 +744,15 @@ const TEAM = [
   "login": "laurenmrice",
   "hl": [
    {
+    "n": 415,
+    "l": "issues and PRs involved in across Carbon, 2026"
+   },
+   {
     "n": 32,
     "l": "Figma kit issues in 2026, 2 for v12"
    },
    {
-    "n": 55,
+    "n": 50,
     "l": "website updates, 2025\u20132026"
    },
    {
@@ -743,6 +797,10 @@ const TEAM = [
    {
     "n": 118,
     "l": "PRs shipped to Carbon core in 2026 \u00b7 #5 of 119 contributors"
+   },
+   {
+    "n": 1016,
+    "l": "issues and PRs involved in across Carbon, 2026"
    },
    {
     "n": 12,
@@ -792,6 +850,10 @@ const TEAM = [
     "l": "PRs shipped to Carbon core in 2026 \u00b7 #9 of 119 contributors"
    },
    {
+    "n": 808,
+    "l": "issues and PRs involved in across Carbon, 2026"
+   },
+   {
     "n": 7,
     "l": "v12 PRs"
    },
@@ -828,6 +890,10 @@ const TEAM = [
    {
     "n": 14,
     "l": "PRs shipped to Carbon core in 2026 \u00b7 #20 of 119 contributors"
+   },
+   {
+    "n": 341,
+    "l": "issues and PRs involved in across Carbon, 2026"
    }
   ],
   "areas": [
@@ -894,6 +960,10 @@ const TEAM = [
    {
     "n": 48,
     "l": "PRs shipped to Carbon core in 2026 \u00b7 #10 of 119 contributors"
+   },
+   {
+    "n": 825,
+    "l": "issues and PRs involved in across Carbon, 2026"
    }
   ],
   "areas": [
@@ -932,12 +1002,16 @@ const TEAM = [
   "login": "ruchas31",
   "hl": [
    {
-    "n": 61,
-    "l": "commits to IBM Products in 2026"
-   },
-   {
     "n": 13,
     "l": "v12 PRs"
+   },
+   {
+    "n": 457,
+    "l": "issues and PRs involved in across Carbon, 2026"
+   },
+   {
+    "n": 50,
+    "l": "commits to IBM Products in 2026"
    },
    {
     "n": 19,
@@ -972,11 +1046,15 @@ const TEAM = [
     "l": "PRs shipped to Carbon core in 2026 \u00b7 #6 of 119 contributors"
    },
    {
-    "n": 38,
+    "n": 671,
+    "l": "issues and PRs involved in across Carbon, 2026"
+   },
+   {
+    "n": 35,
     "l": "commits to IBM Products in 2025"
    },
    {
-    "n": 31,
+    "n": 29,
     "l": "commits to Carbon AI chat in 2025"
    }
   ],
@@ -1042,7 +1120,7 @@ const TEAM = [
   "login": null,
   "hl": [
    {
-    "n": 81,
+    "n": 59,
     "l": "commits to IBM Products in 2026"
    },
    {
@@ -1052,6 +1130,10 @@ const TEAM = [
    {
     "n": 13,
     "l": "PRs shipped to Carbon core in 2026"
+   },
+   {
+    "n": 5,
+    "l": "commits to Carbon Labs in 2026"
    }
   ],
   "areas": [
@@ -1120,8 +1202,12 @@ const TEAM = [
   "login": "warrenmblood",
   "hl": [
    {
-    "n": 109,
+    "n": 85,
     "l": "commits to Carbon AI chat in 2026"
+   },
+   {
+    "n": 618,
+    "l": "issues and PRs involved in across Carbon, 2026"
    },
    {
     "n": 3,
@@ -1131,8 +1217,7 @@ const TEAM = [
   "areas": [
    "Carbon AI chat",
    "Carbon core",
-   "IBM Products",
-   "Carbon Labs"
+   "IBM Products"
   ],
   "focus": "Builds Carbon components",
   "you": false,
@@ -1143,6 +1228,10 @@ const TEAM = [
   "role": "Head of AI Technology, Carbon Design System",
   "login": "sct-will",
   "hl": [
+   {
+    "n": 278,
+    "l": "issues and PRs involved in across Carbon, 2026"
+   },
    {
     "n": 9,
     "l": "commits to Carbon MCP in 2026"
@@ -1169,7 +1258,7 @@ function photo(p) {
 }
 const withData = TEAM.filter(p => p.stat).length;
 const prs = TEAM.filter(p => /PRs? shipped in 2026/.test(p.detail || '')).reduce((a, p) => a + (+p.stat || 0), 0);
-$('#facts').innerHTML = `<div><b>${TEAM.length}</b><span>people</span></div><div><b>2,556</b><span>contributions across Carbon repos in 2026</span></div><div><b>7</b><span>places their work lands: 6 repos and the Figma kit</span></div>`;
+$('#facts').innerHTML = `<div><b>${TEAM.length}</b><span>people</span></div><div><b>2,023</b><span>contributions across Carbon repos in 2026</span></div><div><b>7</b><span>places their work lands: 6 repos and the Figma kit</span></div>`;
 $('#wall').innerHTML = `<div class="grid">${TEAM.map(p => `
   <article class="card${p.you ? ' you' : ''}${p.hl.length ? '' : ' quiet'}">
     ${p.tag ? `<span class="aw">${esc(p.tag)}</span>` : ''}
