@@ -107,7 +107,7 @@ html{background:var(--bg)}
 html{background:var(--bg)}
 .worknote{margin:14px 0 0;padding:10px 14px;border:1px dashed var(--ink2);border-radius:8px;background:var(--paper);color:var(--ink);font-weight:600}
 .worknote[hidden]{display:none}
-.opt{font-size:.6em;font-weight:400;font-family:inherit;letter-spacing:0;text-transform:none;opacity:.7;white-space:nowrap}
+.opt{font-size:.6em;font-weight:400;font-family:inherit;letter-spacing:0;text-transform:none;opacity:.7;display:inline-block}
 </style>
 </head>
 <body>
@@ -132,7 +132,7 @@ html{background:var(--bg)}
     </section>
     <section class="sec">
       <div class="lab"><b>3 / 4</b> Notes</div>
-      <h2>Say a little more <span class="opt">(optional)</span></h2>
+      <h2>Say a little more <span class="opt">(Optional, but really helpful)</span></h2>
       <p class="sub">A quick example beats a long essay.</p>
       <div class="fields">
         <div><label class="fl" for="keep">Keep doing</label><textarea id="keep" maxlength="600" placeholder="What I do that helps"></textarea></div>
@@ -142,7 +142,7 @@ html{background:var(--bg)}
     </section>
     <section class="sec">
       <div class="lab"><b>4 / 4</b> Sign</div>
-      <h2>Sign it, or don't <span class="opt">(optional)</span></h2>
+      <h2>Sign it, or don't <span class="opt">(Optional, but really helpful)</span></h2>
       <div class="two" style="margin-top:14px">
         <div><label class="fl" for="nm">Your name (optional)</label><input id="nm" type="text" maxlength="60" autocomplete="off" placeholder="Blank is fine"></div>
         <div><label class="fl" for="rel">How often we work together</label>
@@ -163,7 +163,7 @@ html{background:var(--bg)}
   </main>
 </div>
 <script>
-window.SIGNAL_TEXT={tags:['Potato','Needs work','Solid',"Chef's kiss",'Legend'],workOn:'Ouch. Noted on: {list}. I will work on it.'};
+window.SIGNAL_TEXT={tags:['Potato','Needs work','Solid',"Chef's kiss",'Legend'],workOn:'Thank you for being honest about {list}. I will work on it.'};
 (function(){
   var CH=[
     {k:'helpful',n:'Helpful',h:'easy to ask for help'},
