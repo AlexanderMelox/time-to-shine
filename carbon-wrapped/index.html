@@ -126,12 +126,14 @@ button::after,.btn::after{content:"→";position:absolute;right:16px}
 .card .g div span{font-size:13px;color:var(--g70)}
 @media(max-width:520px){.card .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .foot{padding:32px max(5vw,16px);font-size:13px;color:var(--g50);background:var(--g100)}
-@media(max-width:600px){.bar{gap:8px}.bar nav{gap:8px}.bar .t{display:none}.bar nav a{white-space:nowrap;padding:6px 8px}}
+@media(max-width:600px){.bar .tabs{gap:4px}.bar .tab{padding:0 10px}.bar .tab:first-child{margin-left:-10px}.tab .long{display:none}}
+@media(min-width:601px){.tab .short{display:none}}
+@media(max-width:600px){.fab{right:16px;bottom:16px;height:44px;font-size:15px;padding:0 16px 0 14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="bar"><nav class="tabs" aria-label="Site"><a class="tab" href="#start" id="tabStory" aria-current="page">Carbon year wrapped 2026</a><a class="tab" href="#dashboard" id="tabDash">Full dashboard</a></nav></div>
+<div class="bar"><nav class="tabs" aria-label="Site"><a class="tab" href="#start" id="tabStory" aria-current="page"><span class="long">Carbon year wrapped 2026</span><span class="short">Wrapped 2026</span></a><a class="tab" href="#dashboard" id="tabDash">Full dashboard</a></nav></div>
 <a class="fab" id="fab" href="#signin"><svg class="spark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 3.9 2.1 5.5 6 6-3.9.5-5.5 2.1-6 6-.5-3.9-2.1-5.5-6-6 3.9-.5 5.5-2.1 6-6z" fill="currentColor"/><path d="M13.5 10.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z" fill="currentColor" opacity=".8"/></svg><span>Your Wrapped</span></a>
 <div class="prog" id="prog"></div>
 <div id="dashView" hidden><iframe id="dashFrame" title="Carbon, by numbers: full dashboard" src="dashboard.html?embed=1&amp;v=7"></iframe></div>
