@@ -109,7 +109,7 @@ button::after,.btn::after{content:"→";position:absolute;right:16px}
   <div class="lab">That was Carbon’s year</div>
   <div class="main">
     <h2 class="h w" id="siTitle">Now see yours.</h2>
-    <p class="p">Enter your GitHub username to see your own 2026 in Carbon: what you shipped, where you worked, who you built it with.</p>
+    <p class="p">Enter your GitHub username to see your own 2026 in Carbon: what you shipped, what you reviewed and reported, and who you built it with.</p>
     <form class="signin" id="form" autocomplete="on">
       <label for="u">GitHub username or name</label>
       <div class="field"><span aria-hidden="true">@</span><input id="u" name="username" list="names" autocomplete="username" spellcheck="false" placeholder="e.g. tay1orjones" required></div>
@@ -117,7 +117,7 @@ button::after,.btn::after{content:"→";position:absolute;right:16px}
       <div class="btns"><button class="pri" type="submit">See my Wrapped</button></div>
       <div class="msg" id="msg" role="status" aria-live="polite"></div>
     </form>
-    <p class="note">No password needed. Everything here comes from Carbon’s public history: merged pull requests on <code>main</code> up to 2 Dec 2026, where co-authored PRs count too.</p>
+    <p class="note">No password needed. Everything here is public: merged pull requests on <code>main</code> up to 2 Dec 2026 (co-authored ones count too), plus reviews and issues read live from GitHub.</p>
   </div>
 </section>
 <main id="me" aria-live="polite"></main>
@@ -233,12 +233,18 @@ $('#form').addEventListener('submit', async e => {
   const v = $('#u').value; if (!v.trim()) return;
   $('#msg').textContent = 'Looking you up…';
   const r = await resolve(v); const {id, login, profile} = r;
+  if (id == null && login && !r.missing && !r.offline && !r.limited) {
+    $('#msg').textContent = 'Looking at your reviews and issues…';
+    const ok = await renderLive(login, profile);
+    if (ok === true) { $('#msg').textContent = ''; try { history.replaceState(null, '', location.pathname + '?u=' + encodeURIComponent(login) + '#me'); } catch (e) {} $('#me').firstElementChild.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); return; }
+    if (ok === 'limited') r.limited = true;
+  }
   if (id == null) {
     const who = esc(v.trim());
     $('#msg').innerHTML = r.limited ? `GitHub’s limit for lookups from this browser was reached. Type the name shown on your commits instead (for example “Adam Alston”), or try again in a few minutes.`
       : r.missing ? `There’s no GitHub account called <b>@${who}</b>. Check the spelling, or type the name on your commits.`
       : r.offline ? `We couldn’t match <b>${who}</b> from this copy of the page. Type the name on your commits, or open the GitHub Pages version, which can look usernames up live.`
-      : `No merged Carbon PRs in 2025–2026 matched <b>${who}</b>. If you commit under another name or email, type that name, or pick yourself from the suggestions.`;
+      : `We found no 2026 Carbon activity for <b>${who}</b>: no merged PRs, reviews or issues. If you commit under another name or email, type that name, or pick yourself from the suggestions.`;
     $('#me').innerHTML = ''; return;
   }
   $('#msg').textContent = '';
@@ -305,6 +311,54 @@ function renderMe(p, login, profile) {
   $('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(summary); $('#copied').textContent = 'Copied.'; } catch (e) { $('#copied').textContent = summary; } });
   $('#again').addEventListener('click', () => { $('#u').value = ''; $('#signin').scrollIntoView(); $('#u').focus({preventScroll: true}); });
   countUp($('#me'));
+}
+
+// ---------- Wrapped for reviewers, designers and issue reporters (live from GitHub) ----------
+async function renderLive(login, profile) {
+  const Y = 'created:2026-01-01..2026-12-31';
+  const q = (s, n) => gh(`/search/issues?q=${encodeURIComponent(s)}&per_page=${n}&sort=created&order=desc`);
+  const [rev, iss, com] = await Promise.all([
+    q(`repo:carbon-design-system/carbon is:pr reviewed-by:${login} -author:${login} ${Y}`, 5),
+    q(`org:carbon-design-system is:issue author:${login} ${Y}`, 100),
+    q(`org:carbon-design-system commenter:${login} -author:${login} ${Y}`, 1),
+  ]);
+  if (rev.limited || iss.limited || com.limited) return 'limited';
+  if (!rev.ok || !iss.ok) return false;
+  const R = rev.data.total_count, I = iss.data.total_count, C = com.ok ? com.data.total_count : 0;
+  if (!R && !I && !C) return false;
+  const items = iss.data.items || [];
+  const repos = {}; const months = Array(12).fill(0);
+  for (const it of items) { const rp = (it.repository_url || '').split('/').pop(); repos[rp] = (repos[rp] || 0) + 1; const m = +String(it.created_at).slice(5, 7); if (m) months[m - 1]++; }
+  const repoList = Object.entries(repos).sort((a, b) => b[1] - a[1]).slice(0, 4);
+  const inCarbon = repos['carbon'] || 0, kit = repos['carbon-design-kit'] || 0;
+  const persona = items.length && kit / items.length >= .3 ? 'The Design Partner' : R >= I ? 'The Reviewer' : 'The Spotter';
+  const PDESC = {
+    'The Design Partner': 'You shaped Carbon from the design side: kits, specs and the issues that turn intent into components.',
+    'The Reviewer': 'You were the second pair of eyes. Your reviews kept quality high before anything shipped.',
+    'The Spotter': 'You saw what others missed. The problems you reported became the fixes that shipped.',
+  };
+  const name = profile && profile.name ? profile.name : login, first = name.split(/\s+/)[0];
+  const pk = months.indexOf(Math.max(...months));
+  const avatar = `<img class="avatar" alt="" src="https://github.com/${encodeURIComponent(login)}.png?size=144" onerror="this.remove()">`;
+  const revList = (rev.data.items || []).slice(0, 4).map(it => `<li><span class="r">PR</span><span>${esc(it.title)} ${prl(it.number)}</span><span class="v">${esc(String(it.created_at).slice(5, 10))}</span></li>`).join('');
+  const S = [];
+  S.push(['blue', `@${esc(login)}`, `${avatar}<p class="h w" style="margin-top:0">Hi ${esc(first)}.<br>This was your 2026 in Carbon.</p>`, `<p class="p">You didn’t need to merge code to shape Carbon. Here’s the work that happened around it.</p>`]);
+  if (R) S.push(['dark', 'You reviewed', `<p class="big" data-n="${R}">${R}</p><p class="h">pull requests for other people</p>`, revList ? `<ol class="list">${revList}</ol>` : '']);
+  if (I) S.push(['pur', 'You reported', `<p class="big" data-n="${I}">${I}</p><p class="h">issues opened across Carbon</p>${items.length && Math.max(...months) ? `<p class="p">${MONL[pk]} was your busiest month.</p>` : ''}`,
+    `<div class="rows">${repoList.map(([n, v]) => `<div class="row"><div class="n"><span>${esc(n)}</span><b>${v}</b></div><div class="t"><i style="width:${(100 * v / repoList[0][1]).toFixed(1)}%"></i></div></div>`).join('')}</div>${I > items.length ? `<p class="note">Repository split based on your latest ${items.length} issues.</p>` : ''}`]);
+  if (items.length) S.push(['tea', 'Your rhythm', `<p class="h w" style="margin-top:0">${MONL[pk]} was your month.</p><p class="p">Issues you opened, month by month.</p>`, cols(months, pk, MON.map(m => m[0]))]);
+  S.push(['b80', 'Your Carbon persona', `<p class="big" style="font-size:clamp(56px,9vw,132px)">${persona}</p>`, `<p class="p" style="margin-top:0">${PDESC[persona]}</p>${C ? `<p class="p">You also joined the conversation on ${fmt(C)} other people’s issues and PRs.</p>` : ''}`]);
+  const summary = `My 2026 in Carbon: ${R} PRs reviewed, ${I} issues opened${C ? `, ${C} conversations joined` : ''}. Persona: ${persona}. #CarbonWrapped`;
+  S.push(['blue', 'Your 2026, wrapped', `<div class="card"><div class="k">CARBON YEAR WRAPPED 2026</div><div class="nm">${esc(name)}</div><div class="g">
+    <div><b>${R}</b><span>PRs reviewed</span></div><div><b>${I}</b><span>issues opened</span></div><div><b>${fmt(C)}</b><span>conversations joined</span></div>
+    <div><b>${inCarbon}</b><span>issues in carbon</span></div><div><b>${kit}</b><span>in the design kit</span></div><div><b>${Object.keys(repos).length}</b><span>repos</span></div></div>
+    <p style="margin:24px 0 0;font-size:15px">${persona}</p></div><p class="note">Live from GitHub for @${esc(login)}, 2026. Design work outside GitHub, in Figma or in meetings, isn’t counted here, but it counted.</p>`,
+    `<div class="btns" style="flex-direction:column;align-items:flex-start"><button class="pri" type="button" id="copy">Copy my summary</button><button class="sec" type="button" id="again">Look up someone else</button><a class="sec btn" href="#start">Replay Carbon’s 2026</a></div><p class="msg" id="copied" role="status"></p>`]);
+  $('#me').innerHTML = S.map(([c, lab, main, side]) => `<section class="slide ${c}"><div class="lab">${lab}</div><div class="main">${main}</div><div class="side">${side || ''}</div></section>`).join('');
+  $('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(summary); $('#copied').textContent = 'Copied.'; } catch (e) { $('#copied').textContent = summary; } });
+  $('#again').addEventListener('click', () => { $('#u').value = ''; $('#signin').scrollIntoView(); $('#u').focus({preventScroll: true}); });
+  countUp($('#me'));
+  return true;
 }
 
 // ---------- motion: numbers count up as slides arrive ----------
