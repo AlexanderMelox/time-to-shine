@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carbon contributor recap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* VOICE: calm, precise annual report for a designer's own work.
+   IDEA: a printed year-in-review ledger, one column per year.
+   PICTURE: the year-by-year activity chart, large, first thing after the search.
+   COLOUR: white ground, ink #161616, one blue #0f62fe accent, grey rules; night #161616.
+   TYPE: IBM Plex Sans 600/400, Plex Mono for figures. LAYOUT: single 1100px column, bands. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#161616,#f4f4f4);--mute:light-dark(#525252,#a8a8a8);--rule:light-dark(#e0e0e0,#393939);--panel:light-dark(#f4f4f4,#262626);--acc:light-dark(#0f62fe,#78a9ff);--a2:light-dark(#8a3ffc,#be95ff);--a3:light-dark(#007d79,#3ddbd9);--a4:light-dark(#ee5396,#ff7eb6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{font-weight:600;line-height:1.1;text-wrap:balance;margin:0}h1{font-size:clamp(32px,5vw,48px)}h2{font-size:28px}h3{font-size:20px}
+a{color:var(--acc)}.mono{font-family:"IBM Plex Mono",monospace}.mute{color:var(--mute)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{border-bottom:1px solid var(--rule)}
+form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) auto;gap:12px;margin-top:24px;align-items:end}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+input{width:100%;font:16px "IBM Plex Sans",sans-serif;padding:11px 12px;border:1px solid var(--rule);border-bottom:2px solid var(--ink);background:var(--panel);color:var(--ink);min-height:44px}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{font:600 16px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 20px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+button:disabled{opacity:.5;cursor:default}
+details.opt{margin-top:12px;font-size:14px}details.opt summary{cursor:pointer;color:var(--mute)}
+#status{margin-top:16px;font-size:15px;min-height:24px}
+@media(max-width:700px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band"><div class="wrap">
+<h1>Your Carbon year, by year</h1>
+<p class="mute" style="max-width:62ch;margin:12px 0 0">Type a GitHub username to see everything they've done in the Carbon Design System repos: issues, PRs, design reviews, components and how the work changed over time. Uses public GitHub data only.</p>
+<form id="f">
+<div><label for="u">GitHub username</label><input id="u" autocomplete="off" spellcheck="false" placeholder="e.g. octocat" required></div>
+<div><label for="o">Organization</label><input id="o" value="carbon-design-system" spellcheck="false"></div>
+<button id="go" type="submit">Build recap</button>
+</form>
+<details class="opt"><summary>Faster with a GitHub token (optional)</summary>
+<p class="mute" style="max-width:62ch">Without a token GitHub allows about 10 searches a minute, so a full recap can take a minute or two. A <a href="https://github.com/settings/personal-access-tokens/new">fine-grained token</a> with no extra permissions triples that. It stays in this page's memory only and is sent only to api.github.com.</p>
+<label for="t">Token</label><input id="t" type="password" autocomplete="off">
+</details>
+<div id="status" role="status" aria-live="polite"></div>
+</div></header>
+
+<style>
+#out[hidden]{display:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.kpi{border-top:1px solid var(--rule);padding:12px 0}.kpi b{display:block;font:400 clamp(28px,4vw,40px)/1.1 "IBM Plex Mono",monospace}.kpi span{font-size:14px;color:var(--mute)}
+.fig{position:relative;min-height:320px;margin-top:24px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:16px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}th{font-weight:600;font-size:14px;color:var(--mute)}td.n,th.n{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+</style>
+<main id="out" hidden>
+<section class="band"><div class="wrap">
+<h2 id="headline"></h2>
+<p id="sub" class="mute" style="margin:8px 0 0"></p>
+<div class="kpis" id="kpis"></div>
+<div class="fig"><svg id="chart" role="img" aria-label="Activity per year"></svg></div>
+<div class="legend" id="legend"></div>
+<div class="scroll"><table id="ytable"></table></div>
+</div></section>
+
+<style>
+.growth{background:var(--panel)}.growth ul{padding-left:20px;margin:12px 0 0;max-width:75ch}.growth li{margin-bottom:8px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+</style>
+<section class="band growth"><div class="wrap">
+<h2>How the work changed</h2>
+<ul id="growth"></ul>
+<div class="actions"><button id="copy" type="button">Copy full recap as Markdown</button><button id="copyn" class="ghost" type="button">Copy numbers only</button></div>
+<p id="copied" class="mute" style="font-size:14px;margin-top:8px">Paste the full recap into Claude and ask for a written reflection on your growth.</p>
+</div></section>
+
+<style>
+.year{border-top:4px solid var(--ink);padding-top:16px;margin-top:40px}
+.ygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{font-size:13px;padding:3px 10px;background:var(--panel);border-radius:12px}.chip b{font-weight:600;margin-left:4px}
+.ylist{list-style:none;padding:0;margin:8px 0 0;font-size:15px}.ylist li{padding:6px 0;border-bottom:1px solid var(--rule)}.ylist .d{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--mute);margin-right:8px;white-space:nowrap}
+.tag{font-size:12px;padding:1px 6px;border:1px solid var(--rule);margin-left:6px;white-space:nowrap}
+details.more summary{cursor:pointer;color:var(--acc);margin-top:8px;font-size:15px}
+</style>
+<section class="band"><div class="wrap">
+<h2>Year by year</h2>
+<div id="years"></div>
+<p class="mute" style="font-size:14px;margin-top:40px">Items are placed in the year they were created. "Reviewed" counts PRs by other people where this user left a review. Bots and release automation are counted separately. Slack, Figma-only work and private repos aren't visible to GitHub search.</p>
+</div></section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BOT=/\[bot\]|bot$|github-actions|automat|dependabot|renovate/i;
+const COLORS=['--acc','--a2','--a3','--a4'];
+let busy=false,data=null;
+
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function status(t){$('#status').textContent=t}
+
+async function gh(q,label){
+  const out=[];let page=1,total=0;
+  while(true){
+    const url='https://api.github.com/search/issues?per_page=100&page='+page+'&q='+encodeURIComponent(q);
+    const h={'Accept':'application/vnd.github+json'};const tok=$('#t').value.trim();if(tok)h.Authorization='Bearer '+tok;
+    const r=await fetch(url,{headers:h});
+    if(r.status===403||r.status===429){
+      const reset=Number(r.headers.get('x-ratelimit-reset'))*1000;let wait=Math.max(5000,(reset||Date.now()+60000)-Date.now()+1000);
+      while(wait>0){status('GitHub rate limit reached, continuing in '+Math.ceil(wait/1000)+'s ('+label+')…');await sleep(1000);wait-=1000}
+      continue;
+    }
+    if(r.status===422)throw new Error('GitHub could not find that user or organization.');
+    if(!r.ok)throw new Error('GitHub returned '+r.status+'.');
+    const j=await r.json();total=j.total_count;out.push(...j.items);
+    status('Loading '+label+': '+out.length+' of '+total);
+    if(out.length>=total||!j.items.length||page>=10)break;page++;
+  }
+  return out;
+}
+
+async function run(user,org){
+  const base=' org:'+org;
+  const Q=[['issues','is:issue author:'+user,'issues opened'],['prs','is:pr author:'+user,'PRs authored'],['reviewed','is:pr reviewed-by:'+user,'PRs reviewed'],['assigned','is:issue assignee:'+user,'assigned issues'],['cIss','is:issue commenter:'+user,'issue comments'],['cPr','is:pr commenter:'+user,'PR comments']];
+  const d={user,org};
+  for(const [k,q,l] of Q)d[k]=await gh(q+base,l);
+  return d;
+}
+
+const yr=i=>i.created_at.slice(0,4);
+const repo=i=>i.repository_url.split('/').pop();
+const labels=(i,p)=>i.labels.map(l=>l.name).filter(n=>n.toLowerCase().startsWith(p)).map(n=>n.slice(p.length).replace(/[^\w\s\-\/]/g,'').trim());
+function count(arr,f){const m=new Map();for(const x of arr)for(const k of [].concat(f(x)))if(k)m.set(k,(m.get(k)||0)+1);return[...m].sort((a,b)=>b[1]-a[1])}
+const isUmb=i=>/☂|umbrella/i.test(i.title)||i.labels.some(l=>/umbrella/i.test(l.name));
+
+function analyse(d){
+  const me=d.user.toLowerCase();
+  const others=d.reviewed.filter(i=>i.user.login.toLowerCase()!==me);
+  const all=[...d.issues,...d.prs,...others,...d.assigned,...d.cIss,...d.cPr];
+  const years=[...new Set([...d.issues,...d.prs,...others].map(yr))].sort();
+  const Y=years.map(y=>{
+    const f=a=>a.filter(i=>yr(i)===y);
+    const iss=f(d.issues),prs=f(d.prs),rev=f(others),asg=f(d.assigned);
+    const hum=rev.filter(i=>!BOT.test(i.user.login));
+    const mine=uniq([...iss,...asg,...prs]);
+    return{y,iss,prs,rev,hum,asg,contrib:new Set(hum.map(i=>i.user.login)).size,
+      repos:count([...iss,...prs,...hum],repo),comps:count(mine,i=>labels(i,'component:')),
+      types:count(mine,i=>labels(i,'type:')),umb:iss.filter(isUmb),closed:iss.filter(i=>i.state==='closed').length,
+      revRepos:count(hum,repo)};
+  });
+  return{d,Y,first:all.map(i=>i.created_at).sort()[0]};
+}
+function uniq(a){const s=new Set();return a.filter(i=>!s.has(i.html_url)&&s.add(i.html_url))}
+
+function growth(Y){
+  const g=[];if(Y.length<2){g.push('Only one year of activity so far. Come back next year to see the comparison.');}
+  for(let k=1;k<Y.length;k++){
+    const a=Y[k-1],b=Y[k];const s=[];
+    const ra=a.repos[0]?.[0],rb=b.repos[0]?.[0];
+    if(ra&&rb&&ra!==rb)s.push('your main repo moved from '+ra+' to '+rb);
+    if(b.prs.length<a.prs.length*0.6&&b.hum.length+b.iss.length>=(a.hum.length+a.iss.length)*0.8)s.push('fewer PRs authored ('+a.prs.length+' → '+b.prs.length+') while issues and reviews continued, a shift from making changes to specifying and reviewing them');
+    else if(b.prs.length<a.prs.length*0.6)s.push('fewer PRs authored ('+a.prs.length+' → '+b.prs.length+')');
+    else if(b.prs.length>a.prs.length*1.5&&b.prs.length>=3)s.push('more hands-on: PRs authored went from '+a.prs.length+' to '+b.prs.length);
+    if(b.contrib>a.contrib*1.4&&b.contrib>=5)s.push('reviewed work from more people ('+a.contrib+' → '+b.contrib+' contributors)');
+    else if(b.contrib<a.contrib*0.6&&a.contrib>=5)s.push('reviewed fewer contributors ('+a.contrib+' → '+b.contrib+')');
+    if(b.umb.length>a.umb.length&&b.umb.length>=2)s.push('opened more umbrella issues ('+b.umb.length+'), a sign of planning larger efforts');
+    const ca=new Set(a.comps.map(c=>c[0]));const nc=b.comps.filter(c=>!ca.has(c[0])).slice(0,5).map(c=>c[0]);
+    if(nc.length)s.push('started working on new components: '+nc.join(', '));
+    if(b.iss.length>a.iss.length*1.5&&b.iss.length>=10)s.push('opened far more issues ('+a.iss.length+' → '+b.iss.length+')');
+    g.push('<b>'+a.y+' → '+b.y+':</b> '+(s.length?esc(s.join('; '))+'.':'a similar shape of work to the year before.'));
+  }
+  return g;
+}
+
+function chart(Y){
+  const s=$('#chart');const series=[['Issues opened','iss'],['PRs authored','prs'],['PRs reviewed (people)','hum'],['Assigned issues','asg']];
+  $('#legend').innerHTML=series.map((x,i)=>'<span><i style="background:var('+COLORS[i]+')"></i>'+x[0]+'</span>').join('');
+  const draw=()=>{
+    const W=s.clientWidth,H=s.clientHeight,pl=40,pb=32,pt=12;const max=Math.max(1,...Y.flatMap(y=>series.map(x=>y[x[1]].length)));
+    const gw=(W-pl)/Y.length,bw=Math.max(4,Math.min(44,(gw-24)/series.length));const sy=v=>H-pb-(H-pb-pt)*v/max;
+    let o='';const ticks=W<520?2:4;
+    for(let t=0;t<=ticks;t++){const v=Math.round(max*t/ticks),yy=sy(v);o+='<line x1="'+pl+'" x2="'+W+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--rule)"/><text x="'+(pl-8)+'" y="'+(yy+4)+'" text-anchor="end" font-size="12" fill="var(--mute)" font-family="IBM Plex Mono">'+v+'</text>'}
+    Y.forEach((y,i)=>{const x0=pl+gw*i+(gw-bw*series.length)/2;
+      series.forEach((x,j)=>{const v=y[x[1]].length,yy=sy(v);o+='<rect x="'+(x0+j*bw)+'" y="'+yy+'" width="'+(bw-2)+'" height="'+(H-pb-yy)+'" fill="var('+COLORS[j]+')"><title>'+esc(y.y+' · '+x[0]+': '+v)+'</title></rect>'});
+      o+='<text x="'+(pl+gw*i+gw/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="14" fill="var(--ink)" font-family="IBM Plex Mono">'+esc(y.y)+'</text>'});
+    s.innerHTML=o};
+  draw();if(window.__ro)window.__ro.disconnect();window.__ro=new ResizeObserver(draw);window.__ro.observe(s);
+}
+
+const item=i=>'<li><span class="d">'+esc(i.created_at.slice(0,10))+'</span><a href="'+esc(i.html_url)+'">'+esc(i.title)+'</a><span class="tag">'+esc(repo(i))+'</span>'+(i.state==='open'?'<span class="tag">open</span>':'')+'</li>';
+const chips=(a,n)=>a.slice(0,n).map(c=>'<span class="chip">'+esc(c[0])+'<b>'+c[1]+'</b></span>').join('')||'<span class="mute">None tagged</span>';
+const list=(arr,n)=>{const s=[...arr].sort((a,b)=>a.created_at<b.created_at?-1:1);return '<ul class="ylist">'+s.slice(0,n).map(item).join('')+'</ul>'+(s.length>n?'<details class="more"><summary>Show all '+s.length+'</summary><ul class="ylist">'+s.slice(n).map(item).join('')+'</ul></details>':'')};
+
+function render(A){
+  const{d,Y}=A;const tot=k=>Y.reduce((s,y)=>s+y[k].length,0);
+  $('#headline').textContent=d.user+' in '+d.org;
+  $('#sub').textContent=Y.length?('Active '+Y[0].y+(Y.length>1?'–'+Y[Y.length-1].y:'')):'No activity found.';
+  const contrib=new Set(Y.flatMap(y=>y.hum.map(i=>i.user.login))).size;
+  $('#kpis').innerHTML=[[tot('iss'),'issues opened'],[tot('prs'),'PRs authored'],[tot('rev'),'PRs reviewed'],[contrib,'people reviewed'],[Y.length,'years active']].map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
+  chart(Y);
+  $('#ytable').innerHTML='<thead><tr><th>Year</th><th class="n">Issues</th><th class="n">PRs</th><th class="n">Reviewed</th><th class="n">People</th><th class="n">Umbrellas</th><th>Main repo</th></tr></thead><tbody>'+Y.map(y=>'<tr><td class="mono">'+esc(y.y)+'</td><td class="n">'+y.iss.length+'</td><td class="n">'+y.prs.length+'</td><td class="n">'+y.rev.length+'</td><td class="n">'+y.contrib+'</td><td class="n">'+y.umb.length+'</td><td>'+esc(y.repos[0]?.[0]||'–')+'</td></tr>').join('')+'</tbody>';
+  $('#growth').innerHTML=growth(Y).map(g=>'<li>'+g+'</li>').join('');
+  $('#years').innerHTML=[...Y].reverse().map(y=>'<article class="year"><h3>'+esc(y.y)+'</h3><p class="mute" style="margin:4px 0 0">'+y.iss.length+' issues opened ('+y.closed+' closed) · '+y.prs.length+' PRs · '+y.rev.length+' PRs reviewed ('+y.hum.length+' from '+y.contrib+' people) · '+y.asg.length+' assigned</p>'+
+    '<div class="ygrid"><div><b>Components</b><div class="chips">'+chips(y.comps,12)+'</div><p style="margin:16px 0 0"><b>Repos</b></p><div class="chips">'+chips(y.repos,6)+'</div><p style="margin:16px 0 0"><b>Kinds of work</b></p><div class="chips">'+chips(y.types,6)+'</div></div>'+
+    '<div><b>Umbrellas and initiatives</b>'+(y.umb.length?list(y.umb,6):'<p class="mute">None</p>')+'</div></div>'+
+    '<div class="ygrid"><div><b>Issues opened</b>'+list(y.iss,8)+'</div><div><b>PRs authored</b>'+(y.prs.length?list(y.prs,8):'<p class="mute">None</p>')+'<p style="margin:16px 0 0"><b>Assigned to</b></p>'+(y.asg.length?list(y.asg,6):'<p class="mute">None</p>')+'</div></div></article>').join('');
+  $('#out').hidden=false;
+}
+
+function md(A,full){
+  const{d,Y}=A;let m='# '+d.user+' — '+d.org+' recap\n\n| Year | Issues | PRs | Reviewed (people) | Contributors | Main repo |\n|---|---|---|---|---|---|\n';
+  m+=Y.map(y=>'| '+y.y+' | '+y.iss.length+' | '+y.prs.length+' | '+y.rev.length+' ('+y.hum.length+') | '+y.contrib+' | '+(y.repos[0]?.[0]||'')+' |').join('\n')+'\n';
+  if(!full)return m;
+  m+='\n## Growth signals\n'+growth(Y).map(g=>'- '+g.replace(/<[^>]+>/g,'')).join('\n')+'\n';
+  for(const y of Y){m+='\n## '+y.y+'\nComponents: '+y.comps.map(c=>c[0]+' ('+c[1]+')').join(', ')+'\n\n### Issues opened\n'+y.iss.map(i=>'- '+i.created_at.slice(0,10)+' ['+i.state+'] '+i.title+' — '+i.html_url).join('\n')+'\n\n### PRs authored\n'+y.prs.map(i=>'- '+i.created_at.slice(0,10)+' '+i.title+' — '+i.html_url).join('\n')+'\n\n### Assigned\n'+y.asg.map(i=>'- '+i.title+' — '+i.html_url).join('\n')+'\n\n### PRs reviewed (people)\n'+y.hum.map(i=>'- '+i.user.login+': '+i.title+' — '+i.html_url).join('\n')+'\n'}
+  return m;
+}
+async function copy(full){if(!data)return;try{await navigator.clipboard.writeText(md(data,full));$('#copied').textContent='Copied. Paste it into Claude and ask: "Write my annual reflections and how I\'ve grown, from this recap."'}catch(e){$('#copied').textContent='Your browser blocked copying. Try again, or allow clipboard access.'}}
+$('#copy').addEventListener('click',()=>copy(true));$('#copyn').addEventListener('click',()=>copy(false));
+
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();if(busy)return;const user=$('#u').value.trim().replace(/^@/,''),org=$('#o').value.trim()||'carbon-design-system';
+  if(!/^[A-Za-z0-9-]{1,39}$/.test(user)){status('That doesn\'t look like a GitHub username.');return}
+  busy=true;$('#go').disabled=true;$('#out').hidden=true;
+  try{data=analyse(await run(user,org));render(data);status(data.Y.length?'Done.':'No public activity found for '+user+' in '+org+'.');if(/^[A-Za-z0-9-]+$/.test(user))history.replaceState(null,'','#'+user)}
+  catch(err){status(err.message.includes('fetch')?'Couldn\'t reach GitHub. Open this file in a normal browser tab, not a preview.':err.message)}
+  finally{busy=false;$('#go').disabled=false}
+});
+const h=location.hash.slice(1);if(/^[A-Za-z0-9-]{1,39}$/.test(h)){$('#u').value=h;$('#f').requestSubmit()}
+}
+</script>
+</body>
+</html>
