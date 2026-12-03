@@ -32,7 +32,6 @@ input{width:100%;font:16px "IBM Plex Sans",sans-serif;padding:11px 12px;border:1
 input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button{font:600 16px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 20px;border:0;background:var(--acc);color:#fff;cursor:pointer}
 button.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
-button:disabled{opacity:.5;cursor:default}
 details.opt{margin-top:12px;font-size:14px}details.opt summary{cursor:pointer;color:var(--mute)}
 #status{margin-top:16px;font-size:15px;min-height:24px}
 @media(max-width:700px){form{grid-template-columns:minmax(0,1fr)}}
@@ -46,7 +45,7 @@ details.opt{margin-top:12px;font-size:14px}details.opt summary{cursor:pointer;co
 <button id="go" type="submit">Build recap</button>
 </form>
 <details class="opt"><summary>Faster with a GitHub token (optional)</summary>
-<p class="mute" style="max-width:62ch">Without a token GitHub allows about 10 searches a minute, so a full recap can take a minute or two. A <a href="https://github.com/settings/personal-access-tokens/new">fine-grained token</a> with no extra permissions triples that. It stays in this page's memory only and is sent only to api.github.com.</p>
+<p class="mute" style="max-width:62ch">A recap usually takes a few seconds. For very active people, GitHub's limit of 10 searches a minute without a token can add a one-minute wait. A <a href="https://github.com/settings/personal-access-tokens/new">fine-grained token</a> with no extra permissions triples that. It stays in this page's memory only and is sent only to api.github.com.</p>
 <label for="t">Token</label><input id="t" type="password" autocomplete="off">
 </details>
 <div id="status" role="status" aria-live="polite"></div>
@@ -102,36 +101,42 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BOT=/\[bot\]|bot$|github-actions|automat|dependabot|renovate/i;
 const COLORS=['--acc','--a2','--a3','--a4'];
-let busy=false,data=null;
+let data=null;
 
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function status(t){$('#status').textContent=t}
 
-async function gh(q,label){
-  const out=[];let page=1,total=0;
+class Stop extends Error{}
+let runId=0,ctrl=null;
+async function gh(q,label,id){
+  const out=[];let page=1,total=0,limits=0;
   while(true){
+    if(id!==runId)throw new Stop();
     const url='https://api.github.com/search/issues?per_page=100&page='+page+'&q='+encodeURIComponent(q);
     const h={'Accept':'application/vnd.github+json'};const tok=$('#t').value.trim();if(tok)h.Authorization='Bearer '+tok;
-    const r=await fetch(url,{headers:h});
+    const tm=setTimeout(()=>ctrl&&ctrl.abort(),20000);let r;
+    try{r=await fetch(url,{headers:h,signal:ctrl.signal})}catch(e){if(id!==runId)throw new Stop();throw new Error('Couldn\'t reach GitHub. Check your connection and try again.')}finally{clearTimeout(tm)}
     if(r.status===403||r.status===429){
-      const reset=Number(r.headers.get('x-ratelimit-reset'))*1000;let wait=Math.max(5000,(reset||Date.now()+60000)-Date.now()+1000);
-      while(wait>0){status('GitHub rate limit reached, continuing in '+Math.ceil(wait/1000)+'s ('+label+')…');await sleep(1000);wait-=1000}
+      if(++limits>3)throw new Error('GitHub is still rate-limiting this browser. Wait a minute or add a token, then try again.');
+      const reset=Number(r.headers.get('x-ratelimit-reset'))*1000;let wait=Math.min(65000,Math.max(5000,(reset||Date.now()+60000)-Date.now()+1000));
+      while(wait>0){if(id!==runId)throw new Stop();status('GitHub limits searches without a token. Continuing in '+Math.ceil(wait/1000)+'s… (add a token below to skip this)');await sleep(1000);wait-=1000}
       continue;
     }
     if(r.status===422)throw new Error('GitHub could not find that user or organization.');
-    if(!r.ok)throw new Error('GitHub returned '+r.status+'.');
+    if(r.status===401)throw new Error('That token was rejected. Remove it or create a new one.');
+    if(!r.ok)throw new Error('GitHub returned '+r.status+'. Try again in a minute.');
     const j=await r.json();total=j.total_count;out.push(...j.items);
-    status('Loading '+label+': '+out.length+' of '+total);
+    status('Loading '+label+': '+out.length+' of '+total+'…');
     if(out.length>=total||!j.items.length||page>=10)break;page++;
   }
   return out;
 }
 
-async function run(user,org){
+async function run(user,org,id){
   const base=' org:'+org;
-  const Q=[['issues','is:issue author:'+user,'issues opened'],['prs','is:pr author:'+user,'PRs authored'],['reviewed','is:pr reviewed-by:'+user,'PRs reviewed'],['assigned','is:issue assignee:'+user,'assigned issues'],['cIss','is:issue commenter:'+user,'issue comments'],['cPr','is:pr commenter:'+user,'PR comments']];
+  const Q=[['issues','is:issue author:'+user,'issues opened'],['prs','is:pr author:'+user,'PRs authored'],['reviewed','is:pr reviewed-by:'+user,'PRs reviewed'],['assigned','is:issue assignee:'+user,'assigned issues']];
   const d={user,org};
-  for(const [k,q,l] of Q)d[k]=await gh(q+base,l);
+  for(const [k,q,l] of Q)d[k]=await gh(q+base,l,id);
   return d;
 }
 
@@ -144,7 +149,7 @@ const isUmb=i=>/☂|umbrella/i.test(i.title)||i.labels.some(l=>/umbrella/i.test(
 function analyse(d){
   const me=d.user.toLowerCase();
   const others=d.reviewed.filter(i=>i.user.login.toLowerCase()!==me);
-  const all=[...d.issues,...d.prs,...others,...d.assigned,...d.cIss,...d.cPr];
+  const all=[...d.issues,...d.prs,...others,...d.assigned];
   const years=[...new Set([...d.issues,...d.prs,...others].map(yr))].sort();
   const Y=years.map(y=>{
     const f=a=>a.filter(i=>yr(i)===y);
@@ -226,13 +231,23 @@ function md(A,full){
 async function copy(full){if(!data)return;try{await navigator.clipboard.writeText(md(data,full));$('#copied').textContent='Copied. Paste it into Claude and ask: "Write my annual reflections and how I\'ve grown, from this recap."'}catch(e){$('#copied').textContent='Your browser blocked copying. Try again, or allow clipboard access.'}}
 $('#copy').addEventListener('click',()=>copy(true));$('#copyn').addEventListener('click',()=>copy(false));
 
+const go=$('#go');
+function idle(){go.textContent='Build recap';go.classList.remove('ghost')}
 $('#f').addEventListener('submit',async e=>{
-  e.preventDefault();if(busy)return;const user=$('#u').value.trim().replace(/^@/,''),org=$('#o').value.trim()||'carbon-design-system';
-  if(!/^[A-Za-z0-9-]{1,39}$/.test(user)){status('That doesn\'t look like a GitHub username.');return}
-  busy=true;$('#go').disabled=true;$('#out').hidden=true;
-  try{data=analyse(await run(user,org));render(data);status(data.Y.length?'Done.':'No public activity found for '+user+' in '+org+'.');if(/^[A-Za-z0-9-]+$/.test(user))history.replaceState(null,'','#'+user)}
-  catch(err){status(err.message.includes('fetch')?'Couldn\'t reach GitHub. Open this file in a normal browser tab, not a preview.':err.message)}
-  finally{busy=false;$('#go').disabled=false}
+  e.preventDefault();
+  if(ctrl){runId++;ctrl.abort();ctrl=null;idle();status('Stopped.');return}
+  const user=$('#u').value.trim().replace(/^@/,''),org=$('#o').value.trim()||'carbon-design-system';
+  if(!/^[A-Za-z0-9-]{1,39}$/.test(user)){status('Enter a GitHub username, for example octocat.');$('#u').focus();return}
+  const id=++runId;ctrl=new AbortController();go.textContent='Stop';go.classList.add('ghost');$('#out').hidden=true;status('Starting…');
+  const key='recap:'+org.toLowerCase()+':'+user.toLowerCase();
+  try{
+    let raw=null;try{const c=JSON.parse(sessionStorage.getItem(key));if(c&&Date.now()-c.t<3600000)raw=c.d}catch(_){}
+    if(!raw){raw=await run(user,org,id);try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),d:raw}))}catch(_){}}
+    if(id!==runId)return;
+    data=analyse(raw);render(data);status(data.Y.length?'Done.':'No public activity found for '+user+' in '+org+'.');
+    try{history.replaceState(null,'','#'+user)}catch(_){}
+  }catch(err){if(!(err instanceof Stop))status(err.message)}
+  finally{if(id===runId){ctrl=null;idle()}}
 });
 const h=location.hash.slice(1);if(/^[A-Za-z0-9-]{1,39}$/.test(h)){$('#u').value=h;$('#f').requestSubmit()}
 }
