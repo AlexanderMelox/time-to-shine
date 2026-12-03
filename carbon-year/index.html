@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carbon year and goals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* VOICE: calm, precise annual review for one person's Carbon work, then a plan
+   IDEA: a printed review form: last year on the left page, next year's goals on the right
+   PICTURE: 2026 month-by-month activity chart, then the three goal columns
+   COLOUR: white ground, ink #161616, blue #0f62fe, purple and teal as goal categories; night #161616
+   TYPE: IBM Plex Sans 600/400, Plex Mono for figures. LAYOUT: 1100px column, bands */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#161616,#f4f4f4);--mute:light-dark(#525252,#a8a8a8);--rule:light-dark(#e0e0e0,#393939);--panel:light-dark(#f4f4f4,#262626);--acc:light-dark(#0f62fe,#78a9ff);--a2:light-dark(#8a3ffc,#be95ff);--a3:light-dark(#007d79,#3ddbd9);--a4:light-dark(#ee5396,#ff7eb6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{font-weight:600;line-height:1.1;text-wrap:balance;margin:0}h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3vw,32px)}h3{font-size:20px}
+a{color:var(--acc)}.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--rule)}
+form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) auto;gap:12px;margin-top:24px;align-items:end}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+input,select,textarea{width:100%;font:16px "IBM Plex Sans",sans-serif;padding:11px 12px;border:1px solid var(--rule);border-bottom:2px solid var(--ink);background:var(--panel);color:var(--ink);min-height:44px}
+textarea{resize:vertical;line-height:1.45}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{font:600 16px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 20px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+details.opt{margin-top:12px;font-size:15px}details.opt>summary{cursor:pointer;color:var(--acc);min-height:32px}
+.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:12px;max-width:900px}
+.about .w{grid-column:1/-1}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chipset button{min-height:36px;padding:0 12px;font-weight:400;font-size:14px;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:18px}
+.chipset button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#status{margin-top:16px;font-size:15px;min-height:24px}
+@media(max-width:700px){form,.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band"><div class="wrap">
+<h1>Your Carbon year: look back, plan ahead</h1>
+<p class="mute" style="max-width:64ch;margin:12px 0 0">Type a GitHub username. You get a reflection on 2026, compared with 2025, and draft goals for 2027 in three parts: Business outcomes, Skills and Behaviour. Public GitHub data only.</p>
+<form id="f">
+<div><label for="u">GitHub username</label><input id="u" autocomplete="off" spellcheck="false" placeholder="e.g. octocat" required></div>
+<div><label for="o">Organization</label><input id="o" value="carbon-design-system" spellcheck="false"></div>
+<button id="go" type="submit">Show my year</button>
+</form>
+<details class="opt" id="aboutbox"><summary>About you (optional, makes the goals personal)</summary>
+<div class="about">
+<div><label for="role">Role and level</label><input id="role" placeholder="UX and Visual Designer"></div>
+<div><label for="next">Where you see yourself next</label><select id="next"><option value="">Not sure yet</option><option value="deeper">Go deeper in my current role</option><option value="level">Grow to the next level</option><option value="lead">Become a design or tech lead</option><option value="manager">Move toward management</option><option value="new">Move into a new area</option></select></div>
+<div class="w"><label id="intl">Areas that interest you</label><div class="chipset" id="chips" role="group" aria-labelledby="intl"></div></div>
+<div><label for="grow">Where you want to grow</label><textarea id="grow" rows="2" placeholder="Leading system-level decisions; writing code"></textarea></div>
+<div><label for="fwd">What you look forward to in 2027</label><textarea id="fwd" rows="2" placeholder="v12 launch; mentoring new joiners"></textarea></div>
+<div class="w"><label for="pri">Team priorities for 2027</label><input id="pri" placeholder="Ship v12, close Figma and code gaps"></div>
+</div>
+</details>
+<details class="opt"><summary>Faster with a GitHub token (optional)</summary>
+<p class="mute" style="max-width:62ch">GitHub allows 10 searches a minute without a token, which can add a short wait for very active people. A <a href="https://github.com/settings/personal-access-tokens/new">fine-grained token</a> with no extra permissions avoids it. It stays in this page's memory and is sent only to api.github.com.</p>
+<label for="t">Token</label><input id="t" type="password" autocomplete="off" style="max-width:30em">
+</details>
+<div id="status" role="status" aria-live="polite"></div>
+</div></header>
+
+<style>
+#out[hidden]{display:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.kpi{border-top:1px solid var(--rule);padding:12px 0}.kpi b{display:block;font:400 clamp(28px,4vw,40px)/1.1 "IBM Plex Mono",monospace}.kpi span{font-size:14px;color:var(--mute)}.kpi em{font-style:normal;font-size:13px;display:block;color:var(--mute);font-family:"IBM Plex Mono",monospace}
+.fig{position:relative;min-height:280px;margin-top:24px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.refl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px;margin-top:32px}
+@media(max-width:760px){.refl{grid-template-columns:1fr}}
+.refl section{border-top:1px solid var(--ink);padding-top:12px;margin-bottom:20px}
+.refl ul{padding-left:20px;margin:8px 0 0}.refl li{margin-bottom:6px}
+.lead{font-size:19px;max-width:70ch;margin:16px 0 0}
+</style>
+<main id="out" hidden>
+<section class="band"><div class="wrap">
+<h2 id="headline"></h2>
+<p class="lead" id="oneline"></p>
+<div class="kpis" id="kpis"></div>
+<div class="fig"><svg id="chart" role="img" aria-label="2026 activity by month"></svg></div>
+<div class="legend" id="legend"></div>
+<div class="refl" id="refl"></div>
+</div></section>
+
+<style>
+.goals{background:var(--panel)}
+.gtop{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
+.gcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+@media(max-width:900px){.gcols{grid-template-columns:1fr}}
+.gcol>h3{padding:10px 0;border-top:4px solid var(--c);display:flex;justify-content:space-between;gap:8px}
+.gcol>h3 span{font:400 14px "IBM Plex Mono",monospace;color:var(--mute)}
+.goal{background:var(--bg);padding:16px;margin-top:12px;display:grid;gap:8px;border-left:3px solid var(--c)}
+.goal textarea{background:transparent;border:1px solid transparent;padding:4px 6px;margin:-4px -6px;min-height:0;resize:none;overflow:hidden}
+.goal textarea:hover{border-color:var(--rule)}
+.goal .t{font-weight:600;font-size:18px;line-height:1.3}
+.goal small{font-size:13px;color:var(--mute);font-weight:600}
+.goal .ev{font-size:14px;color:var(--mute);margin:0}
+.ms{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:3px}
+.ms li{display:grid;grid-template-columns:2.4em minmax(0,1fr)}
+.ms b{font-family:"IBM Plex Mono",monospace;font-weight:400;color:var(--mute)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+#copied{font-size:15px;margin-top:10px;max-width:70ch}
+</style>
+<section class="band goals" id="goals"><div class="wrap">
+<div class="gtop"><div><h2>Draft goals for 2027</h2><p class="mute" style="margin:8px 0 0;max-width:64ch">Drafted from your 2026 work and your answers in "About you". Click any line to edit it. Numbers marked X are for you and your manager to agree.</p></div></div>
+<div class="gcols" id="gcols"></div>
+<div class="actions"><button id="claude" type="button">Write it with Claude</button><button id="copyg" class="ghost" type="button">Copy goals</button><button id="copyr" class="ghost" type="button">Copy reflection</button></div>
+<p id="copied" class="mute">"Write it with Claude" copies your full year, answers and these drafts, then opens Claude. Paste, send, and Claude writes a personal reflection and goals.</p>
+<p class="mute" style="font-size:14px;margin-top:28px">Counts cover issues you opened, PRs you authored, PRs by other people you reviewed, and issues assigned to you, placed in the year they were created. Slack, Figma-only work and private repos aren't visible to GitHub search, so add those yourself.</p>
+</div></section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BOT=/\[bot\]|bot$|github-actions|automat|dependabot|renovate/i;
+const Y1='2025',Y2='2026',NEXT='2027';
+const INTERESTS=['Accessibility','Design tokens','Figma kit','Components','Patterns','AI experiences','Motion','Data visualization','Docs and content','Research','Front-end code','Tooling and automation','Mentoring','Public speaking'];
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ABOUT=['role','next','grow','fwd','pri'];
+let data=null,picks=new Set(),goalsNow=null;
+
+/* ---------- GitHub ---------- */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const status=t=>{$('#status').textContent=t};
+class Stop extends Error{}
+let runId=0,ctrl=null;
+async function gh(q,label,id){
+  const out=[];let page=1,total=0,limits=0;
+  while(true){
+    if(id!==runId)throw new Stop();
+    const url='https://api.github.com/search/issues?per_page=100&page='+page+'&q='+encodeURIComponent(q);
+    const h={'Accept':'application/vnd.github+json'};const tok=$('#t').value.trim();if(tok)h.Authorization='Bearer '+tok;
+    const tm=setTimeout(()=>ctrl&&ctrl.abort(),20000);let r;
+    try{r=await fetch(url,{headers:h,signal:ctrl.signal})}catch(e){if(id!==runId)throw new Stop();throw new Error('Couldn’t reach GitHub. Check your connection and try again.')}finally{clearTimeout(tm)}
+    if(r.status===403||r.status===429){
+      if(++limits>3)throw new Error('GitHub is still rate-limiting this browser. Wait a minute or add a token, then try again.');
+      const reset=Number(r.headers.get('x-ratelimit-reset'))*1000;let wait=Math.min(65000,Math.max(5000,(reset||Date.now()+60000)-Date.now()+1000));
+      while(wait>0){if(id!==runId)throw new Stop();status('GitHub limits searches without a token. Continuing in '+Math.ceil(wait/1000)+'s…');await sleep(1000);wait-=1000}
+      continue;
+    }
+    if(r.status===422)throw new Error('GitHub could not find that user or organization.');
+    if(r.status===401)throw new Error('That token was rejected. Remove it or create a new one.');
+    if(!r.ok)throw new Error('GitHub returned '+r.status+'. Try again in a minute.');
+    const j=await r.json();total=j.total_count;out.push(...j.items);
+    status('Loading '+label+': '+out.length+' of '+total+'…');
+    if(out.length>=total||!j.items.length||page>=10)break;page++;
+  }
+  return out;
+}
+async function run(user,org,id){
+  const base=' org:'+org+' created:'+Y1+'-01-01..'+Y2+'-12-31';
+  const Q=[['issues','is:issue author:'+user,'issues opened'],['prs','is:pr author:'+user,'PRs authored'],['reviewed','is:pr reviewed-by:'+user,'PRs reviewed'],['assigned','is:issue assignee:'+user,'assigned issues']];
+  const d={user,org};
+  for(const [k,q,l] of Q)d[k]=(await gh(q+base,l,id)).map(slim);
+  return d;
+}
+const slim=i=>({t:i.title,u:i.html_url,c:i.created_at,s:i.state,m:!!(i.pull_request&&i.pull_request.merged_at),a:i.user&&i.user.login||'',r:String(i.repository_url||'').split('/').pop(),l:(i.labels||[]).map(l=>l.name)});
+
+/* ---------- analysis ---------- */
+const yr=i=>i.c.slice(0,4);
+const lab=(i,p)=>i.l.filter(n=>n.toLowerCase().startsWith(p)).map(n=>n.slice(p.length).replace(/[^\w\s\-\/]/g,'').trim()).filter(Boolean);
+function count(arr,f){const m=new Map();for(const x of arr)for(const k of [].concat(f(x)))if(k)m.set(k,(m.get(k)||0)+1);return[...m].sort((a,b)=>b[1]-a[1])}
+const isUmb=i=>/☂|umbrella|epic/i.test(i.t)||i.l.some(l=>/umbrella|epic/i.test(l));
+const uniq=a=>{const s=new Set();return a.filter(i=>!s.has(i.u)&&s.add(i.u))};
+const has=(i,re)=>i.l.some(l=>re.test(l))||re.test(i.t);
+function year(d,y){
+  const me=d.user.toLowerCase(),f=a=>a.filter(i=>yr(i)===y);
+  const iss=f(d.issues),prs=f(d.prs),rev=f(d.reviewed).filter(i=>i.a.toLowerCase()!==me),asg=f(d.assigned);
+  const hum=rev.filter(i=>!BOT.test(i.a)),mine=uniq([...iss,...asg,...prs]);
+  return{y,iss,prs,rev,hum,asg,mine,contrib:new Set(hum.map(i=>i.a)).size,
+    repos:count([...iss,...prs,...hum],i=>i.r),comps:count(mine,i=>lab(i,'component:')),
+    umb:iss.filter(isUmb),closed:iss.filter(i=>i.s==='closed').length,merged:prs.filter(i=>i.m).length,
+    bugs:mine.filter(i=>i.s==='closed'&&has(i,/\bbug\b|type: ?bug/i)).length,
+    a11y:mine.filter(i=>i.s==='closed'&&has(i,/a11y|accessib/i)).length,
+    docs:mine.filter(i=>has(i,/website|docs?\b|documentation/i)).length,
+    open:uniq([...iss,...asg]).filter(i=>i.s==='open')};
+}
+function analyse(d){return{d,a:year(d,Y1),b:year(d,Y2)}}
+const n=v=>v.length;
+const short=t=>{t=String(t).replace(/^[^A-Za-z0-9]*(umbrella|epic)\b\]?[:\s\-–]*/i,'').replace(/^[^A-Za-z0-9]+/,'').replace(/\s+/g,' ').trim();return t.length>70?t.slice(0,67)+'…':t};
+const pl=(k,w)=>k+' '+(k===1?w:(w==='person'?'people':w+'s'));
+const cap=s=>String(s).charAt(0).toUpperCase()+String(s).slice(1);
+
+/* ---------- reflection ---------- */
+function reflect(A){
+  const{a,b}=A;const main=b.repos[0]?.[0];const R={};
+  R.line=(n(b.iss)+n(b.prs)+n(b.hum))?`In ${Y2} you opened ${pl(n(b.iss),'issue')}, authored ${pl(n(b.prs),'PR')} and reviewed ${pl(n(b.hum),'PR')} from ${pl(b.contrib,'person')}${main?`, mostly in ${main}`:''}.`:`No public ${Y2} activity in this organization yet.`;
+  const comp=b.comps.slice(0,4).map(c=>{const done=b.mine.filter(i=>lab(i,'component:').includes(c[0])&&(i.s==='closed')).length;return`${cap(c[0])}: ${pl(c[1],'item')}, ${done} done`});
+  R.shipped=[...b.umb.filter(i=>i.s==='closed').slice(0,3).map(i=>`Closed the initiative “${short(i.t)}”`),
+    n(b.iss)?`${b.closed} of ${pl(n(b.iss),'issue')} you opened are closed`:null,
+    n(b.prs)?`${pl(b.merged,'PR')} merged of ${n(b.prs)} authored`:null,...comp].filter(Boolean);
+  R.polished=[b.bugs?`Resolved ${pl(b.bugs,'bug')} you opened, owned or fixed`:null,b.a11y?`Closed ${b.a11y} accessibility ${b.a11y===1?'item':'items'}`:null,
+    b.docs?`${pl(b.docs,'item')} on docs and the website`:null,n(b.hum)?`Design and code quality gate: ${n(b.hum)} reviews for ${pl(b.contrib,'person')}`:null].filter(Boolean);
+  R.progress=[...b.umb.filter(i=>i.s==='open').slice(0,4).map(i=>`“${short(i.t)}”`),n(b.open)?`${pl(n(b.open),'open issue')} carried into ${NEXT}`:null].filter(Boolean);
+  const g=[];
+  if(!n(a.iss)&&!n(a.prs)&&!n(a.rev))g.push(`${Y2} is your first year here with public activity, so it sets your baseline.`);
+  else{
+    const d=(x,y,w)=>x===y?null:`${w} ${x} → ${y}`;
+    const ch=[d(n(a.iss),n(b.iss),'issues'),d(n(a.prs),n(b.prs),'PRs'),d(n(a.hum),n(b.hum),'reviews'),d(a.contrib,b.contrib,'people reviewed')].filter(Boolean);
+    if(ch.length)g.push(`Compared with ${Y1}: ${ch.join(', ')}.`);
+    if(n(b.umb)>n(a.umb)&&n(b.umb)>=2)g.push(`You opened more umbrella issues (${n(a.umb)} → ${n(b.umb)}): you moved toward planning larger efforts.`);
+    if(n(b.prs)<n(a.prs)*0.6&&n(b.hum)+n(b.iss)>=(n(a.hum)+n(a.iss))*0.8)g.push('Fewer PRs while issues and reviews held up: a shift from making changes to shaping and reviewing them.');
+    else if(n(b.prs)>n(a.prs)*1.5&&n(b.prs)>=3)g.push(`More hands-on: PRs authored went from ${n(a.prs)} to ${n(b.prs)}.`);
+    if(b.contrib>a.contrib*1.4&&b.contrib>=5)g.push(`Your reviews reached more people (${a.contrib} → ${b.contrib}).`);
+    const ra=a.repos[0]?.[0];if(ra&&main&&ra!==main)g.push(`Your main repo moved from ${ra} to ${main}.`);
+    const seen=new Set(a.comps.map(c=>c[0]));const nc=b.comps.filter(c=>!seen.has(c[0])).slice(0,4).map(c=>c[0]);
+    if(nc.length)g.push(`New components for you: ${nc.join(', ')}.`);
+  }
+  R.grew=g;
+  const s=[];
+  if(n(b.umb)>=2)s.push('Planning: you break big efforts into trackable work');
+  if(n(b.hum)>=20)s.push(`Reviewing: a steady quality gate for ${pl(b.contrib,'person')}`);
+  if(n(b.prs)>=10)s.push('Building: you ship changes yourself');
+  if(n(b.iss)>=20&&b.closed/Math.max(1,n(b.iss))>=.5)s.push('Follow-through: most of what you open gets closed');
+  if(b.a11y>=3)s.push('Accessibility care');
+  if(b.docs>=5)s.push('Clear documentation');
+  if(b.comps.length>=6)s.push(`Range: you worked across ${b.comps.length} components`);
+  R.strengths=s.length?s:['Add your own: GitHub shows only part of your work'];
+  return R;
+}
+
+/* ---------- goals ---------- */
+const ms=(...q)=>q;
+function draftGoals(A,ab){
+  const{b}=A;const main=b.repos[0]?.[0]||'your main repo';const top=b.comps[0]?.[0];
+  const ints=[...ab.picks];const G={business:[],skills:[],behaviour:[]};
+  const openU=b.umb.filter(i=>i.s==='open')[0];
+  if(openU)G.business.push({t:`Land “${short(openU.t)}”`,m:`Close the remaining work under this initiative by Q3 ${NEXT}, with each decision written up`,e:`Open umbrella you started on ${openU.c.slice(0,10)}`,q:ms('Agree remaining scope and owners','Ship the first half','Close the umbrella','Share outcomes in a demo or release note')});
+  else if(n(b.open))G.business.push({t:`Close out your open ${top||main} work`,m:`Resolve or hand over with a decision the ${pl(n(b.open),'open issue')} carried from ${Y2}`,e:`${pl(n(b.open),'open issue')} you opened or own`,q:ms('Triage: keep, hand over or close','Finish the highest-impact half','Finish the rest','Nothing older than 3 months left open')});
+  else G.business.push({t:`Own one visible improvement in ${main}`,m:`Ship one change product teams notice, measured by X adopters or X fewer support questions`,e:`Your main repo in ${Y2}`,q:ms('Pick the problem with your manager','Spec and get sign-off','Ship','Measure and share the result')});
+  if(ab.pri)G.business.push({t:`Move “${ab.pri.slice(0,60)}” forward`,m:`Deliver X measurable improvements toward this priority; agree X with your manager in Q1`,e:'Your team priority for '+NEXT,q:ms('Agree the measure','First improvement shipped','Second improvement shipped','Report progress against the measure')});
+  else if(top)G.business.push({t:`Make ${cap(top)} consistent from design to code`,m:`Close the open gaps between the Figma kit, docs and code for ${top}, from X open issues to zero`,e:`${cap(top)} was your most active component in ${Y2} (${b.comps[0][1]} items)`,q:ms('Audit design, docs and code','Fix the top gaps','Fix the rest','Document the result')});
+  else G.business.push({t:'Close design and code gaps',m:'Find and close X mismatches between the Figma kit, website and code',e:`Quality work in ${Y2}`,q:ms('Audit','Fix half','Fix the rest','Write it up')});
+
+  const skillMap={'Accessibility':['Become the accessibility go-to on your area','Audit X components against WCAG 2.2 and close what you find'],'Design tokens':['Deepen your token and theming expertise','Lead one token audit or proposal end to end'],'Figma kit':['Master advanced Figma kit building','Rebuild X components with variables and modes, documented for others'],'Front-end code':['Get hands-on with front-end code',`Author at least ${Math.max(6,n(b.prs)*2)} merged PRs (you merged ${b.merged} in ${Y2})`],'AI experiences':['Learn to design AI experiences','Ship one AI pattern or guideline, from research to docs'],'Tooling and automation':['Automate a repetitive part of your work','Build one tool or AI workflow your team uses weekly'],'Research':['Ground decisions in research','Run X research sessions and turn findings into issues'],'Docs and content':['Write docs people rely on','Publish X guidance pages, each reviewed by an engineer and a designer'],'Data visualization':['Build depth in data visualization','Ship one chart pattern with guidance'],'Motion':['Build depth in motion design','Define motion guidance for X components'],'Patterns':['Design patterns, not just components','Ship one cross-component pattern with guidance'],'Components':['Own a component end to end','Take one component from spec to code to docs'],'Public speaking':['Share your work on stage','Give 2 talks or demos, internal or external'],'Mentoring':['Learn to mentor well','Mentor 2 people with a monthly 1:1 and written goals']};
+  for(const i of ints){if(G.skills.length>=2)break;const s=skillMap[i];if(s)G.skills.push({t:s[0],m:s[1],e:`Your interest: ${i}`,q:ms('Pick the project and a mentor','First piece of work shipped','Second piece shipped','Share what you learned')})}
+  if(G.skills.length<2&&ab.grow)G.skills.push({t:`Grow in: ${ab.grow.slice(0,70)}`,m:'Practise it on one real project each half and get written feedback from your manager every quarter',e:'Where you said you want to grow',q:ms('Choose the project','Get first feedback','Apply it on a second project','Reflect on what changed')});
+  if(G.skills.length<2&&n(b.prs)<5)G.skills.push(skillOf('Front-end code',b));
+  if(G.skills.length<2&&n(b.umb)>=1)G.skills.push({t:'Lead system-level decisions',m:'Write and drive X decision issues that affect several components, each closed with a recorded decision',e:`You opened ${pl(n(b.umb),'umbrella issue')} in ${Y2}`,q:ms('Pick the decisions','Drive the first to a close','Drive the rest','Collect them in one place')});
+  if(G.skills.length<2)G.skills.push({t:'Write specs others build from',m:'Every spec you write is built without a clarifying round, checked in review',e:`Your ${Y2} issues`,q:ms('Agree a spec template','Use it on every spec','Ask engineers for feedback','Refine the template')});
+
+  if(n(b.hum)>=20)G.behaviour.push({t:'Turn reviews into mentoring',m:`Keep reviewing (${n(b.hum)} PRs from ${pl(b.contrib,'person')} in ${Y2}) and coach 2 contributors so their PRs need fewer review rounds`,e:`${n(b.hum)} reviews in ${Y2}`,q:ms('Pick 2 people to coach','Write down your review checklist','Pair on reviews','Compare review rounds with Q1')});
+  else if(n(b.hum))G.behaviour.push({t:'Review more widely',m:`Review PRs from at least ${Math.max(10,b.contrib*2)} people (${b.contrib} in ${Y2})`,e:`${n(b.hum)} reviews in ${Y2}`,q:ms('Join the review rota','Review 2 a week','Cover a second repo','Share common feedback as guidance')});
+  else G.behaviour.push({t:'Start reviewing others’ work',m:`Review at least 2 PRs a month in ${main}`,e:`No reviews of other people’s PRs found in ${Y2}`,q:ms('Ask to be added as reviewer','2 reviews a month','Keep it going','Reflect on what you learned')});
+  const nb={lead:['Lead decisions, not just tasks','Run X design or technical decision reviews and write up each outcome'],manager:['Grow other people’s careers','Hold monthly 1:1s with 2 people and help each reach a goal'],deeper:['Share what you know','Give 2 talks or write 2 guides from your expertise'],level:['Work at the next level’s scope','Agree the next level’s expectations with your manager and show 2 of them in practice'],new:['Build bridges to a new area','Pair with the new team on X pieces of work before moving']}[ab.next];
+  if(nb)G.behaviour.push({t:nb[0],m:nb[1],e:'Where you see yourself next',q:ms('Agree what good looks like','First instance','Second instance','Ask for feedback')});
+  else G.behaviour.push({t:'Work in the open',m:'Post a short update each month on what you shipped and learned',e:`Makes your ${Y2} pace visible`,q:ms('First update','Monthly habit','Ask what is useful','Year in review')});
+  const W={business:25,skills:15,behaviour:10};
+  for(const k in G)G[k]=G[k].slice(0,2).map(g=>({...g,w:W[k]}));
+  if(ab.fwd)G.skills[1]&&(G.skills[1].e+=`; looking forward to: ${ab.fwd.slice(0,60)}`);
+  return G;
+}
+function skillOf(name,b){return{t:'Get hands-on with front-end code',m:`Author at least ${Math.max(6,n(b.prs)*2)} merged PRs (you merged ${b.merged} in ${Y2})`,e:`${pl(n(b.prs),'PR')} authored in ${Y2}`,q:ms('Set up the repo and pick starter issues','First merged PR','Regular PRs','A PR on a component you designed')}}
+
+/* ---------- render ---------- */
+function chart(b){
+  const s=$('#chart');const series=[['Issues opened','iss','--acc'],['PRs authored','prs','--a2'],['PRs reviewed (people)','hum','--a3']];
+  $('#legend').innerHTML=series.map(x=>'<span><i style="background:var('+x[2]+')"></i>'+x[0]+'</span>').join('');
+  const M=series.map(x=>{const m=Array(12).fill(0);b[x[1]].forEach(i=>m[+i.c.slice(5,7)-1]++);return m});
+  const draw=()=>{
+    const W=s.clientWidth,H=s.clientHeight,pl=34,pb=28,pt=10;const max=Math.max(1,...M.flat());
+    const gw=(W-pl)/12,bw=Math.max(3,Math.min(16,(gw-6)/3));const sy=v=>H-pb-(H-pb-pt)*v/max;
+    let o='';const ticks=W<520?2:4;
+    for(let t=0;t<=ticks;t++){const v=Math.round(max*t/ticks),yy=sy(v);o+='<line x1="'+pl+'" x2="'+W+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--rule)"/><text x="'+(pl-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="12" fill="var(--mute)" font-family="IBM Plex Mono">'+v+'</text>'}
+    for(let m=0;m<12;m++){const x0=pl+gw*m+(gw-bw*3)/2;
+      M.forEach((arr,j)=>{const yy=sy(arr[m]);o+='<rect x="'+(x0+j*bw)+'" y="'+yy+'" width="'+(bw-1)+'" height="'+(H-pb-yy)+'" fill="var('+series[j][2]+')"><title>'+MONTHS[m]+' · '+series[j][0]+': '+arr[m]+'</title></rect>'});
+      if(W>=520||m%2===0)o+='<text x="'+(pl+gw*m+gw/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="IBM Plex Mono">'+(W<520?MONTHS[m][0]:MONTHS[m])+'</text>'}
+    s.innerHTML=o};
+  draw();if(window.__ro)window.__ro.disconnect();window.__ro=new ResizeObserver(draw);window.__ro.observe(s);
+}
+const ul=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+function render(A){
+  const{d,a,b}=A;const R=reflect(A);
+  $('#headline').textContent=d.user+'’s '+Y2+' in '+d.org;
+  $('#oneline').textContent=R.line;
+  const k=(x,y,l)=>'<div class="kpi"><b>'+y+'</b><span>'+l+'</span><em>'+(x===y?'same as':(y>x?'+':'')+(y-x)+' vs')+' '+Y1+'</em></div>';
+  $('#kpis').innerHTML=k(n(a.iss),n(b.iss),'issues opened')+k(n(a.prs),n(b.prs),'PRs authored')+k(n(a.hum),n(b.hum),'PRs reviewed (people)')+k(a.contrib,b.contrib,'people reviewed')+k(n(a.umb),n(b.umb),'umbrella issues');
+  chart(b);
+  $('#refl').innerHTML=[['Shipped',R.shipped],['Polished',R.polished],['How you grew',R.grew],['Strengths',R.strengths],['In progress going into '+NEXT,R.progress]].filter(x=>x[1].length).map(x=>'<section><h3>'+x[0]+'</h3>'+ul(x[1])+'</section>').join('');
+  data.R=R;drawGoals();
+  $('#out').hidden=false;
+}
+const CATS=[['business','Business outcomes','--acc'],['skills','Skills','--a2'],['behaviour','Behaviour','--a3']];
+function about(){const o={picks};ABOUT.forEach(k=>o[k]=$('#'+k).value.trim());return o}
+function drawGoals(){
+  if(!data)return;goalsNow=draftGoals(data,about());
+  $('#gcols').innerHTML=CATS.map(([k,name,c])=>'<div class="gcol" style="--c:var('+c+')"><h3>'+name+'<span>'+goalsNow[k].reduce((s,g)=>s+g.w,0)+'%</span></h3>'+goalsNow[k].map((g,i)=>
+    '<article class="goal" data-k="'+k+'" data-i="'+i+'"><textarea class="t" data-f="t" rows="1" aria-label="Goal">'+esc(g.t)+'</textarea><small>Measure of success</small><textarea data-f="m" rows="1" aria-label="Measure of success">'+esc(g.m)+'</textarea><p class="ev">Builds on: '+esc(g.e)+'</p><ul class="ms">'+g.q.map((m,j)=>'<li><b>Q'+(j+1)+'</b><span>'+esc(m)+'</span></li>').join('')+'</ul><p class="ev">Suggested weight '+g.w+'%</p></article>').join('')+'</div>').join('');
+  document.querySelectorAll('.goal textarea').forEach(fit);
+}
+const fit=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+addEventListener('resize',()=>document.querySelectorAll('.goal textarea').forEach(fit));
+$('#gcols').addEventListener('input',e=>{const t=e.target;if(t.tagName!=='TEXTAREA')return;fit(t);const g=t.closest('.goal');goalsNow[g.dataset.k][+g.dataset.i][t.dataset.f]=t.value});
+
+/* ---------- about you ---------- */
+$('#chips').innerHTML=INTERESTS.map(i=>'<button type="button" aria-pressed="false">'+esc(i)+'</button>').join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.textContent;picks.has(t)?picks.delete(t):picks.add(t);b.setAttribute('aria-pressed',picks.has(t));saveAbout();drawGoals()});
+let at=null;$('#aboutbox').addEventListener('input',()=>{saveAbout();clearTimeout(at);at=setTimeout(drawGoals,400)});
+function saveAbout(){try{const o=about();o.picks=[...picks];localStorage.setItem('carbon-year-about',JSON.stringify(o))}catch(e){}}
+try{const o=JSON.parse(localStorage.getItem('carbon-year-about')||'null');if(o){ABOUT.forEach(k=>{if(typeof o[k]==='string')$('#'+k).value=o[k]});(o.picks||[]).forEach(p=>{if(INTERESTS.includes(p))picks.add(p)});document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',picks.has(b.textContent)));if(o.role||o.grow||picks.size)$('#aboutbox').open=true}}catch(e){}
+
+/* ---------- copy ---------- */
+function goalsText(){return 'Goals '+NEXT+'\n\n'+CATS.map(([k,name])=>name.toUpperCase()+'\n'+goalsNow[k].map((g,i)=>(i+1)+'. '+g.t+'\n   Measure: '+g.m+'\n   Milestones: '+g.q.map((m,j)=>'Q'+(j+1)+' '+m).join('; ')+'\n   Weight: '+g.w+'%').join('\n')).join('\n\n')}
+function reflText(){const R=data.R;return data.d.user+' — '+Y2+' reflection\n\n'+R.line+'\n'+[['Shipped',R.shipped],['Polished',R.polished],['How you grew',R.grew],['Strengths',R.strengths],['In progress going into '+NEXT,R.progress]].map(x=>'\n'+x[0]+'\n'+x[1].map(s=>'- '+s).join('\n')).join('\n')}
+function prompt(){
+  const{d,b}=data;const ab=about();const items=(l,k)=>l.slice().sort((x,y)=>y.c.localeCompare(x.c)).slice(0,k).map(i=>'- '+i.c.slice(0,10)+' ['+i.r+(i.s==='open'?', open':'')+'] '+i.t).join('\n');
+  return `I'm ${d.user}${ab.role?', '+ab.role:''}, working in the ${d.org} GitHub organization. Using my real ${Y2} work below, please write:
+1. A short ${Y2} reflection: shipped, polished, how I grew compared with ${Y1}, strengths, what's in progress.
+2. My ${NEXT} goals in three categories my company uses: Business outcomes, Skills, Behaviour. Two goals each, with a measure of success, Q1-Q4 milestones and a weight (all weights total 100). Ground each goal in my work or my answers, and use "X" where a number needs agreeing rather than inventing one.
+
+About me
+- Where I see myself next: ${$('#next').selectedOptions[0].text}
+- Interests: ${[...picks].join(', ')||'not given'}
+- Where I want to grow: ${ab.grow||'not given'}
+- What I look forward to in ${NEXT}: ${ab.fwd||'not given'}
+- Team priorities: ${ab.pri||'not given'}
+
+${reflText()}
+
+Draft goals to improve on:
+${goalsText()}
+
+My ${Y2} issues (newest first):
+${items(b.iss,60)}
+
+My ${Y2} PRs:
+${items(b.prs,30)}
+
+PRs by others I reviewed in ${Y2}:
+${items(b.hum,30)}`;
+}
+async function copyMsg(txt,msg){try{await navigator.clipboard.writeText(txt);$('#copied').textContent=msg;return true}catch(e){$('#copied').textContent='Your browser blocked copying. Allow clipboard access and try again.';return false}}
+$('#copyg').addEventListener('click',()=>copyMsg(goalsText(),'Goals copied. Paste them into your goals portal.'));
+$('#copyr').addEventListener('click',()=>copyMsg(reflText(),'Reflection copied.'));
+$('#claude').addEventListener('click',async()=>{const w=window.open('https://claude.ai/new','_blank','noopener');if(await copyMsg(prompt(),'Copied. In the Claude tab that opened, paste (Ctrl/Cmd + V) and send.')&&!w)$('#copied').innerHTML='Copied. Open <a href="https://claude.ai/new" target="_blank" rel="noopener">claude.ai</a>, paste and send.'});
+
+/* ---------- run ---------- */
+const go=$('#go');
+function idle(){go.textContent='Show my year';go.classList.remove('ghost')}
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(ctrl){runId++;ctrl.abort();ctrl=null;idle();status('Stopped.');return}
+  const user=$('#u').value.trim().replace(/^@/,'').replace(/^https?:\/\/github\.com\//i,'').replace(/\/.*$/,''),org=$('#o').value.trim()||'carbon-design-system';
+  if(!/^[A-Za-z0-9-]{1,39}$/.test(user)){status('Enter a GitHub username, for example octocat.');$('#u').focus();return}
+  const id=++runId;ctrl=new AbortController();go.textContent='Stop';go.classList.add('ghost');$('#out').hidden=true;status('Starting…');
+  const key='year:'+org.toLowerCase()+':'+user.toLowerCase();
+  try{
+    let raw=null;try{const c=JSON.parse(sessionStorage.getItem(key));if(c&&Date.now()-c.t<3600000)raw=c.d}catch(_){}
+    if(!raw){raw=await run(user,org,id);try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),d:raw}))}catch(_){}}
+    if(id!==runId)return;
+    data=analyse(raw);render(data);
+    const any=n(data.b.iss)+n(data.b.prs)+n(data.b.rev)+n(data.a.iss)+n(data.a.prs)+n(data.a.rev);
+    status(any?'Done. Scroll down for your goals.':'No public activity found for '+user+' in '+org+' in '+Y1+'–'+Y2+'. Check the spelling or the organization.');
+    try{history.replaceState(null,'','#'+user)}catch(_){}
+  }catch(err){if(!(err instanceof Stop))status(err.message)}
+  finally{if(id===runId){ctrl=null;idle()}}
+});
+const h=location.hash.slice(1);if(/^[A-Za-z0-9-]{1,39}$/.test(h)){$('#u').value=h;$('#f').requestSubmit()}
+}
+</script>
+</body>
+</html>
